@@ -1,0 +1,141 @@
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+using static UnityEditor.Progress;
+
+public class ShopUiBaseScript : UiBaseScript {
+    [SerializeField] RectTransform gridContent;
+    [SerializeField] GridLayoutGroup gridLayoutGroup;
+
+    public GameObject confirmPanel;
+    int itemAmount = 1;
+    [SerializeField] TMP_Text itemAmountTextField;
+
+    [SerializeField] WeaponData weaponDetails;
+    [SerializeField] ProjectileData projectileDetails;
+    [SerializeField] ItemData itemDetails;
+    [SerializeField] HealingItemData healingItemDetails;
+
+    public override void OnEnableUI(PlayerController enableController) {
+        base.OnEnableUI(enableController);
+        UpdateContentHeight(MainUIControlScript.GetInteractableDataScript().interactableData.GetList<IInventoryItem>());
+        TurnOffAllItems();
+        Displayitems(MainUIControlScript.GetInteractableDataScript().interactableData.GetList<IInventoryItem>());
+    }
+
+    public void ActiveConfirmPanel<T>(bool Activate, T item) {
+        confirmPanel.SetActive(Activate);
+        if (item is WeaponData) {
+            weaponDetails = (WeaponData)(object)item;
+        } else if (item is ProjectileData) {
+            projectileDetails = (ProjectileData)(object)item;
+        } else if (item is ItemData) {
+            itemDetails = (ItemData)(object)item;
+        } else if (item is HealingItemData) {
+            healingItemDetails = (HealingItemData)(object)item;
+        }
+    }
+
+    public void ConfirmPurchase() {
+        if (weaponDetails != null) {
+            PurchaseItem(weaponDetails);
+        } else if (projectileDetails != null) {
+            PurchaseItem(projectileDetails);
+        } else if (itemDetails != null) {
+            PurchaseItem(itemDetails);
+        } else if (healingItemDetails != null) {
+            PurchaseItem(healingItemDetails);
+        }
+        confirmPanel.SetActive(false);
+    }
+
+    public void ClosePanel() {
+        TurnOffPanel(MainUIControlScript.ShopUI().shopUiScript);
+    }
+
+    public void ItemAmountChange(int amount) {
+        itemAmount += amount;
+        if(itemAmount <= 0) {
+            itemAmount = 1;
+        } else if(itemAmount > 999) {
+            itemAmount = 999;
+        }
+        itemAmountTextField.text = itemAmount.ToString();
+    }
+
+    private void UpdateContentHeight<T>(List<T> itemsList) {
+        int columnCount = Mathf.CeilToInt((float)itemsList.Count / 1);
+        float cellHeight = gridLayoutGroup.cellSize.y + gridLayoutGroup.spacing.y;
+        float contentHeight = columnCount * cellHeight;
+        gridContent.sizeDelta = new Vector2(gridContent.sizeDelta.x, contentHeight);
+    }
+
+    private void Displayitems<T>(List<T> itemsList) where T : IInventoryItem {
+        for (int i = 0; i < itemsList.Count; i++) {
+            ShopItem item = gridContent.transform.GetChild(i).GetComponent<ShopItem>();
+            item.DisplayItem(itemsList[i].GetItemSprite(), itemsList[i].GetItemName(), itemsList[i].GetOwnedAmount(), itemsList[i].GetSellingPrice());
+            if (itemsList[i] is WeaponData) {
+                item.weaponDetails = (WeaponData)(object)itemsList[i];
+                if (MainUIControlScript.GetPlayerGameControlScript().ownedWeaponsList.Find(searchItem => searchItem.GetItemName() == itemsList[i].GetItemName()) != null) {
+                    item.ActiveBlocker(true);
+                }
+            } else if (itemsList[i] is ProjectileData) {
+                item.projectileDetails = (ProjectileData)(object)itemsList[i];
+            } else if (itemsList[i] is ItemData) {
+                item.itemDetails = (ItemData)(object)itemsList[i];
+            } else if (itemsList[i] is HealingItemData) {
+                item.healingItemDetails = (HealingItemData)(object)itemsList[i];
+            }
+            item.gameObject.SetActive(true);
+        }
+    }
+
+    private void PurchaseItem<T>(T item) where T : IInventoryItem {
+        float playerMoney = MainUIControlScript.GetPlayerGameControlScript().moneyAmount;
+        if (playerMoney - (item.GetSellingPrice() * itemAmount) >= 0) {
+            MainUIControlScript.GetPlayerGameControlScript().moneyAmount -= item.GetSellingPrice();
+            if (item is WeaponData) {
+                AddingToPlayer<WeaponData>(MainUIControlScript.GetPlayerGameControlScript().ownedWeaponsList, (WeaponData)(object)item);
+            } else if (item is ProjectileData) {
+                AddingToPlayer<ProjectileData>(MainUIControlScript.GetPlayerGameControlScript().ownedProjectilesList, (ProjectileData)(object)item);
+            } else if (item is ItemData) {
+                AddingToPlayer<ItemData>(MainUIControlScript.GetPlayerGameControlScript().ownedItemsList, (ItemData)(object)item);
+            } else if (item is HealingItemData) {
+                AddingToPlayer<HealingItemData>(MainUIControlScript.GetPlayerGameControlScript().ownedHealingItemsList, (HealingItemData)(object)item);
+            }
+        }
+        TurnOffAllItems();
+        Displayitems(MainUIControlScript.GetInteractableDataScript().interactableData.GetList<IInventoryItem>());
+    }
+
+    private void AddingToPlayer<T>(List<T> itemsList, T item) where T : IInventoryItem {
+        T foundItem = itemsList.Find(searchItem => searchItem.GetItemName() == item.GetItemName());
+        if (foundItem == null) {
+            itemsList.Add(item);
+            itemsList.Find(searchItem => searchItem.GetItemName() == item.GetItemName()).SetOwnedAmount(itemAmount);
+        } else {
+            int currentAmount = int.Parse(foundItem.GetOwnedAmount());
+            foundItem.SetOwnedAmount(currentAmount + itemAmount);
+        }
+    }
+
+    private void TurnOffAllItems() {
+        foreach (Transform item in gridContent) {
+            item.gameObject.SetActive(false);
+            ShopItem itemData = item.GetComponent<ShopItem>();
+            itemData.weaponDetails = null;
+            itemData.projectileDetails = null;
+            itemData.itemDetails = null;
+            itemData.healingItemDetails = null;
+            itemData.ActiveBlocker(false);
+        }
+        weaponDetails = null;
+        projectileDetails = null;
+        itemDetails = null;
+        healingItemDetails = null;
+        itemAmount = 1;
+        itemAmountTextField.text = itemAmount.ToString();
+    }
+}
