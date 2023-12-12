@@ -392,6 +392,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d41fbf240f795114189571d0c415253b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  itemData:
+    itemName: 
+    itemSprite: {fileID: 0}
+    itemAmount: 
+    itemType: 0
+    itemPrefab: {fileID: 0}
+    maxAmount: 0
+  buttonObj: {fileID: 4463831888654264450}
   itemNameTextField: {fileID: 174820286323973210}
   itemNameTextFieldPressed: {fileID: 5355172396534669658}
   itemSpriteImage: {fileID: 28233690708245144}
@@ -3593,10 +3601,10 @@ MonoBehaviour:
   <OnClicked>k__BackingField:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: Inventory, Assembly-CSharp
-        m_MethodName: SwitchPage
-        m_Mode: 3
+      - m_Target: {fileID: 5007704670952004117}
+        m_TargetAssemblyTypeName: InventoryButton, Assembly-CSharp
+        m_MethodName: SpawnObject
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine

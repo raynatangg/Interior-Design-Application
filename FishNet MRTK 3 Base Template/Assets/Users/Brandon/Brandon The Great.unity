@@ -319,6 +319,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 30306203418109652, guid: 6adf7fc622c6f1b4ba727f472b1bcbaf, type: 3}
+      propertyPath: inventoryScript
+      value: 
+      objectReference: {fileID: 3584714}
     - target: {fileID: 207942265825929508, guid: 6adf7fc622c6f1b4ba727f472b1bcbaf, type: 3}
       propertyPath: m_Name
       value: InventoryPanel
@@ -343,6 +347,18 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 0.0157
       objectReference: {fileID: 0}
+    - target: {fileID: 2267678691209219592, guid: 6adf7fc622c6f1b4ba727f472b1bcbaf, type: 3}
+      propertyPath: inventoryScript
+      value: 
+      objectReference: {fileID: 3584714}
+    - target: {fileID: 2431072919225206009, guid: 6adf7fc622c6f1b4ba727f472b1bcbaf, type: 3}
+      propertyPath: inventoryScript
+      value: 
+      objectReference: {fileID: 3584714}
+    - target: {fileID: 2451736984489326494, guid: 6adf7fc622c6f1b4ba727f472b1bcbaf, type: 3}
+      propertyPath: inventoryScript
+      value: 
+      objectReference: {fileID: 3584714}
     - target: {fileID: 2466161020586488625, guid: 6adf7fc622c6f1b4ba727f472b1bcbaf, type: 3}
       propertyPath: m_text
       value: Next
@@ -351,6 +367,14 @@ PrefabInstance:
       propertyPath: m_text
       value: "\uF2B7"
       objectReference: {fileID: 0}
+    - target: {fileID: 3198483638630412437, guid: 6adf7fc622c6f1b4ba727f472b1bcbaf, type: 3}
+      propertyPath: inventoryScript
+      value: 
+      objectReference: {fileID: 3584714}
+    - target: {fileID: 3331247230418809086, guid: 6adf7fc622c6f1b4ba727f472b1bcbaf, type: 3}
+      propertyPath: inventoryScript
+      value: 
+      objectReference: {fileID: 3584714}
     - target: {fileID: 3737798782514217473, guid: 6adf7fc622c6f1b4ba727f472b1bcbaf, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.15
@@ -395,14 +419,30 @@ PrefabInstance:
       propertyPath: m_text
       value: "\uF2B7"
       objectReference: {fileID: 0}
+    - target: {fileID: 4054201646132991690, guid: 6adf7fc622c6f1b4ba727f472b1bcbaf, type: 3}
+      propertyPath: inventoryScript
+      value: 
+      objectReference: {fileID: 3584714}
+    - target: {fileID: 4247044611261200975, guid: 6adf7fc622c6f1b4ba727f472b1bcbaf, type: 3}
+      propertyPath: inventoryScript
+      value: 
+      objectReference: {fileID: 3584714}
     - target: {fileID: 4556583990629236916, guid: 6adf7fc622c6f1b4ba727f472b1bcbaf, type: 3}
       propertyPath: m_text
       value: Next
       objectReference: {fileID: 0}
+    - target: {fileID: 4915259987014924542, guid: 6adf7fc622c6f1b4ba727f472b1bcbaf, type: 3}
+      propertyPath: inventoryScript
+      value: 
+      objectReference: {fileID: 3584714}
     - target: {fileID: 5813313748400940915, guid: 6adf7fc622c6f1b4ba727f472b1bcbaf, type: 3}
       propertyPath: currentIconName
       value: Icon 58
       objectReference: {fileID: 0}
+    - target: {fileID: 6202647011015681817, guid: 6adf7fc622c6f1b4ba727f472b1bcbaf, type: 3}
+      propertyPath: inventoryScript
+      value: 
+      objectReference: {fileID: 3584714}
     - target: {fileID: 7060230538283676114, guid: 6adf7fc622c6f1b4ba727f472b1bcbaf, type: 3}
       propertyPath: currentIconName
       value: Icon 61
@@ -419,6 +459,14 @@ PrefabInstance:
       propertyPath: currentIconName
       value: Icon 61
       objectReference: {fileID: 0}
+    - target: {fileID: 8362398375710165307, guid: 6adf7fc622c6f1b4ba727f472b1bcbaf, type: 3}
+      propertyPath: inventoryScript
+      value: 
+      objectReference: {fileID: 3584714}
+    - target: {fileID: 8618131605249024162, guid: 6adf7fc622c6f1b4ba727f472b1bcbaf, type: 3}
+      propertyPath: inventoryScript
+      value: 
+      objectReference: {fileID: 3584714}
     - target: {fileID: 8813864429157632107, guid: 6adf7fc622c6f1b4ba727f472b1bcbaf, type: 3}
       propertyPath: currentIconName
       value: Icon 58
@@ -426,6 +474,46 @@ PrefabInstance:
     - target: {fileID: 8898091758272982697, guid: 6adf7fc622c6f1b4ba727f472b1bcbaf, type: 3}
       propertyPath: m_LocalPosition.y
       value: -0.0155
+      objectReference: {fileID: 0}
+    - target: {fileID: 8917556410997100551, guid: 6adf7fc622c6f1b4ba727f472b1bcbaf, type: 3}
+      propertyPath: spawnedItemList.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8917556410997100551, guid: 6adf7fc622c6f1b4ba727f472b1bcbaf, type: 3}
+      propertyPath: spawnableItemList.Array.size
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 8917556410997100551, guid: 6adf7fc622c6f1b4ba727f472b1bcbaf, type: 3}
+      propertyPath: spawnableItemList.Array.data[1].itemType
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8917556410997100551, guid: 6adf7fc622c6f1b4ba727f472b1bcbaf, type: 3}
+      propertyPath: spawnableItemList.Array.data[2].itemType
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8917556410997100551, guid: 6adf7fc622c6f1b4ba727f472b1bcbaf, type: 3}
+      propertyPath: spawnableItemList.Array.data[4].itemType
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8917556410997100551, guid: 6adf7fc622c6f1b4ba727f472b1bcbaf, type: 3}
+      propertyPath: spawnableItemList.Array.data[5].itemType
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8917556410997100551, guid: 6adf7fc622c6f1b4ba727f472b1bcbaf, type: 3}
+      propertyPath: spawnableItemList.Array.data[6].itemType
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8917556410997100551, guid: 6adf7fc622c6f1b4ba727f472b1bcbaf, type: 3}
+      propertyPath: spawnableItemList.Array.data[7].itemType
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8917556410997100551, guid: 6adf7fc622c6f1b4ba727f472b1bcbaf, type: 3}
+      propertyPath: spawnableItemList.Array.data[9].itemType
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8917556410997100551, guid: 6adf7fc622c6f1b4ba727f472b1bcbaf, type: 3}
+      propertyPath: spawnableItemList.Array.data[10].itemType
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
