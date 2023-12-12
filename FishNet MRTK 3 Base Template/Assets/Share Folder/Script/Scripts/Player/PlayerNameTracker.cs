@@ -3,20 +3,21 @@ using FishNet.Managing;
 using FishNet.Object;
 using FishNet.Object.Synchronizing;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
+using static UnityEngine.Mesh;
 
-public class PlayerNameTracker : NetworkBehaviour
+public class PlayerNameTracker : SingletonNetworkBehaviour<PlayerNameTracker>
 {
-    public static event Action<NetworkConnection, string> OnNameChange;
+    public event Action<NetworkConnection, string> OnNameChange;
 
+    [SerializeField]
     [SyncObject]
-    private readonly SyncDictionary<NetworkConnection, string> _playerNames = new SyncDictionary<NetworkConnection, string>();
-
-    private static PlayerNameTracker _instance;
+    public readonly SyncDictionary<NetworkConnection, string> _playerNames = new SyncDictionary<NetworkConnection, string>();
 
     private void Awake()
     {
-        _instance = this;
         _playerNames.OnChange += _playerNames_OnChange;
     }
 
@@ -31,6 +32,7 @@ public class PlayerNameTracker : NetworkBehaviour
         if (arg2.ConnectionState != FishNet.Transporting.RemoteConnectionState.Started)
         {
             _playerNames.Remove(arg1);
+            NameCounter--;
         }
     }
 
@@ -40,23 +42,31 @@ public class PlayerNameTracker : NetworkBehaviour
             OnNameChange?.Invoke(key, value);
     }
 
-    public static string GetPlayerName(NetworkConnection conn)
+    public string GetPlayerName(NetworkConnection conn)
     {
-        if (_instance._playerNames.TryGetValue(conn, out string result))
+        if (_playerNames.TryGetValue(conn, out string result))
             return result;
         else
             return string.Empty;
     }
 
     [Client]
-    public static void SetName(string name)
+    public void SetName(string name)
     {
-        _instance.ServerSetName(name);
+        ServerSetName(name);
     }
 
+    private int NameCounter = 0;
     [ServerRpc(RequireOwnership = false)]
     void ServerSetName(string name, NetworkConnection sender = null)
     {
+        KeyValuePair<NetworkConnection,string> searchResult = _playerNames.FirstOrDefault(s => s.Value == name);
+        if (searchResult.Value != null&&searchResult.Key!=null)//if match
+        {
+            NameCounter++;
+            name = name +" "+ NameCounter.ToString();
+        }
+
         _playerNames[sender] = name;
     }
 }
