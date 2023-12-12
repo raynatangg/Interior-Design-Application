@@ -46,6 +46,14 @@ public class Inventory : BasePanel {
         ShowItems(splittedSpawnableItems[listIndex]);
     }
 
+    public List<InventoryItem> GetItemsByType(List<InventoryItem> itemsList, ItemType itemTypeToFilter) {
+        List<InventoryItem> itemsOfType = itemsList
+            .Where(item => item.itemType == itemTypeToFilter)
+            .ToList();
+
+        return itemsOfType;
+    }
+
     private void TurnOffAllItems() {
         for (int i = 0; i < itemHolder.childCount; i++) {
             itemHolder.GetChild(i).GetComponent<InventoryButton>().ButtonActivation(Color.red, false);
