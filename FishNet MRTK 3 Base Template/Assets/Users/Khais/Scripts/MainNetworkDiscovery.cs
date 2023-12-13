@@ -15,11 +15,10 @@ using FishNet.Authenticating;
 using FishNet.Connection;
 using FishNet.Managing.Server;
 using GameKit.Utilities;
-using UnityEditor.PackageManager;
 
 public class MainNetworkDiscovery : Singleton<MainNetworkDiscovery>
 {
-
+    public bool isServer;
     [SerializeField]
     public NetworkDiscovery networkDiscovery;
 
@@ -30,7 +29,16 @@ public class MainNetworkDiscovery : Singleton<MainNetworkDiscovery>
         if (networkDiscovery == null) networkDiscovery = FindObjectOfType<NetworkDiscovery>();
 
         InstanceFinder.ServerManager.OnServerConnectionState += ServerConnectionStateChangedHandler;
-        StartServer();
+        if (isServer)
+        {
+            StartServer();
+        }
+        else
+        {
+            ushort port;
+            port = ushort.Parse("3000");
+            InstanceFinder.ClientManager.StartConnection("192.168.23.1");
+        }
     }
 
     private void ServerConnectionStateChangedHandler(ServerConnectionStateArgs args)
@@ -68,6 +76,9 @@ public class MainNetworkDiscovery : Singleton<MainNetworkDiscovery>
         if (!networkDiscovery.IsAdvertising)
         {
             networkDiscovery.AdvertiseServer();
+           
+             
+                //InstanceFinder.ClientManager.StartConnection("192.168.23.1");
         }
     }
 
@@ -79,7 +90,7 @@ public class MainNetworkDiscovery : Singleton<MainNetworkDiscovery>
         }
     }
 
-
+    
  
 
 }
