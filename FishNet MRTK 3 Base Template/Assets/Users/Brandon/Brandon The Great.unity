@@ -481,7 +481,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8917556410997100551, guid: 6adf7fc622c6f1b4ba727f472b1bcbaf, type: 3}
       propertyPath: spawnableItemList.Array.size
-      value: 30
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 8917556410997100551, guid: 6adf7fc622c6f1b4ba727f472b1bcbaf, type: 3}
       propertyPath: spawnableItemList.Array.data[1].itemType
@@ -904,6 +904,12 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 2178551978261919474, guid: a1f8afce3b2ed4545a71312fca16a722, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 2659815326413850423, guid: a1f8afce3b2ed4545a71312fca16a722, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 1642458214957873774, guid: a1f8afce3b2ed4545a71312fca16a722, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 3202353096469382774, guid: a1f8afce3b2ed4545a71312fca16a722, type: 3}
