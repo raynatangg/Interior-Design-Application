@@ -423,8 +423,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5c8bbedc775b6b4b898e1facf22a2b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  color: {r: 0.972549, g: 0.8560923, b: 0.14901958, a: 0}
-  tag: table
+  color: {r: 0.972549, g: 0.14901958, b: 0.9054592, a: 0}
+  tag: sofa
+  obj: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

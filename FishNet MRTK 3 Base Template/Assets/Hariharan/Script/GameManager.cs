@@ -6,10 +6,11 @@ public class GameManager : Singleton<GameManager>
 {
     public Color color;
     public string tag;
+    public Object obj;
 
     private void Start()
     {
-        SpawningObjects.Instance.Spawn(Object.Table, color, tag);
+        SpawningObjects.Instance.Spawn(obj, color, tag);
 
     }
 }
