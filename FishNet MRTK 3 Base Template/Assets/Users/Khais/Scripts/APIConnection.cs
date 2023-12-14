@@ -19,7 +19,7 @@ public class APIConnection : SingletonNetworkBehaviour<APIConnection>
     {
         ushort port;
         port = ushort.Parse(Port);
-        InstanceFinder.ClientManager.StartConnection(IPAddress, MainNetworkDiscovery.Instance.networkDiscovery.port);
-        PlayerNameTracker.Instance.SetName(playerName);
+        InstanceFinder.ClientManager.StartConnection(IPAddress);
+       // PlayerNameTracker.SetName(playerName);
     }
 }

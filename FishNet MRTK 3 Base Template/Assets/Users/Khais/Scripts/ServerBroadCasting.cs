@@ -18,6 +18,8 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting>
     //[SyncVar]
     [SerializeField]
     public ServerDataSetting serverDataSetting;
+    [SerializeField]
+    public ServerDataSetting CurServerDataSetting;
 
     //[SyncVar]
     public List<int> idList = new List<int>();
@@ -26,14 +28,14 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting>
 
     private void OnEnable()
     {
-        InstanceFinder.ClientManager.RegisterBroadcast<ServerDataSetting_BC>(OnServerSettingBroadcast);
-       InstanceFinder.ServerManager.RegisterBroadcast<ServerDataSetting_BC>(OnClientServerSettingBroadcast);
+        InstanceFinder.ClientManager.RegisterBroadcast<ServerDataSetting_BC>(OnReceiveServerSettingBroadcast);
+       InstanceFinder.ServerManager.RegisterBroadcast<ServerDataSetting_BC>(OnReceiveClientServerSettingBroadcast);
     }
 
     private void OnDisable()
     {
-        InstanceFinder.ClientManager.UnregisterBroadcast<ServerDataSetting_BC>(OnServerSettingBroadcast);
-       InstanceFinder.ServerManager.UnregisterBroadcast<ServerDataSetting_BC>(OnClientServerSettingBroadcast);
+        InstanceFinder.ClientManager.UnregisterBroadcast<ServerDataSetting_BC>(OnReceiveServerSettingBroadcast);
+       InstanceFinder.ServerManager.UnregisterBroadcast<ServerDataSetting_BC>(OnReceiveClientServerSettingBroadcast);
        
     }
     public override void OnStartServer()
@@ -47,7 +49,6 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting>
     {
         if(Input.GetKeyUp(KeyCode.A))
         {
-            Debug.Log("Server BroadCast::" + serverDataSetting.playerJoinLimit);
             ServerBroadCastSetting();
         }
     }
@@ -57,8 +58,7 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting>
         base.OnStartClient();
         if (InstanceFinder.IsClient)
         {
-            Debug.Log("Player Request Setting Broadcast");
-            InstanceFinder.ClientManager.Broadcast(new ServerDataSetting_BC());
+            OnClientBroadCastSettingRequest();
         }
     }
     private void ServerManager_OnRemoteConnectionState(NetworkConnection arg1, FishNet.Transporting.RemoteConnectionStateArgs arg2)
@@ -90,14 +90,40 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting>
             result = System.IO.File.ReadAllText(filePath);
         }
         serverDataSetting = JsonHelper.Instance.ServerDataSettingFromJSon(result);
-        Debug.Log("Server Setting Loaded" + serverDataSetting.playerJoinLimit);
+        CurServerDataSetting = serverDataSetting;
         //SetServerSettingServer(serverDataSetting);
 
     }
-
-    private void OnServerSettingBroadcast(ServerDataSetting_BC setting_BC)//Receive Server BroadCast
+    /// <summary>
+    /// On BroadCast
+    /// </summary>
+    //////////////////////////////////////////////////////////////////////////////////////
+    private void ServerBroadCastSetting()
     {
-        Debug.Log("Receive Server BroadCast");
+        InstanceFinder.ServerManager.Broadcast(new ServerDataSetting_BC()
+        {
+            playerJoinLimit = CurServerDataSetting.playerJoinLimit,
+            chairLimit = CurServerDataSetting.chairLimit,
+            sofaLimit = CurServerDataSetting.sofaLimit,
+            tableLimit = CurServerDataSetting.tableLimit,
+            ceilingFanLimit = CurServerDataSetting.ceilingFanLimit,
+            ceilingLampLimit = CurServerDataSetting.ceilingLampLimit,
+            wallPhotoFrameLimit = CurServerDataSetting.wallPhotoFrameLimit,
+            coachJoinLimit = CurServerDataSetting.coachJoinLimit
+        });
+    }
+
+    private void OnClientBroadCastSettingRequest()
+    {
+        InstanceFinder.ClientManager.Broadcast(new ServerDataSetting_BC());
+    }
+
+    /// <summary>
+    /// On Receive BroadCast
+    /// </summary>
+    //////////////////////////////////////////////////////////////////////////////////////
+    private void OnReceiveServerSettingBroadcast(ServerDataSetting_BC setting_BC)//Receive Server BroadCast
+    {
         ServerDataSetting setting = new ServerDataSetting();
         setting.playerJoinLimit = setting_BC.playerJoinLimit;
         setting.chairLimit = setting_BC.chairLimit;
@@ -111,25 +137,9 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting>
         text.text = serverDataSetting.playerJoinLimit.ToString();
     }
 
-    private void OnClientServerSettingBroadcast(NetworkConnection networkConnection,ServerDataSetting_BC setting_BC)//Receive Client BroadCast
+    private void OnReceiveClientServerSettingBroadcast(NetworkConnection networkConnection, ServerDataSetting_BC setting_BC)//Receive Client BroadCast
     {
-        Debug.Log("Receive Client BroadCast");
         ServerBroadCastSetting();
-    }
-
-    private void ServerBroadCastSetting()
-    {
-        InstanceFinder.ServerManager.Broadcast(new ServerDataSetting_BC()
-        {
-            playerJoinLimit = serverDataSetting.playerJoinLimit,
-            chairLimit = serverDataSetting.chairLimit,
-            sofaLimit = serverDataSetting.sofaLimit,
-            tableLimit = serverDataSetting.tableLimit,
-            ceilingFanLimit = serverDataSetting.ceilingFanLimit,
-            ceilingLampLimit = serverDataSetting.ceilingLampLimit,
-            wallPhotoFrameLimit = serverDataSetting.wallPhotoFrameLimit,
-            coachJoinLimit = serverDataSetting.coachJoinLimit
-        });
     }
 
 }
