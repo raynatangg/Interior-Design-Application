@@ -40,6 +40,14 @@ public class ColorChanging : MonoBehaviour
 
             case "green":
                 return Color.green;
+            case "black":
+                return Color.black;
+
+            case "yellow":
+                return Color.yellow;
+
+            case "cyan":
+                return Color.cyan;
 
             // Add more color cases as needed
 

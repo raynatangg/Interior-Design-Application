@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a12a18044ef09d4fb295e782f4aa0f7, type: 3}
   m_Name: Table
   m_EditorClassIdentifier: 
-  objModel: {fileID: 6071944341681215227, guid: 619d6176a3c52564ba74f8661d1f6a9a, type: 3}
+  objModel: {fileID: 5403665782514254324, guid: 2f8b2e0fa0a74b8468041900263c39b7, type: 3}
   obj: 2
   type: 1
   sprite: {fileID: 0}

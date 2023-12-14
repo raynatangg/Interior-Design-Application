@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a12a18044ef09d4fb295e782f4aa0f7, type: 3}
   m_Name: Chair
   m_EditorClassIdentifier: 
-  objModel: {fileID: 6071944341681215227, guid: 33a793d9399e1f24ea68caaf94a0e5cb, type: 3}
+  objModel: {fileID: 5403665782514254324, guid: cbbfee88349e4a547b204c8fcfd9655d, type: 3}
   obj: 0
   type: 2
   sprite: {fileID: 0}
