@@ -68,7 +68,7 @@ public class PlayerNameDisplayer : SingletonNetworkBehaviour<PlayerNameDisplayer
 
         if (string.IsNullOrEmpty(result))
         {
-            Debug.Log("player empty Name");
+            Debug.Log("player empty Name set it Default");
             result = "Player " + base.OwnerId;
         }
 
