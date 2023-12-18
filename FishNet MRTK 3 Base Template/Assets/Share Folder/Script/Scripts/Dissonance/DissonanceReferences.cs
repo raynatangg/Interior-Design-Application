@@ -34,8 +34,8 @@ public class DissonanceReferences : MonoBehaviour {
 
     private void Initialise() {
 #if UNITY_EDITOR
-        //if (!ParrelSync.ClonesManager.IsClone())
-        //    DissonanceComms.IsMuted = true;
+        if (!ParrelSync.ClonesManager.IsClone())
+            DissonanceComms.IsMuted = true;
 #endif
 
 #if UNITY_STANDALONE_WIN

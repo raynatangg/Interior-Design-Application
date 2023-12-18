@@ -24,8 +24,8 @@ public class DissonanceControls : MonoBehaviour {
     private bool defaultMuteToggle = false;
 
     private void Awake() {
-        micVolumeSliderObject.OnValueUpdated.AddListener(OnVolumeSliderUpdated);
-        remoteVolumeSliderObject.OnValueUpdated.AddListener(OnRemoteVolumeSliderUpdated);
+        //micVolumeSliderObject.OnValueUpdated.AddListener(OnVolumeSliderUpdated);
+        //remoteVolumeSliderObject.OnValueUpdated.AddListener(OnRemoteVolumeSliderUpdated);
     }
 
     //private void Update()
@@ -40,8 +40,8 @@ public class DissonanceControls : MonoBehaviour {
     }
 
 
-    public void ToggleMute() {
-        DissonanceReferences.Instance.DissonanceComms.IsMuted = !DissonanceReferences.Instance.DissonanceComms.IsMuted;
+    public void ToggleMute(bool isMuted) {
+        DissonanceReferences.Instance.DissonanceComms.IsMuted = isMuted;
     }
 
     public void OnVolumeSliderUpdated(SliderEventData e) {
