@@ -13249,7 +13249,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2795150513137167466}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d9ad66e7cc9a2754d8ea989740c9f00d, type: 3}
   m_Name: 
@@ -22672,6 +22672,7 @@ GameObject:
   - component: {fileID: 1782967356430148865}
   - component: {fileID: 1027084821319912742}
   - component: {fileID: 7122161143576859749}
+  - component: {fileID: 1631713210242996855}
   m_Layer: 0
   m_Name: Table
   m_TagString: Untagged
@@ -23028,7 +23029,7 @@ MonoBehaviour:
   interactable: {fileID: 0}
   toggleHandlesOnClick: 1
   dragToggleThreshold: 0.02
-  target: {fileID: 0}
+  target: {fileID: 5038104258917309793}
   handlesActive: 0
   enabledHandles: 3
   rotateAnchor: 1
@@ -23118,6 +23119,33 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   onOff: {fileID: 4797321618204963783}
+--- !u!54 &1631713210242996855
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5403665782514254324}
+  serializedVersion: 4
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 80
+  m_CollisionDetection: 0
 --- !u!1 &5426663637929390304
 GameObject:
   m_ObjectHideFlags: 0

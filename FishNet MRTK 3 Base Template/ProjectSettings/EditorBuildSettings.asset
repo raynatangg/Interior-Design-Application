@@ -4,7 +4,10 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Hariharan/Scene/Interactable Scene.unity
+    guid: be7333ba824139a44b9b66618abe1b0c
   m_configObjects:
     com.unity.xr.arfoundation.simulation_settings: {fileID: 11400000, guid: fe6f4c576e9dac84ba53b591cb04977e, type: 2}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 5087f78993dbd00479228672a9330d6d, type: 2}
