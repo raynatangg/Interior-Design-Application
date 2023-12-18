@@ -1,4 +1,5 @@
 using MixedReality.Toolkit.UX;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -11,15 +12,20 @@ namespace SEEL.InteriorDesign
     {
         [SerializeField] private MRTKTMPInputField _inputFieldIPAddress;
         [SerializeField] private MRTKTMPInputField _inputFieldUsername;
-        [SerializeField] private TextMeshProUGUI _textErrorMessage;
+        [SerializeField] private Canvas _textErrorMessage;
+        //[SerializeField] private TextMeshProUGUI _textErrorMessage;
 
-        [SerializeField] private Button _submitIPAddress;
-        [SerializeField] private Button _submitUsername;
+        //[SerializeField] private PressableButton _submitIPAddress;
+        //[SerializeField] private PressableButton _submitUsername;
+
+        private Action _submitIPAddress;
+        
 
         private void Start()
         {
-            _submitIPAddress.onClick.AddListener(ConnectToServer);
-            _submitUsername.onClick.AddListener(SubmitUsername);
+            _submitIPAddress.Invoke();
+            //_submitIPAddress.OnClicked.AddListener(ConnectToServer);
+            //_submitUsername.OnClicked.AddListener(SubmitUsername);
             
         }
 
@@ -52,10 +58,10 @@ namespace SEEL.InteriorDesign
             }
             else
             {
-                int index = Random.Range(0, 10);
-                string username = _inputFieldUsername.text;
+                //int index = Random.Range(0, 10);
+                //string username = _inputFieldUsername.text;
 
-                _inputFieldUsername.text = username + " " + index;
+                //_inputFieldUsername.text = username + " " + index;
 
                 Debug.Log("check ip address = false");
             }
@@ -64,6 +70,7 @@ namespace SEEL.InteriorDesign
         private void OnErrorMessage()
         {
             _textErrorMessage.gameObject.SetActive(true);
+
         }
 
 
