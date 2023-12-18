@@ -4,10 +4,7 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes:
-  - enabled: 1
-    path: Assets/Users/Khais/Scene/ServerScene.unity
-    guid: b2fe85e058b0dab4a9b56f72b5965666
+  m_Scenes: []
   m_configObjects:
     com.unity.xr.arfoundation.simulation_settings: {fileID: 11400000, guid: fe6f4c576e9dac84ba53b591cb04977e, type: 2}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 5087f78993dbd00479228672a9330d6d, type: 2}
