@@ -42,7 +42,7 @@ namespace FishNet.Discovery
 		/// </summary>
 		[SerializeField]
 		[Tooltip("Port to use when advertising or searching for servers.")]
-		private ushort port;
+		public ushort port;
 
 		/// <summary>
 		/// How long to wait for a response when advertising or searching for servers.
