@@ -13,19 +13,15 @@ namespace SEEL.InteriorDesign
         [SerializeField] private MRTKTMPInputField _inputFieldIPAddress;
         [SerializeField] private MRTKTMPInputField _inputFieldUsername;
         [SerializeField] private Canvas _textErrorMessage;
-        //[SerializeField] private TextMeshProUGUI _textErrorMessage;
 
-        //[SerializeField] private PressableButton _submitIPAddress;
-        //[SerializeField] private PressableButton _submitUsername;
-
-        private Action _submitIPAddress;
+        [SerializeField] private PressableButton _submitIPAddress;
+        [SerializeField] private PressableButton _submitUsername;
         
 
         private void Start()
         {
-            _submitIPAddress.Invoke();
-            //_submitIPAddress.OnClicked.AddListener(ConnectToServer);
-            //_submitUsername.OnClicked.AddListener(SubmitUsername);
+            _submitIPAddress.OnClicked.AddListener(ConnectToServer);
+            _submitUsername.OnClicked.AddListener(SubmitUsername);
             
         }
 
