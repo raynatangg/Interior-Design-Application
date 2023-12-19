@@ -27,7 +27,12 @@ public class Inventory : BasePanel {
     [SerializeField] Transform itemHolder;
     List<List<InventoryItem>> splittedSpawnableItems = new List<List<InventoryItem>>();
     int listIndex = 0;
-    public int ceilingItemAmount, ceilingMaxAmount = 3, wallItemAmount, wallItemMaxAmount = 3, floorItemAmount, floorItemMaxAmount = 3;
+    public int ceilingItemAmount, 
+        ceilingMaxAmount = 3, 
+        wallItemAmount, 
+        wallItemMaxAmount = 3, 
+        floorItemAmount, 
+        floorItemMaxAmount = 3;
 
     private void Start() {
         splittedSpawnableItems = ListSplit(spawnableItemList);

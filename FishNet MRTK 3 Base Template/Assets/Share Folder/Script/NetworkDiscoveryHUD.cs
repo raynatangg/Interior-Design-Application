@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Net;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -15,7 +16,7 @@ namespace FishNet.Discovery
 
 		private Vector2 _serversListScrollVector;
 
-		public InputField ipInputfield;
+		public TMP_InputField ipInputfield;
         public InputField portInputfield;
 
         private void Start()
@@ -94,11 +95,12 @@ namespace FishNet.Discovery
 
 		public void OnBtnClick()
 		{
-			if(ipInputfield.text!="" && ipInputfield.text != null&& portInputfield.text != "" && portInputfield.text != null)
+			//if(ipInputfield.text!="" && ipInputfield.text != null&& portInputfield.text != "" && portInputfield.text != null)
+			if(ipInputfield.text!="" && ipInputfield.text != null)
 			{
-				ushort port;
-				port = ushort.Parse(portInputfield.text.ToString());
-                InstanceFinder.ClientManager.StartConnection(ipInputfield.text,port);
+				//ushort port;
+				//port = ushort.Parse(portInputfield.text.ToString());
+                InstanceFinder.ClientManager.StartConnection(ipInputfield.text);
             }
 		}
 	}
