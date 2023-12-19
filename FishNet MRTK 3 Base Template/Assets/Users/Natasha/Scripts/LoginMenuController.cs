@@ -39,7 +39,8 @@ namespace SEEL.InteriorDesign
             }
             else
             {
-                Debug.Log("check ip address = false");
+                APIConnection.Instance.OnLogin(_inputFieldIPAddress.text);
+                Debug.Log("ConnectToServer");
             }
             
         }

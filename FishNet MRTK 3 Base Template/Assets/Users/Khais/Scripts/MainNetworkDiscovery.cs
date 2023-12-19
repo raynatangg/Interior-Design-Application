@@ -44,7 +44,7 @@ public class MainNetworkDiscovery : Singleton<MainNetworkDiscovery>
         else
         {
             //InstanceFinder.ClientManager.StartConnection("192.168.23.1");
-            APIConnection.Instance.OnLogin("192.168.10.16");
+            //APIConnection.Instance.OnLogin("192.168.10.16");
         }
     }
     private void OnGUI()
