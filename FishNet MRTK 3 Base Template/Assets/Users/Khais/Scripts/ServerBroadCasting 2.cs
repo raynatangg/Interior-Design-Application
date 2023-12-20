@@ -237,6 +237,8 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting> 
         //current approval
         bool isSpawnable = spawnData_BC.isSpawnable;
 
+        TemperoryScript.instance.SpawnObj(spawnData_BC.objName, isSpawnable);
+
     }
 
     private void OnReceiveServerSpawnDeleteResponse(SpawnDeleteData_BC spawnData_BC)//Receive Server Spawn Delete Response

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text.RegularExpressions;
 using UnityEngine;
 
@@ -13,8 +14,12 @@ public class TemperoryScript : MonoBehaviour
         }
     }
 
-    public void SpawnObj(GameObject obj) {
-        Instantiate(obj, Camera.main.transform.position + new Vector3(0, 0, 5), Quaternion.identity);
+    public void SpawnObj(string objName,bool isSpawnable) {
+       
+        if (isSpawnable) {
+            GameObject obj = Instantiate(Inventory.instance.spawnableItemList.FirstOrDefault(item => item.itemName == objName).itemPrefab, Camera.main.transform.position + new Vector3(0, 0, 5), Quaternion.identity);
+            obj.name = objName;
+        }
     }
 
     public bool ValidateIPAddress(string ipAddress) {

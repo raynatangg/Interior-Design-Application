@@ -919,11 +919,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3efd7337c043c5943bc8a13a427c8c68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _componentIndexCache: 255
+  _componentIndexCache: 0
   _addedNetworkObject: {fileID: 710563558}
-  _networkObjectCache: {fileID: 0}
+  _networkObjectCache: {fileID: 710563558}
   idList: 
-  currentSpawnObj: {fileID: 0}
 --- !u!1 &745681697
 GameObject:
   m_ObjectHideFlags: 0

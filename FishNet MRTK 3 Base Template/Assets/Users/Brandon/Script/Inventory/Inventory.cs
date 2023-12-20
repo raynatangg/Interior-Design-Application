@@ -5,13 +5,6 @@ using System.Linq;
 using UnityEngine;
 
 [Serializable]
-public enum ItemType {
-    Ceiling,
-    Wall,
-    Floor
-}
-
-[Serializable]
 public class InventoryItem {
     public string itemName;
     public Sprite itemSprite;
@@ -20,7 +13,7 @@ public class InventoryItem {
 }
 
 public class Inventory : BasePanel {
-    [SerializeField] List<InventoryItem> spawnableItemList = new List<InventoryItem>();
+    public List<InventoryItem> spawnableItemList = new List<InventoryItem>();
     [SerializeField] int groupSize;
     [SerializeField] Transform itemHolder;
     List<List<InventoryItem>> splittedSpawnableItems = new List<List<InventoryItem>>();

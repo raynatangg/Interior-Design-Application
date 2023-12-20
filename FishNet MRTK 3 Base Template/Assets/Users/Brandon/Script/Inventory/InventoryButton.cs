@@ -14,9 +14,9 @@ public class InventoryButton : MonoBehaviour {
     [SerializeField] Inventory inventoryScript;
 
     public void SpawnObject() {
-        ServerBroadCasting.Instance.currentSpawnObj = itemData.itemPrefab;
-        ServerBroadCasting.Instance.OnClientSpawn_Request(itemData.itemType);
+        ServerBroadCasting.Instance.OnClientSpawn_Request(itemData.itemType, itemData.itemName);
         inventoryScript.ShowSplittedList();
+       
     }
 
     public void AssignValue(InventoryItem itemData) {
