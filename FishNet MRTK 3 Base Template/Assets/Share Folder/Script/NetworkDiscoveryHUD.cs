@@ -100,8 +100,9 @@ namespace FishNet.Discovery
 			{
 				//ushort port;
 				//port = ushort.Parse(portInputfield.text.ToString());
+				//Debug.Log(TemperoryScript.instance.ValidateIPAddress(ipInputfield.text));
                 InstanceFinder.ClientManager.StartConnection(ipInputfield.text);
-            }
+			}
 		}
 	}
 }

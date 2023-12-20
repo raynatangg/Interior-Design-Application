@@ -1,12 +1,10 @@
 using FishNet.Broadcast;
-using System;
 using UnityEngine;
 
 /// <summary>
 /// IBroadcast data
 /// </summary>
-public struct ServerDataSetting_BC : IBroadcast
-{
+public struct ServerDefaultDataSetting_BC : IBroadcast {
     public int playerJoinLimit;
     public int chairLimit;
     public int sofaLimit;
@@ -17,22 +15,31 @@ public struct ServerDataSetting_BC : IBroadcast
     public int coachJoinLimit;
 }
 
-public struct SpawnData_BC : IBroadcast
-{
+public struct ServerCurDataSetting_BC : IBroadcast {
+    public int playerJoinLimit;
+    public int chairLimit;
+    public int sofaLimit;
+    public int tableLimit;
+    public int ceilingFanLimit;
+    public int ceilingLampLimit;
+    public int wallPhotoFrameLimit;
+    public int coachJoinLimit;
+}
+
+public struct SpawnData_BC : IBroadcast {
     public SpawnObjIndex spawnObjIndex;
     public bool isSpawnable;
 }
 
-public struct SpawnDeleteData_BC : IBroadcast
-{
+public struct SpawnDeleteData_BC : IBroadcast {
     public SpawnObjIndex spawnObjIndex;
+    public bool isDeleteable;
 }
 /// <summary>
 /// Classes
 /// </summary>
 [SerializeField]
-public class ServerDataSetting
-{
+public class ServerDataSetting {
     public int playerJoinLimit;
     public int chairLimit;
     public int sofaLimit;
@@ -45,8 +52,7 @@ public class ServerDataSetting
 }
 
 [SerializeField]
-public class InteractableObjectSetting
-{
+public class InteractableObjectSetting {
     public int chairLimit;
     public int sofaLimit;
     public int tableLimit;
@@ -55,12 +61,11 @@ public class InteractableObjectSetting
     public int wallPhotoFrameLimit;
 }
 
-public enum SpawnObjIndex
-{
+public enum SpawnObjIndex {
     chair,
     sofa,
     table,
-    ceilingFan, 
+    ceilingFan,
     ceilingLamp,
     wallPhotoFrame
 }
