@@ -2,9 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-//using UnityEditorInternal.Profiling.Memory.Experimental;
 using UnityEngine;
-//using static UnityEditor.Progress;
 
 [Serializable]
 public enum ItemType {
@@ -17,7 +15,7 @@ public enum ItemType {
 public class InventoryItem {
     public string itemName;
     public Sprite itemSprite;
-    public ItemType itemType;
+    public SpawnObjIndex itemType;
     public GameObject itemPrefab;
 }
 
@@ -27,16 +25,18 @@ public class Inventory : BasePanel {
     [SerializeField] Transform itemHolder;
     List<List<InventoryItem>> splittedSpawnableItems = new List<List<InventoryItem>>();
     int listIndex = 0;
-    public int ceilingItemAmount, 
-        ceilingMaxAmount = 3, 
-        wallItemAmount, 
-        wallItemMaxAmount = 3, 
-        floorItemAmount, 
-        floorItemMaxAmount = 3;
+    public InteractableObjectSetting currentItemsAmount;
+
+    public static Inventory instance;
+
+    private void Awake() {
+        if(instance == null) {
+            instance = this;
+        }
+    }
 
     private void Start() {
         splittedSpawnableItems = ListSplit(spawnableItemList);
-        ShowSplittedList();
     }
 
     #region Menu Panel
@@ -51,7 +51,7 @@ public class Inventory : BasePanel {
         ShowItems(splittedSpawnableItems[listIndex]);
     }
 
-    public List<InventoryItem> GetItemsByType(List<InventoryItem> itemsList, ItemType itemTypeToFilter) {
+    public List<InventoryItem> GetItemsByType(List<InventoryItem> itemsList, SpawnObjIndex itemTypeToFilter) {
         List<InventoryItem> itemsOfType = itemsList
             .Where(item => item.itemType == itemTypeToFilter)
             .ToList();
@@ -98,19 +98,26 @@ public class Inventory : BasePanel {
         for (int i = 0; i < itemList.Count; i++) {
             InventoryButton item = itemHolder.GetChild(i).GetComponent<InventoryButton>();
             item.AssignValue(itemList[i]);
-            if (itemList[i].itemType == ItemType.Ceiling) {
-                ItemAmountCheck(ceilingItemAmount, ceilingMaxAmount, item);
-            }else if(itemList[i].itemType == ItemType.Wall) {
-                ItemAmountCheck(wallItemAmount, wallItemMaxAmount, item);
-            } else if(itemList[i].itemType == ItemType.Floor) {
-                ItemAmountCheck(floorItemAmount, floorItemMaxAmount, item);
+            switch (itemList[i].itemType) {
+                case SpawnObjIndex.chair: 
+                ItemAmountCheck(ServerBroadCasting.Instance.CurServerDataSetting.chairLimit, ServerBroadCasting.Instance.DefaultServerDataSetting.chairLimit, item); break;
+                case SpawnObjIndex.sofa: 
+                ItemAmountCheck(ServerBroadCasting.Instance.CurServerDataSetting.sofaLimit, ServerBroadCasting.Instance.DefaultServerDataSetting.sofaLimit, item); break;
+                case SpawnObjIndex.table: 
+                ItemAmountCheck(ServerBroadCasting.Instance.CurServerDataSetting.tableLimit, ServerBroadCasting.Instance.DefaultServerDataSetting.tableLimit, item); break;
+                case SpawnObjIndex.ceilingFan: 
+                ItemAmountCheck(ServerBroadCasting.Instance.CurServerDataSetting.ceilingFanLimit, ServerBroadCasting.Instance.DefaultServerDataSetting.ceilingFanLimit, item); break;
+                case SpawnObjIndex.ceilingLamp: 
+                ItemAmountCheck(ServerBroadCasting.Instance.CurServerDataSetting.ceilingLampLimit, ServerBroadCasting.Instance.DefaultServerDataSetting.ceilingLampLimit, item); break;
+                case SpawnObjIndex.wallPhotoFrame:
+                ItemAmountCheck(ServerBroadCasting.Instance.CurServerDataSetting.wallPhotoFrameLimit, ServerBroadCasting.Instance.DefaultServerDataSetting.wallPhotoFrameLimit, item); break;
             }
             item.gameObject.SetActive(true);
         }
     }
 
     private void ItemAmountCheck(int currentAmount, int maxAmount, InventoryButton item) {
-        if (currentAmount >= maxAmount) {
+        if (currentAmount <= 0) {
             item.ButtonActivation(Color.red, false);
         } else {
             item.ButtonActivation(Color.green, true);

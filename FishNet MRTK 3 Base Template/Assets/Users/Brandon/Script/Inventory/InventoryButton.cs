@@ -14,17 +14,8 @@ public class InventoryButton : MonoBehaviour {
     [SerializeField] Inventory inventoryScript;
 
     public void SpawnObject() {
-        if (itemData.itemPrefab == null) return;
-        GameObject obj = Instantiate(itemData.itemPrefab, Camera.main.transform.position + new Vector3(0, 0, 5), Quaternion.identity);
-
-        if (itemData.itemType == ItemType.Ceiling) {
-            inventoryScript.ceilingItemAmount++;
-        } else if (itemData.itemType == ItemType.Wall) {
-            inventoryScript.wallItemAmount++;
-        } else if (itemData.itemType == ItemType.Floor) {
-            inventoryScript.floorItemAmount++;
-        }
-
+        ServerBroadCasting.Instance.currentSpawnObj = itemData.itemPrefab;
+        ServerBroadCasting.Instance.OnClientSpawn_Request(itemData.itemType);
         inventoryScript.ShowSplittedList();
     }
 
@@ -48,19 +39,33 @@ public class InventoryButton : MonoBehaviour {
         itemNameTextFieldPressed.text = itemData.itemName;
         itemSpriteImage.sprite = itemData.itemSprite;
         itemSpriteImagePreseed.sprite = itemData.itemSprite;
-        
+
+        if (ServerBroadCasting.Instance.CurServerDataSetting == null || ServerBroadCasting.Instance.DefaultServerDataSetting == null) return;
+
         switch(itemData.itemType) {
-            case ItemType.Ceiling:
-            itemAmountTextField.text = inventoryScript.ceilingItemAmount.ToString() + "/" + inventoryScript.ceilingMaxAmount.ToString();
-            itemAmountTextFieldPressed.text = inventoryScript.ceilingItemAmount.ToString() + "/" + inventoryScript.ceilingMaxAmount.ToString();
+            case SpawnObjIndex.chair:
+            itemAmountTextField.text = ServerBroadCasting.Instance.CurServerDataSetting.chairLimit.ToString() + "/" + ServerBroadCasting.Instance.DefaultServerDataSetting.chairLimit.ToString();
+            itemAmountTextFieldPressed.text = ServerBroadCasting.Instance.CurServerDataSetting.chairLimit.ToString() + "/" + ServerBroadCasting.Instance.CurServerDataSetting.chairLimit.ToString();
             break;
-            case ItemType.Wall:
-            itemAmountTextField.text = inventoryScript.wallItemAmount.ToString() + "/" + inventoryScript.wallItemMaxAmount.ToString();
-            itemAmountTextFieldPressed.text = inventoryScript.wallItemAmount.ToString() + "/" + inventoryScript.wallItemMaxAmount.ToString();
+            case SpawnObjIndex.sofa:
+            itemAmountTextField.text = ServerBroadCasting.Instance.CurServerDataSetting.sofaLimit.ToString() + "/" + ServerBroadCasting.Instance.DefaultServerDataSetting.sofaLimit.ToString();
+            itemAmountTextFieldPressed.text = ServerBroadCasting.Instance.CurServerDataSetting.sofaLimit.ToString() + "/" + ServerBroadCasting.Instance.DefaultServerDataSetting.sofaLimit.ToString();
             break;
-            case ItemType.Floor:
-            itemAmountTextField.text = inventoryScript.floorItemAmount.ToString() + "/" + inventoryScript.floorItemMaxAmount.ToString();
-            itemAmountTextFieldPressed.text = inventoryScript.floorItemAmount.ToString() + "/" + inventoryScript.floorItemMaxAmount.ToString();
+            case SpawnObjIndex.table:
+            itemAmountTextField.text = ServerBroadCasting.Instance.CurServerDataSetting.tableLimit.ToString() + "/" + ServerBroadCasting.Instance.DefaultServerDataSetting.tableLimit.ToString();
+            itemAmountTextFieldPressed.text = ServerBroadCasting.Instance.CurServerDataSetting.tableLimit.ToString() + "/" + ServerBroadCasting.Instance.DefaultServerDataSetting.tableLimit.ToString();
+            break;
+            case SpawnObjIndex.ceilingFan:
+            itemAmountTextField.text = ServerBroadCasting.Instance.CurServerDataSetting.ceilingFanLimit.ToString() + "/" + ServerBroadCasting.Instance.DefaultServerDataSetting.ceilingFanLimit.ToString();
+            itemAmountTextFieldPressed.text = ServerBroadCasting.Instance.CurServerDataSetting.ceilingFanLimit.ToString() + "/" + ServerBroadCasting.Instance.DefaultServerDataSetting.ceilingFanLimit.ToString();
+            break;
+            case SpawnObjIndex.ceilingLamp:
+            itemAmountTextField.text = ServerBroadCasting.Instance.CurServerDataSetting.ceilingLampLimit.ToString() + "/" + ServerBroadCasting.Instance.DefaultServerDataSetting.ceilingLampLimit.ToString();
+            itemAmountTextFieldPressed.text = ServerBroadCasting.Instance.CurServerDataSetting.ceilingLampLimit.ToString() + "/" + ServerBroadCasting.Instance.DefaultServerDataSetting.ceilingLampLimit.ToString();
+            break;
+            case SpawnObjIndex.wallPhotoFrame:
+            itemAmountTextField.text = ServerBroadCasting.Instance.CurServerDataSetting.wallPhotoFrameLimit.ToString() + "/" + ServerBroadCasting.Instance.DefaultServerDataSetting.wallPhotoFrameLimit.ToString();
+            itemAmountTextFieldPressed.text = ServerBroadCasting.Instance.CurServerDataSetting.wallPhotoFrameLimit.ToString() + "/" + ServerBroadCasting.Instance.DefaultServerDataSetting.wallPhotoFrameLimit.ToString();
             break;
         }
     }
