@@ -220,7 +220,6 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting>
        SpawnObjIndex objIndex = spawnData_BC.spawnObjIndex;
         //current approval
         bool isSpawnable = spawnData_BC.isSpawnable;
-
     }
 
     private void OnReceiveServerSpawnDeleteResponse(SpawnDeleteData_BC spawnData_BC)//Receive Server Spawn Delete Response
