@@ -4,10 +4,9 @@ using UnityEngine;
 using FishNet.Connection;
 using System.IO;
 using FishNet;
+using System;
 
-
-public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting>
-{
+public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting> {
     //[SyncVar]
     [SerializeField]
     public ServerDataSetting DefaultServerDataSetting;
@@ -18,12 +17,9 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting>
     public List<int> idList = new List<int>();
 
 
-    public GameObject currentSpawnObj;
-
-    private void OnEnable()
-    {
+    private void OnEnable() {
         InstanceFinder.ClientManager.RegisterBroadcast<ServerDefaultDataSetting_BC>(OnReceiveServerSettingBroadcast);
-       InstanceFinder.ServerManager.RegisterBroadcast<ServerDefaultDataSetting_BC>(OnReceiveClientServerSetting);
+        InstanceFinder.ServerManager.RegisterBroadcast<ServerDefaultDataSetting_BC>(OnReceiveClientServerSetting);
 
         InstanceFinder.ClientManager.RegisterBroadcast<ServerCurDataSetting_BC>(OnReceiveServerCurSettingBroadcast);
         InstanceFinder.ServerManager.RegisterBroadcast<ServerCurDataSetting_BC>(OnReceiveClientCurServerSetting);
@@ -35,10 +31,10 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting>
         InstanceFinder.ClientManager.RegisterBroadcast<SpawnDeleteData_BC>(OnReceiveServerSpawnDeleteResponse);
     }
 
-    private void OnDisable()
-    {
+
+    private void OnDisable() {
         InstanceFinder.ClientManager.UnregisterBroadcast<ServerDefaultDataSetting_BC>(OnReceiveServerSettingBroadcast);
-       InstanceFinder.ServerManager.UnregisterBroadcast<ServerDefaultDataSetting_BC>(OnReceiveClientServerSetting);
+        InstanceFinder.ServerManager.UnregisterBroadcast<ServerDefaultDataSetting_BC>(OnReceiveClientServerSetting);
 
         InstanceFinder.ServerManager.UnregisterBroadcast<SpawnData_BC>(OnReceiveClientSpawnRequest);
         InstanceFinder.ClientManager.UnregisterBroadcast<SpawnData_BC>(OnReceiveServerSpawnApproval);
@@ -48,57 +44,45 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting>
 
     }
 
-   
 
-    public override void OnStartServer()
-    {
+
+    public override void OnStartServer() {
         base.OnStartServer();
         base.NetworkManager.ServerManager.OnRemoteConnectionState += ServerManager_OnRemoteConnectionState;
         StartCoroutine(loadStreamingAssetFile());
-        
+
     }
-    private void Update()
-    {
-        if(Input.GetKeyUp(KeyCode.A))
-        {
+    private void Update() {
+        if (Input.GetKeyUp(KeyCode.A)) {
             ServerBroadCastSetting();
         }
     }
 
-    public override void OnStartClient()
-    {
+    public override void OnStartClient() {
         base.OnStartClient();
-        if (InstanceFinder.IsClient)
-        {
+        if (InstanceFinder.IsClient) {
             OnClientDefaultSetting_Request();
         }
     }
-    private void ServerManager_OnRemoteConnectionState(NetworkConnection arg1, FishNet.Transporting.RemoteConnectionStateArgs arg2)
-    {
-        if (arg2.ConnectionState == FishNet.Transporting.RemoteConnectionState.Started)
-        {
-            if (InstanceFinder.IsServer)
-            {
-               // Debug.Log("On Player Join then Server BroadCast::" + serverDataSetting.playerJoinLimit);
+    private void ServerManager_OnRemoteConnectionState(NetworkConnection arg1, FishNet.Transporting.RemoteConnectionStateArgs arg2) {
+        if (arg2.ConnectionState == FishNet.Transporting.RemoteConnectionState.Started) {
+            if (InstanceFinder.IsServer) {
+                // Debug.Log("On Player Join then Server BroadCast::" + serverDataSetting.playerJoinLimit);
                 //ServerBroadCastSetting();
             }
         }
     }
-  
-    IEnumerator loadStreamingAssetFile()
-    {
+
+    IEnumerator loadStreamingAssetFile() {
         string filePath = Path.Combine(Application.streamingAssetsPath, "serverConfig.json");
 
         string result;
 
-        if (filePath.Contains("://") || filePath.Contains(":///"))
-        {
+        if (filePath.Contains("://") || filePath.Contains(":///")) {
             WWW www = new WWW(filePath);
             yield return www;
             result = www.text;
-        }
-        else
-        {
+        } else {
             result = System.IO.File.ReadAllText(filePath);
         }
         DefaultServerDataSetting = JsonHelper.Instance.ServerDataSettingFromJSon(result);
@@ -113,8 +97,7 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting>
     //////////////////////////////////////////////////////////////////////////////////////
     private void ServerBroadCastSetting() // server BroadCast the Setting
     {
-        InstanceFinder.ServerManager.Broadcast(new ServerDefaultDataSetting_BC()
-        {
+        InstanceFinder.ServerManager.Broadcast(new ServerDefaultDataSetting_BC() {
             playerJoinLimit = DefaultServerDataSetting.playerJoinLimit,
             chairLimit = DefaultServerDataSetting.chairLimit,
             sofaLimit = DefaultServerDataSetting.sofaLimit,
@@ -128,8 +111,7 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting>
 
     private void ServerBroadCastCurSetting() // server BroadCast the Current Setting
     {
-        InstanceFinder.ServerManager.Broadcast(new ServerCurDataSetting_BC()
-        {
+        InstanceFinder.ServerManager.Broadcast(new ServerCurDataSetting_BC() {
             playerJoinLimit = CurServerDataSetting.playerJoinLimit,
             chairLimit = CurServerDataSetting.chairLimit,
             sofaLimit = CurServerDataSetting.sofaLimit,
@@ -146,50 +128,51 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting>
         InstanceFinder.ClientManager.Broadcast(new ServerDefaultDataSetting_BC());
         InstanceFinder.ClientManager.Broadcast(new ServerCurDataSetting_BC());
     }
-//---------------------------------------------------------------------------------------------------------------------//
-/// <summary>
-/// Spawn Object and Delete object reuqest
-/// </summary>
-/// <param name="spawnObjIndex"></param>
-    public void OnClientSpawn_Request(SpawnObjIndex spawnObjIndex)// client request spawn
+    //---------------------------------------------------------------------------------------------------------------------//
+    /// <summary>
+    /// Spawn Object and Delete object reuqest
+    /// </summary>
+    /// <param name="spawnObjIndex"></param>
+    public void OnClientSpawn_Request(SpawnObjIndex spawnObjIndex, string objName)// client request spawn
     {
-        InstanceFinder.ClientManager.Broadcast(new SpawnData_BC()
-        {
+        InstanceFinder.ClientManager.Broadcast(new SpawnData_BC() {
             spawnObjIndex = spawnObjIndex,
-            isSpawnable = false
+            isSpawnable = false,
+            objName = objName
         });
     }
-    public void OnClientSpawnObjectDelete_Request(SpawnObjIndex spawnObjIndex)// client request spawn object delete
+    public void OnClientSpawnObjectDelete_Request(SpawnObjIndex spawnObjIndex, string objName)// client request spawn object delete
     {
-        InstanceFinder.ClientManager.Broadcast(new SpawnDeleteData_BC()
-        {
+        InstanceFinder.ClientManager.Broadcast(new SpawnDeleteData_BC() {
             spawnObjIndex = spawnObjIndex,
-            isDeleteable = false
+            isDeleteable = false,
+            objName = objName
         });
     }
-    private void OnClientSpawnRequest_CallBack(SpawnObjIndex spawnObjIndex) //client requested spawn , server Broadcast 
+    private void OnClientSpawnRequest_CallBack(SpawnData_BC spawnData_BC) //client requested spawn , server Broadcast 
     {
-        SwitchSpawnRequestResponse(spawnObjIndex);
+        SwitchSpawnRequestResponse(spawnData_BC);
     }
     private void OnClientSpawnObjDeleteRequest_CallBack(SpawnDeleteData_BC spawnObjIndex) //client requested spawn obj delete, server Broadcast 
     {
         SwitchSpawnObjDeleteRequestResponse(spawnObjIndex);
     }
 
-    private void OnServerBroadcastSpawnRequest(SpawnObjIndex spawnObjIndex,bool isSpawnable)//server braodcast spawnable
+    private void OnServerBroadcastSpawnRequest(SpawnData_BC spawnData_BC)//server braodcast spawnable
     {
-        InstanceFinder.ServerManager.Broadcast(new SpawnData_BC()
-        {
-            spawnObjIndex = spawnObjIndex,
-            isSpawnable = isSpawnable
+        InstanceFinder.ServerManager.Broadcast(new SpawnData_BC() {
+            spawnObjIndex = spawnData_BC.spawnObjIndex,
+            isSpawnable = spawnData_BC.isSpawnable,
+            objName = spawnData_BC.objName
         });
     }
     private void OnServerBroadcastSpawnObjDeleteRequest(SpawnDeleteData_BC SpawnDeleteData_BC)//server braodcast spawnable delete
     {
-        InstanceFinder.ServerManager.Broadcast(new SpawnDeleteData_BC()
-        {
+        InstanceFinder.ServerManager.Broadcast(new SpawnDeleteData_BC() {
             spawnObjIndex = SpawnDeleteData_BC.spawnObjIndex,
-            isDeleteable = SpawnDeleteData_BC.isDeleteable
+            isDeleteable = SpawnDeleteData_BC.isDeleteable,
+            objName = SpawnDeleteData_BC.objName
+
         });
     }
     //---------------------------------------------------------------------------------------------------------------------------//
@@ -223,7 +206,7 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting>
         setting.wallPhotoFrameLimit = setting_BC.wallPhotoFrameLimit;
         setting.coachJoinLimit = setting_BC.coachJoinLimit;
         CurServerDataSetting = setting;
-		Inventory.instance.ShowSplittedList();
+        Inventory.instance.ShowSplittedList();
     }
 
     private void OnReceiveClientServerSetting(NetworkConnection networkConnection, ServerDefaultDataSetting_BC setting_BC)//Receive Client BroadCast for Setting
@@ -231,7 +214,7 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting>
         ServerBroadCastSetting();
     }
     private void OnReceiveClientCurServerSetting(NetworkConnection networkConnection, ServerCurDataSetting_BC setting_BC)//Receive Client BroadCast for cur Setting
-   {
+    {
         ServerBroadCastCurSetting();
     }
     //----------------------------------------------------------------------------------------------------------------------------------------------------------------//
@@ -240,8 +223,9 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting>
     /// </summary>
     private void OnReceiveClientSpawnRequest(NetworkConnection networkConnection, SpawnData_BC spawnData_BC)//Receive Client spawn request
     {
-        OnClientSpawnRequest_CallBack(spawnData_BC.spawnObjIndex);
+        OnClientSpawnRequest_CallBack(spawnData_BC);
     }
+
     private void OnReceiveClientSpawnObjectDeleteRequest(NetworkConnection connection, SpawnDeleteData_BC spawnDeleteData_BC)//Receive Client spawn object delete request
     {
         OnClientSpawnObjDeleteRequest_CallBack(spawnDeleteData_BC);
@@ -249,13 +233,10 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting>
     private void OnReceiveServerSpawnApproval(SpawnData_BC spawnData_BC)//Receive Server Spawn Approval
     {
         //current spawn index from server
-       SpawnObjIndex objIndex = spawnData_BC.spawnObjIndex;
+        SpawnObjIndex objIndex = spawnData_BC.spawnObjIndex;
         //current approval
         bool isSpawnable = spawnData_BC.isSpawnable;
 
-        if (isSpawnable) {
-            TemperoryScript.instance.SpawnObj(currentSpawnObj);
-        }
     }
 
     private void OnReceiveServerSpawnDeleteResponse(SpawnDeleteData_BC spawnData_BC)//Receive Server Spawn Delete Response
@@ -266,126 +247,97 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting>
     }
 
     //------------------------------------------------------------------------------------------------------------------------------------------------------------------//
-    private void SwitchSpawnRequestResponse(SpawnObjIndex spawnObjIndex)
-    {
-        switch (spawnObjIndex)
-        {
+    private void SwitchSpawnRequestResponse(SpawnData_BC spawnData_BC) {
+        switch (spawnData_BC.spawnObjIndex) {
             case SpawnObjIndex.chair:
-                if (CurServerDataSetting.chairLimit > 0)
-                {
-                    CurServerDataSetting.chairLimit--;
-                    OnServerBroadcastSpawnRequest(spawnObjIndex, true);
-                }
-                else
-                {
-                    OnServerBroadcastSpawnRequest(spawnObjIndex, false);
-                }
-                break;
+            if (CurServerDataSetting.chairLimit > 0) {
+                CurServerDataSetting.chairLimit--;
+                spawnData_BC.isSpawnable = true;
+            } else {
+                spawnData_BC.isSpawnable = false;
+            }
+            break;
             case SpawnObjIndex.sofa:
-                if (CurServerDataSetting.sofaLimit > 0)
-                {
-                    CurServerDataSetting.sofaLimit--;
-                    OnServerBroadcastSpawnRequest(spawnObjIndex, true);
-                }
-                else
-                {
-                    OnServerBroadcastSpawnRequest(spawnObjIndex, false);
-                }
-                break;
+            if (CurServerDataSetting.sofaLimit > 0) {
+                CurServerDataSetting.sofaLimit--;
+                spawnData_BC.isSpawnable = true;
+            } else {
+                spawnData_BC.isSpawnable = false;
+            }
+            break;
             case SpawnObjIndex.table:
-                if (CurServerDataSetting.tableLimit > 0)
-                {
-                    CurServerDataSetting.tableLimit--;
-                    OnServerBroadcastSpawnRequest(spawnObjIndex, true);
-                }
-                else
-                {
-                    OnServerBroadcastSpawnRequest(spawnObjIndex, false);
-                }
-                break;
+            if (CurServerDataSetting.tableLimit > 0) {
+                CurServerDataSetting.tableLimit--;
+                spawnData_BC.isSpawnable = true;
+            } else {
+                spawnData_BC.isSpawnable = false;
+            }
+            break;
             case SpawnObjIndex.ceilingFan:
-                if (CurServerDataSetting.ceilingFanLimit > 0)
-                {
-                    CurServerDataSetting.ceilingFanLimit--;
-                    OnServerBroadcastSpawnRequest(spawnObjIndex, true);
-                }
-                else
-                {
-                    OnServerBroadcastSpawnRequest(spawnObjIndex, false);
-                }
-                break;
+            if (CurServerDataSetting.ceilingFanLimit > 0) {
+                CurServerDataSetting.ceilingFanLimit--;
+                spawnData_BC.isSpawnable = true;
+            } else {
+                spawnData_BC.isSpawnable = false;
+            }
+            break;
             case SpawnObjIndex.ceilingLamp:
-                if (CurServerDataSetting.ceilingLampLimit > 0)
-                {
-                    CurServerDataSetting.ceilingLampLimit--;
-                    OnServerBroadcastSpawnRequest(spawnObjIndex, true);
-                }
-                else
-                {
-                    OnServerBroadcastSpawnRequest(spawnObjIndex, false);
-                }
-                break;
+            if (CurServerDataSetting.ceilingLampLimit > 0) {
+                CurServerDataSetting.ceilingLampLimit--;
+                spawnData_BC.isSpawnable = true;
+            } else {
+                spawnData_BC.isSpawnable = false;
+            }
+            break;
             case SpawnObjIndex.wallPhotoFrame:
-                if (CurServerDataSetting.wallPhotoFrameLimit > 0)
-                {
-                    CurServerDataSetting.wallPhotoFrameLimit--;
-                    OnServerBroadcastSpawnRequest(spawnObjIndex, true);
-                }
-                else
-                {
-                    OnServerBroadcastSpawnRequest(spawnObjIndex, false);
-                }
-                break;
+            if (CurServerDataSetting.wallPhotoFrameLimit > 0) {
+                CurServerDataSetting.wallPhotoFrameLimit--;
+                spawnData_BC.isSpawnable = true;
+            } else {
+                spawnData_BC.isSpawnable = false;
+            }
+            break;
         }
-		Inventory.instance.ShowSplittedList();
         ServerBroadCastCurSetting();
+        OnServerBroadcastSpawnRequest(spawnData_BC);
     }
 
-    private void SwitchSpawnObjDeleteRequestResponse(SpawnDeleteData_BC SpawnDeleteData_BC)
-    {
-        switch (SpawnDeleteData_BC.spawnObjIndex)
-        {
+    private void SwitchSpawnObjDeleteRequestResponse(SpawnDeleteData_BC SpawnDeleteData_BC) {
+        switch (SpawnDeleteData_BC.spawnObjIndex) {
             case SpawnObjIndex.chair:
-                if (CurServerDataSetting.chairLimit < DefaultServerDataSetting.chairLimit)
-                {
-                    CurServerDataSetting.chairLimit++;
-                }
+            if (CurServerDataSetting.chairLimit < DefaultServerDataSetting.chairLimit) {
+                CurServerDataSetting.chairLimit++;
+            }
 
-                break;
+            break;
             case SpawnObjIndex.sofa:
-                if (CurServerDataSetting.sofaLimit < DefaultServerDataSetting.sofaLimit)
-                {
-                    CurServerDataSetting.sofaLimit++;
-                }
-                break;
+            if (CurServerDataSetting.sofaLimit < DefaultServerDataSetting.sofaLimit) {
+                CurServerDataSetting.sofaLimit++;
+            }
+            break;
             case SpawnObjIndex.table:
-                if (CurServerDataSetting.tableLimit < DefaultServerDataSetting.tableLimit)
-                {
-                    CurServerDataSetting.tableLimit++;
-                }
-                break;
+            if (CurServerDataSetting.tableLimit < DefaultServerDataSetting.tableLimit) {
+                CurServerDataSetting.tableLimit++;
+            }
+            break;
             case SpawnObjIndex.ceilingFan:
-                if (CurServerDataSetting.ceilingFanLimit < DefaultServerDataSetting.ceilingFanLimit)
-                {
-                    CurServerDataSetting.ceilingFanLimit++;
-                }
-                break;
+            if (CurServerDataSetting.ceilingFanLimit < DefaultServerDataSetting.ceilingFanLimit) {
+                CurServerDataSetting.ceilingFanLimit++;
+            }
+            break;
             case SpawnObjIndex.ceilingLamp:
-                if (CurServerDataSetting.ceilingLampLimit < DefaultServerDataSetting.ceilingLampLimit)
-                {
-                    CurServerDataSetting.ceilingLampLimit++;
-                }
-                break;
+            if (CurServerDataSetting.ceilingLampLimit < DefaultServerDataSetting.ceilingLampLimit) {
+                CurServerDataSetting.ceilingLampLimit++;
+            }
+            break;
             case SpawnObjIndex.wallPhotoFrame:
-                if (CurServerDataSetting.wallPhotoFrameLimit < DefaultServerDataSetting.wallPhotoFrameLimit)
-                {
-                    CurServerDataSetting.wallPhotoFrameLimit++;
-                }
-                break;
+            if (CurServerDataSetting.wallPhotoFrameLimit < DefaultServerDataSetting.wallPhotoFrameLimit) {
+                CurServerDataSetting.wallPhotoFrameLimit++;
+            }
+            break;
         }
         SpawnDeleteData_BC.isDeleteable = true;
         ServerBroadCastCurSetting();
         OnServerBroadcastSpawnObjDeleteRequest(SpawnDeleteData_BC);
     }
 }
-

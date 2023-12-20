@@ -29,11 +29,13 @@ public struct ServerCurDataSetting_BC : IBroadcast {
 public struct SpawnData_BC : IBroadcast {
     public SpawnObjIndex spawnObjIndex;
     public bool isSpawnable;
+    public string objName;
 }
 
 public struct SpawnDeleteData_BC : IBroadcast {
     public SpawnObjIndex spawnObjIndex;
     public bool isDeleteable;
+    public string objName;
 }
 /// <summary>
 /// Classes
