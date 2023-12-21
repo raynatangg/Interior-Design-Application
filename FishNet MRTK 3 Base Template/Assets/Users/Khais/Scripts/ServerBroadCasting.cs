@@ -16,7 +16,13 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting>
     //[SyncVar]
     public List<int> idList = new List<int>();
 
+    public delegate void OnClientReceiveSpawnObjApproval(SpawnData_BC spawnData_BC);
+    public delegate void OnClientReceiveDeletedSpawnObjApproval(SpawnDeleteData_BC spawnData_BC);
+    public delegate void OnClientReceiveCurData();
 
+    public OnClientReceiveDeletedSpawnObjApproval onClientReceiveDeletedSpawnObjApproval;
+    public OnClientReceiveSpawnObjApproval onClientReceiveSpawnObjApproval;
+    public OnClientReceiveCurData onClientReceiveCurData;
     private void OnEnable()
     {
         InstanceFinder.ClientManager.RegisterBroadcast<ServerDefaultDataSetting_BC>(OnReceiveServerSettingBroadcast);
@@ -226,6 +232,7 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting>
         setting.wallPhotoFrameLimit = setting_BC.wallPhotoFrameLimit;
         setting.coachJoinLimit = setting_BC.coachJoinLimit;
         CurServerDataSetting = setting;
+        onClientReceiveCurData();
        // Inventory.instance.ShowSplittedList();
     }
 
@@ -257,12 +264,15 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting>
         //current approval
         bool isSpawnable = spawnData_BC.isSpawnable;
 
+        onClientReceiveSpawnObjApproval(spawnData_BC);
+
     }
 
     private void OnReceiveServerSpawnDeleteResponse(SpawnDeleteData_BC spawnData_BC)//Receive Server Spawn Delete Response
     {
         //current spawn object index from server to delete
         SpawnObjIndex objIndex = spawnData_BC.spawnObjIndex;
+        onClientReceiveDeletedSpawnObjApproval(spawnData_BC);
 
     }
 
