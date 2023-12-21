@@ -6,6 +6,7 @@ using System.Diagnostics;
 using System.Net;
 using System.Net.Sockets;
 using System.Threading;
+using FishNet.CustomFishNet;
 using LiteNetLib.Layers;
 using LiteNetLib.Utils;
 
@@ -559,7 +560,7 @@ namespace LiteNetLib
                     _netEventsProduceQueue.Enqueue(evt);
             }
         }
-
+        
         private void ProcessEvent(NetEvent evt)
         {
             NetDebug.Write("[NM] Processing event: " + evt.Type);
@@ -577,6 +578,7 @@ namespace LiteNetLib
                         SocketErrorCode = evt.ErrorCode
                     };
                     _netEventListener.OnPeerDisconnected(evt.Peer, info);
+                    FishnetInfoGetter.Instance.onDisconnected(evt.Peer, info);
                     break;
                 case NetEvent.EType.Receive:
                     _netEventListener.OnNetworkReceive(evt.Peer, evt.DataReader, evt.ChannelNumber, evt.DeliveryMethod);
