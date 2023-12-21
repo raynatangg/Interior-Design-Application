@@ -1,3 +1,4 @@
+using MixedReality.Toolkit.UX;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -18,7 +19,8 @@ public class Inventory : BasePanel {
     [SerializeField] Transform itemHolder;
     List<List<InventoryItem>> splittedSpawnableItems = new List<List<InventoryItem>>();
     int listIndex = 0;
-    public InteractableObjectSetting currentItemsAmount;
+
+    public GameObject loadingPanel, errorPanel;
 
     public static Inventory instance;
 
@@ -42,6 +44,14 @@ public class Inventory : BasePanel {
     public void ShowSplittedList() {
         TurnOffAllItems();
         ShowItems(splittedSpawnableItems[listIndex]);
+    }
+
+    public void ActivationButtons(bool isActive) {
+        for (int i = 0; i < itemHolder.childCount; i++) {
+            InventoryButton buttonParent = itemHolder.GetChild(i).GetComponent<InventoryButton>();
+            PressableButton button = buttonParent.transform.GetChild(0).GetComponent<PressableButton>();
+            button.enabled = isActive;
+        }
     }
 
     public List<InventoryItem> GetItemsByType(List<InventoryItem> itemsList, SpawnObjIndex itemTypeToFilter) {

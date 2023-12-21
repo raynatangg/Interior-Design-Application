@@ -15,10 +15,12 @@ public class TemperoryScript : MonoBehaviour
     }
 
     public void SpawnObj(string objName,bool isSpawnable) {
-       
+        Inventory.instance.loadingPanel.SetActive(false);
         if (isSpawnable) {
             GameObject obj = Instantiate(Inventory.instance.spawnableItemList.FirstOrDefault(item => item.itemName == objName).itemPrefab, Camera.main.transform.position + new Vector3(0, 0, 5), Quaternion.identity);
             obj.name = objName;
+        } else {
+            Inventory.instance.errorPanel.SetActive(true);
         }
     }
 

@@ -14,9 +14,10 @@ public class InventoryButton : MonoBehaviour {
     [SerializeField] Inventory inventoryScript;
 
     public void SpawnObject() {
+        Inventory.instance.ActivationButtons(false);
+        Inventory.instance.loadingPanel.SetActive(true);
         ServerBroadCasting.Instance.OnClientSpawn_Request(itemData.itemType, itemData.itemName);
         inventoryScript.ShowSplittedList();
-       
     }
 
     public void AssignValue(InventoryItem itemData) {

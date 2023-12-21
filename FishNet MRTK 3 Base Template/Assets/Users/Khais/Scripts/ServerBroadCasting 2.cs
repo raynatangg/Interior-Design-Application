@@ -236,7 +236,6 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting> 
         SpawnObjIndex objIndex = spawnData_BC.spawnObjIndex;
         //current approval
         bool isSpawnable = spawnData_BC.isSpawnable;
-
         TemperoryScript.instance.SpawnObj(spawnData_BC.objName, isSpawnable);
 
     }
