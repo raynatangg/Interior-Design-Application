@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,22 +15,25 @@ public class TemperoryScript : MonoBehaviour
         if (instance == null) {
             instance = this;
         }
+
+        ServerBroadCasting.Instance.onClientReceiveSpawnObjApproval += SpawnObj;
+        ServerBroadCasting.Instance.onClientReceiveDeletedSpawnObjApproval += DeleteSpawnedObj;
     }
 
     // Will Need to Combine With Hari's Spawnning Function
-    public void SpawnObj(string objName,bool isSpawnable) {
+    public void SpawnObj(SpawnData_BC spawnData_BC) {
         Inventory.instance.loadingPanel.SetActive(false);
-        if (isSpawnable) {
-            GameObject obj = Instantiate(Inventory.instance.spawnableItemList.FirstOrDefault(item => item.itemName == objName).itemPrefab, Camera.main.transform.position + new Vector3(0, 0, 5), Quaternion.identity);
+        if (spawnData_BC.isSpawnable) {
+            GameObject obj = Instantiate(Inventory.instance.spawnableItemList.FirstOrDefault(item => item.itemName == spawnData_BC.objName).itemPrefab, Camera.main.transform.position + new Vector3(0, 0, 5), Quaternion.identity);
             SpawnedObjectScript objScript = obj.GetComponent<SpawnedObjectScript>();
-            objScript.objData = Inventory.instance.spawnableItemList.FirstOrDefault(item => item.itemName == objName);
-            obj.name = objName;
+            objScript.objData = Inventory.instance.spawnableItemList.FirstOrDefault(item => item.itemName == spawnData_BC.objName);
+            obj.name = spawnData_BC.objName;
         } else {
             Inventory.instance.errorPanel.SetActive(true);
         }
     }
 
-    public void DeleteSpawnedObj() {
+    public void DeleteSpawnedObj(SpawnDeleteData_BC spawnData_BC) {
         Destroy(deleteObj);
     }
 

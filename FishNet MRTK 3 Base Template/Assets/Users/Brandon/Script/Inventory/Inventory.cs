@@ -16,7 +16,7 @@ public class InventoryItem {
 public class Inventory : BasePanel {
     public List<InventoryItem> spawnableItemList = new List<InventoryItem>();
     [SerializeField] int groupSize;
-    [SerializeField] Transform itemHolder;
+    [SerializeField] InventoryButton[] inventoryButtons;
     List<List<InventoryItem>> splittedSpawnableItems = new List<List<InventoryItem>>();
     int listIndex = 0;
 
@@ -25,13 +25,14 @@ public class Inventory : BasePanel {
     public static Inventory instance;
 
     private void Awake() {
-        if(instance == null) {
+        if (instance == null) {
             instance = this;
         }
     }
 
     private void Start() {
         splittedSpawnableItems = ListSplit(spawnableItemList);
+        ServerBroadCasting.Instance.onClientReceiveCurData += ShowSplittedList;
     }
 
     #region Menu Panel
@@ -47,10 +48,14 @@ public class Inventory : BasePanel {
     }
 
     public void ActivationButtons(bool isActive) {
-        for (int i = 0; i < itemHolder.childCount; i++) {
-            InventoryButton buttonParent = itemHolder.GetChild(i).GetComponent<InventoryButton>();
-            PressableButton button = buttonParent.transform.GetChild(0).GetComponent<PressableButton>();
-            button.enabled = isActive;
+        //for (int i = 0; i < itemHolder.childCount; i++) {
+        //    InventoryButton buttonParent = itemHolder.GetChild(i).GetComponent<InventoryButton>();
+        //    PressableButton button = buttonParent.transform.GetChild(0).GetComponent<PressableButton>();
+        //    button.enabled = isActive;
+        //}
+
+        for (int i = 0; i < inventoryButtons.Length; i++) {
+            inventoryButtons[i].buttonObj.enabled = isActive;
         }
     }
 
@@ -63,9 +68,13 @@ public class Inventory : BasePanel {
     }
 
     private void TurnOffAllItems() {
-        for (int i = 0; i < itemHolder.childCount; i++) {
-            itemHolder.GetChild(i).GetComponent<InventoryButton>().ButtonActivation(Color.red, false);
-            itemHolder.GetChild(i).gameObject.SetActive(false);
+        //for (int i = 0; i < itemHolder.childCount; i++) {
+        //    itemHolder.GetChild(i).GetComponent<InventoryButton>().ButtonActivation(Color.red, false);
+        //    itemHolder.GetChild(i).gameObject.SetActive(false);
+        //}
+        for (int i = 0; i < inventoryButtons.Length; i++) {
+            inventoryButtons[i].ButtonActivation(Color.red, false);
+            inventoryButtons[i].gameObject.SetActive(false);
         }
     }
 
@@ -99,27 +108,27 @@ public class Inventory : BasePanel {
 
     private void ShowItems(List<InventoryItem> itemList) {
         for (int i = 0; i < itemList.Count; i++) {
-            InventoryButton item = itemHolder.GetChild(i).GetComponent<InventoryButton>();
-            item.AssignValue(itemList[i]);
+            inventoryButtons[i].AssignValue(itemList[i]);
+
             switch (itemList[i].itemType) {
-                case SpawnObjIndex.chair: 
-                ItemAmountCheck(ServerBroadCasting.Instance.CurServerDataSetting.chairLimit, ServerBroadCasting.Instance.DefaultServerDataSetting.chairLimit, item); break;
-                case SpawnObjIndex.sofa: 
-                ItemAmountCheck(ServerBroadCasting.Instance.CurServerDataSetting.sofaLimit, ServerBroadCasting.Instance.DefaultServerDataSetting.sofaLimit, item); break;
-                case SpawnObjIndex.table: 
-                ItemAmountCheck(ServerBroadCasting.Instance.CurServerDataSetting.tableLimit, ServerBroadCasting.Instance.DefaultServerDataSetting.tableLimit, item); break;
-                case SpawnObjIndex.ceilingFan: 
-                ItemAmountCheck(ServerBroadCasting.Instance.CurServerDataSetting.ceilingFanLimit, ServerBroadCasting.Instance.DefaultServerDataSetting.ceilingFanLimit, item); break;
-                case SpawnObjIndex.ceilingLamp: 
-                ItemAmountCheck(ServerBroadCasting.Instance.CurServerDataSetting.ceilingLampLimit, ServerBroadCasting.Instance.DefaultServerDataSetting.ceilingLampLimit, item); break;
+                case SpawnObjIndex.chair:
+                ItemAmountCheck(ServerBroadCasting.Instance.CurServerDataSetting.chairLimit, inventoryButtons[i]); break;
+                case SpawnObjIndex.sofa:
+                ItemAmountCheck(ServerBroadCasting.Instance.CurServerDataSetting.sofaLimit, inventoryButtons[i]); break;
+                case SpawnObjIndex.table:
+                ItemAmountCheck(ServerBroadCasting.Instance.CurServerDataSetting.tableLimit, inventoryButtons[i]); break;
+                case SpawnObjIndex.ceilingFan:
+                ItemAmountCheck(ServerBroadCasting.Instance.CurServerDataSetting.ceilingFanLimit, inventoryButtons[i]); break;
+                case SpawnObjIndex.ceilingLamp:
+                ItemAmountCheck(ServerBroadCasting.Instance.CurServerDataSetting.ceilingLampLimit, inventoryButtons[i]); break;
                 case SpawnObjIndex.wallPhotoFrame:
-                ItemAmountCheck(ServerBroadCasting.Instance.CurServerDataSetting.wallPhotoFrameLimit, ServerBroadCasting.Instance.DefaultServerDataSetting.wallPhotoFrameLimit, item); break;
+                ItemAmountCheck(ServerBroadCasting.Instance.CurServerDataSetting.wallPhotoFrameLimit, inventoryButtons[i]); break;
             }
-            item.gameObject.SetActive(true);
+            inventoryButtons[i].gameObject.SetActive(true);
         }
     }
 
-    private void ItemAmountCheck(int currentAmount, int maxAmount, InventoryButton item) {
+    private void ItemAmountCheck(int currentAmount, InventoryButton item) {
         if (currentAmount <= 0) {
             item.ButtonActivation(Color.red, false);
         } else {

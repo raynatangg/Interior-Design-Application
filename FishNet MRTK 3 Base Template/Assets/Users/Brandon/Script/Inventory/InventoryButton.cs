@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 public class InventoryButton : MonoBehaviour {
     InventoryItem itemData;
-    [SerializeField] GameObject buttonObj;
+    public PressableButton buttonObj;
     [SerializeField] TMP_Text itemNameTextField, itemNameTextFieldPressed;
     [SerializeField] SpriteRenderer itemSpriteImage, itemSpriteImagePreseed;
     [SerializeField] TMP_Text itemAmountTextField, itemAmountTextFieldPressed;
@@ -32,7 +32,7 @@ public class InventoryButton : MonoBehaviour {
         itemSpriteImagePreseed.color = color;
         itemAmountTextField.color = color;
         itemAmountTextFieldPressed.color = color;
-        buttonObj.GetComponent<PressableButton>().enabled = isActive;
+        buttonObj.enabled = isActive;
     }
 
     private void ShowUi() {
