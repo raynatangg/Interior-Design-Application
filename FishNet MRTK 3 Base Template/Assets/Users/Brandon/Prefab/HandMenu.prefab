@@ -5469,6 +5469,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 4206755021281097458}
+        m_TargetAssemblyTypeName: PlayerState, Assembly-CSharp
+        m_MethodName: SwitchMode
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 1
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   <OnEnabled>k__BackingField:
     m_PersistentCalls:
       m_Calls: []
@@ -6990,6 +7002,18 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: BasePanel, Assembly-CSharp
         m_MethodName: OnOffPanel
         m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 4206755021281097458}
+        m_TargetAssemblyTypeName: PlayerState, Assembly-CSharp
+        m_MethodName: SwitchMode
+        m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -14328,7 +14352,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 344438793174616590}
         m_TargetAssemblyTypeName: MicControl, Assembly-CSharp
         m_MethodName: ToggleMuted
         m_Mode: 6
@@ -15166,7 +15190,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 344438793174616590}
         m_TargetAssemblyTypeName: MicControl, Assembly-CSharp
         m_MethodName: ToggleMuted
         m_Mode: 6
@@ -19466,6 +19490,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 839289197644262388}
+  - component: {fileID: 344438793174616590}
   m_Layer: 0
   m_Name: Audio Setting
   m_TagString: Untagged
@@ -19491,6 +19516,19 @@ Transform:
   - {fileID: 949947356624168786}
   m_Father: {fileID: 5195913155706978358}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &344438793174616590
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6532278336377743386}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1228e9c324ace724a867d8d5339a305e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DissonanceComms: {fileID: 0}
 --- !u!1 &6534501674317158516
 GameObject:
   m_ObjectHideFlags: 0
@@ -23048,7 +23086,19 @@ MonoBehaviour:
         m_Calls: []
   <OnClicked>k__BackingField:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 4206755021281097458}
+        m_TargetAssemblyTypeName: PlayerState, Assembly-CSharp
+        m_MethodName: SwitchMode
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 2
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   <OnEnabled>k__BackingField:
     m_PersistentCalls:
       m_Calls: []
@@ -25514,6 +25564,7 @@ GameObject:
   - component: {fileID: 5812777344887802428}
   - component: {fileID: 1637126639071162453}
   - component: {fileID: 1700525645003455477}
+  - component: {fileID: 4206755021281097458}
   m_Layer: 0
   m_Name: HandMenu
   m_TagString: Untagged
@@ -25656,6 +25707,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bindingProfile: {fileID: 11400000, guid: c2554c7933796464c965ae0c4acf9561, type: 2}
+--- !u!114 &4206755021281097458
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8996486172749473558}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d22aa0a0e2c8c1844bd50e39f5c0f0cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  instance: {fileID: 0}
+  currentState: 1
 --- !u!1 &9085075039698584937
 GameObject:
   m_ObjectHideFlags: 0

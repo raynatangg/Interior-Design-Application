@@ -8,20 +8,29 @@ public class TemperoryScript : MonoBehaviour
 {
     public static TemperoryScript instance;
 
+    public GameObject deleteObj;
+
     private void Awake() {
         if (instance == null) {
             instance = this;
         }
     }
 
+    // Will Need to Combine With Hari's Spawnning Function
     public void SpawnObj(string objName,bool isSpawnable) {
         Inventory.instance.loadingPanel.SetActive(false);
         if (isSpawnable) {
             GameObject obj = Instantiate(Inventory.instance.spawnableItemList.FirstOrDefault(item => item.itemName == objName).itemPrefab, Camera.main.transform.position + new Vector3(0, 0, 5), Quaternion.identity);
+            SpawnedObjectScript objScript = obj.GetComponent<SpawnedObjectScript>();
+            objScript.objData = Inventory.instance.spawnableItemList.FirstOrDefault(item => item.itemName == objName);
             obj.name = objName;
         } else {
             Inventory.instance.errorPanel.SetActive(true);
         }
+    }
+
+    public void DeleteSpawnedObj() {
+        Destroy(deleteObj);
     }
 
     public bool ValidateIPAddress(string ipAddress) {

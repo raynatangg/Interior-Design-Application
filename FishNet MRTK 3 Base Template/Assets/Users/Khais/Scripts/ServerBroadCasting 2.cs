@@ -245,6 +245,11 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting> 
         //current spawn object index from server to delete
         SpawnObjIndex objIndex = spawnData_BC.spawnObjIndex;
 
+        bool canBeDeleted = spawnData_BC.isDeleteable;
+
+        if (canBeDeleted) {
+            TemperoryScript.instance.DeleteSpawnedObj();
+        }
     }
 
     //------------------------------------------------------------------------------------------------------------------------------------------------------------------//
