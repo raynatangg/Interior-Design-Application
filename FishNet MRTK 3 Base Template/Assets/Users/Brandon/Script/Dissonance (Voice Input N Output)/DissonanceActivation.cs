@@ -15,8 +15,6 @@ public class DissonanceActivation : NetworkBehaviour {
     [SerializeField] ObjClass[] objs;
     [SerializeField] GameObject player;
 
-    [SyncVar] int currentPlayerCount = -1;
-
     public override void OnStartServer() {
         base.OnStartServer();
         ActiveChatRoom();
@@ -25,7 +23,6 @@ public class DissonanceActivation : NetworkBehaviour {
     public override void OnStartClient() {
         base.OnStartClient();
         ActiveChatRoom();
-        currentPlayerCount += 1;
         Instantiate(player);
     }
 
