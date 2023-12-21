@@ -1,20 +1,10 @@
-using FishNet.Managing;
-using FishNet.Managing.Logging;
+
 using FishNet.Transporting;
 using FishNet.Discovery;
-using System;
 using System.Net;
-using System.Net.Sockets;
-using System.Threading;
-using System.Threading.Tasks;
 using UnityEngine;
 using System.Collections.Generic;
-using UnityEngine.UI;
 using FishNet;
-using FishNet.Authenticating;
-using FishNet.Connection;
-using FishNet.Managing.Server;
-using GameKit.Utilities;
 
 public class MainNetworkDiscovery : Singleton<MainNetworkDiscovery>
 {
@@ -44,8 +34,8 @@ public class MainNetworkDiscovery : Singleton<MainNetworkDiscovery>
         else
         {
             //InstanceFinder.ClientManager.StartConnection("192.168.23.1");
-            // APIConnection.Instance.OnLogin("192.168.10.16");
-            APIConnection.Instance.OnLogin("192.168.10.36");
+            APIConnection.Instance.OnLogin("192.168.10.16");
+            //APIConnection.Instance.OnLogin("192.168.10.37");
         }
     }
     private void OnGUI()

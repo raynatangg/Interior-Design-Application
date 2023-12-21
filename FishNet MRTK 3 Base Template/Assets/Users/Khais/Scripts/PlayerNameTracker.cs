@@ -1,5 +1,4 @@
 using FishNet.Connection;
-using FishNet.Managing;
 using FishNet.Object;
 using FishNet.Object.Synchronizing;
 using FishNet.Transporting;
@@ -7,7 +6,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using static UnityEngine.Mesh;
 
 public class PlayerNameTracker : SingletonNetworkBehaviour<PlayerNameTracker>
 {

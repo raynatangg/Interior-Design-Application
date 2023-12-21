@@ -781,6 +781,7 @@ GameObject:
   - component: {fileID: 1780976400}
   - component: {fileID: 1780976395}
   - component: {fileID: 1780976399}
+  - component: {fileID: 1780976401}
   m_Layer: 0
   m_Name: Scripts
   m_TagString: Untagged
@@ -820,8 +821,8 @@ MonoBehaviour:
   NetworkObserver: {fileID: 0}
   <PrefabId>k__BackingField: 0
   <SpawnableCollectionId>k__BackingField: 0
-  _scenePathHash: 2688819738
-  <SceneId>k__BackingField: 11548392842024095938
+  _scenePathHash: 3640470703
+  <SceneId>k__BackingField: 15635702615392843504
   <AssetPathHash>k__BackingField: 0
 --- !u!114 &1780976396
 MonoBehaviour:
@@ -899,7 +900,18 @@ MonoBehaviour:
   _addedNetworkObject: {fileID: 1780976395}
   _networkObjectCache: {fileID: 1780976395}
   idList: 
-  text: {fileID: 1759020784}
+--- !u!114 &1780976401
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1780976394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f07bfda6a65d16e4399aee44107801e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2020903384
 GameObject:
   m_ObjectHideFlags: 0

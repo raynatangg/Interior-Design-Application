@@ -1,11 +1,22 @@
 using FishNet.Broadcast;
-using System;
 using UnityEngine;
 
 /// <summary>
 /// IBroadcast data
 /// </summary>
-public struct ServerDataSetting_BC : IBroadcast
+public struct ServerDefaultDataSetting_BC : IBroadcast
+{
+    public int playerJoinLimit;
+    public int chairLimit;
+    public int sofaLimit;
+    public int tableLimit;
+    public int ceilingFanLimit;
+    public int ceilingLampLimit;
+    public int wallPhotoFrameLimit;
+    public int coachJoinLimit;
+}
+
+public struct ServerCurDataSetting_BC : IBroadcast
 {
     public int playerJoinLimit;
     public int chairLimit;
@@ -21,11 +32,14 @@ public struct SpawnData_BC : IBroadcast
 {
     public SpawnObjIndex spawnObjIndex;
     public bool isSpawnable;
+    public string objName;
 }
 
 public struct SpawnDeleteData_BC : IBroadcast
 {
     public SpawnObjIndex spawnObjIndex;
+    public bool isDeleteable;
+    public string objName;
 }
 /// <summary>
 /// Classes
