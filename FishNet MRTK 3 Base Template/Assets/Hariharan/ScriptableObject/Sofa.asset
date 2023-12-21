@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a12a18044ef09d4fb295e782f4aa0f7, type: 3}
   m_Name: Sofa
   m_EditorClassIdentifier: 
-  objModel: {fileID: 5403665782514254324, guid: ecee99fe3e05ecc4da6deea6ac600e1c, type: 3}
+  prefabModel: {fileID: 5403665782514254324, guid: 1e8e33bf03d3ab6428df6769b5991d2c, type: 3}
   obj: 1
-  type: 0
+  objType: 0
   sprite: {fileID: 0}
   color: 
   tag: 

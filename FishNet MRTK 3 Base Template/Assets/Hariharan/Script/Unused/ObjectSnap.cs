@@ -26,6 +26,8 @@ public class ObjectSnap : MonoBehaviour
         }
     }
 
+    
+
     void MoveObjectWithMouse()
     {
         // Get the mouse position in the world space

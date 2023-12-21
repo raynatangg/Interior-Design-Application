@@ -3,16 +3,16 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Model", menuName ="Model/model")]
 public class Model_SO : ScriptableObject
 {
-    public GameObject objModel;
+    public GameObject prefabModel;
     //public string name;
     public Object obj;
-    public TypeOfObj type;
+    public ObjectType objType;
     public Sprite sprite;
     public string color;
     public string tag;
     
 }
-public enum TypeOfObj
+public enum ObjectType
 {
     Ceiling,
     Floor,
@@ -22,6 +22,7 @@ public enum Object
 {
     Chair,
     Sofa,
-    Table
+    Table,
+    Clock
     
 }

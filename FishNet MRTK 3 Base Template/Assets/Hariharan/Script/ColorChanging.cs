@@ -6,17 +6,6 @@ public class ColorChanging : MonoBehaviour
 {
     [SerializeField]
     private Renderer objectRenderer;
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
     public void ChangeColor(string colorName)
     {
         Color newColor = GetColorFromString(colorName);

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.XR.Interaction.Toolkit;
+using System.Linq;
 
 public class SpawningObjects : Singleton<SpawningObjects>
 {
@@ -18,25 +19,30 @@ public class SpawningObjects : Singleton<SpawningObjects>
    
     public void Spawn(Object obj, Color color, string tag)
     {
+        Model_SO SO = null;
         // Perform actions based on the received enum
         switch (obj)
         {
             case Object.Chair:
-                SpawningObj(models_SO[0], color, tag);
+                SO = (models_SO.FirstOrDefault(obj => obj.name == "Chair"));     
                 break;
-            case Object.Sofa:          
-                SpawningObj(models_SO[1], color, tag);
+            case Object.Sofa:
+                SO = (models_SO.FirstOrDefault(obj => obj.name == "Sofa"));
                 break;
-
             case Object.Table:
-                SpawningObj(models_SO[2], color, tag);
+                SO = (models_SO.FirstOrDefault(obj => obj.name == "Table"));
+                break;
+            case Object.Clock:
+                SO = (models_SO.FirstOrDefault(obj => obj.name == "Clock"));
                 break;
 
-            
+
             default:
                 Debug.LogError("Unknown object");
                 break;
         }
+
+        SpawningObj(SO, color, tag);
     }
 
     void SpawningObj(Model_SO SO, Color color, string tag)
@@ -49,7 +55,7 @@ public class SpawningObjects : Singleton<SpawningObjects>
         Vector3 spawnPosition = playerPosition + playerForward * spawnDistance;
 
         // Instantiate the object at the calculated position
-        GameObject ObjInstantiated = Instantiate(SO.objModel, spawnPosition, Quaternion.identity);
+        GameObject ObjInstantiated = Instantiate(SO.prefabModel, spawnPosition, Quaternion.identity);
         ObjInstantiated.GetComponent<ColorAssigning>().newColor = color;
         ObjInstantiated.GetComponent<TagAssigning>().newtext = tag;
 

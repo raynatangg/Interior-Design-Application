@@ -6,6 +6,14 @@ TagManager:
   tags:
   - Chair
   - Ceiling
+  - AttachTransform_Tip
+  - Wall
+  - Wall_Left_Right
+  - Wall_Front_Back
+  - Sofa
+  - Table
+  - Clock
+  - Floor
   layers:
   - Default
   - TransparentFX
