@@ -6,6 +6,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -25,9 +26,12 @@ public class PlayerNameDisplayer : SingletonNetworkBehaviour<PlayerNameDisplayer
     }
     private void Update()
     {
-        if (Input.GetKeyUp(KeyCode.Z))
+        if (IsOwner)
         {
-            PlayerNameTracker.SetName("Hello word", base.Owner);
+            if (Input.GetKeyUp(KeyCode.Z))
+            {
+                PlayerNameTracker.SetName("Name", base.Owner);
+            }
         }
     }
 
@@ -58,6 +62,7 @@ public class PlayerNameDisplayer : SingletonNetworkBehaviour<PlayerNameDisplayer
     /// </summary>
     private void SetName()
     {
+
         string result = null;
         //Owner does nto exist.
         if (base.Owner.IsValid)
@@ -75,11 +80,13 @@ public class PlayerNameDisplayer : SingletonNetworkBehaviour<PlayerNameDisplayer
         // _text.text = result;
         if (_nametext != null)
         {
+            Debug.Log("player final Name is :" + base.Owner + "::" + result);
             _nametext.text = result;
         }
         else
         {
-          GameObject.Find("NameText").GetComponent<Text>().text = result;
+            Debug.Log("player final Name is :"+base.Owner+"::" + result);
+            GameObject.Find("NameText").GetComponent<Text>().text = result;
         }
     }
 }
