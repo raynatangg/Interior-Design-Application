@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a12a18044ef09d4fb295e782f4aa0f7, type: 3}
   m_Name: C_Fan
   m_EditorClassIdentifier: 
-  prefabModel: {fileID: 0}
-  obj: 0
+  prefabModel: {fileID: 5403665782514254324, guid: d59c0e8ee4b553f4ca8817a928d0a84f, type: 3}
+  obj: 4
   objType: 0
   sprite: {fileID: 0}
   color: 

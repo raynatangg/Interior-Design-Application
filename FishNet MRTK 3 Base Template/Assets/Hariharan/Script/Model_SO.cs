@@ -25,6 +25,6 @@ public enum Object
     Table,
     Photo,
     C_Fan,
-    Lamp
-    
+    Window
+
 }

@@ -38,8 +38,8 @@ public class SpawningObjects : Singleton<SpawningObjects>
             case Object.C_Fan:
                 SO = (models_SO.FirstOrDefault(obj => obj.name == "C_Fan"));
                 break;
-            case Object.Lamp:
-                SO = (models_SO.FirstOrDefault(obj => obj.name == "Lamp"));
+            case Object.Window:
+                SO = (models_SO.FirstOrDefault(obj => obj.name == "Window"));
                 break;
 
 

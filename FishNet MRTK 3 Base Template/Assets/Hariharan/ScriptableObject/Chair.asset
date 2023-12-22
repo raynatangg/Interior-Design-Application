@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   prefabModel: {fileID: 5403665782514254324, guid: cbbfee88349e4a547b204c8fcfd9655d, type: 3}
   obj: 0
-  objType: 0
+  objType: 1
   sprite: {fileID: 0}
   color: red
   tag: RM 99.99
