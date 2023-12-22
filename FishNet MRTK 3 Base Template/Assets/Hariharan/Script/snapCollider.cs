@@ -23,7 +23,7 @@ public class snapCollider : MonoBehaviour
             case "Ceiling":
                 //must check thisif(obj.Ceiling)
                 if (obj == ObjectType.Ceiling)
-                    rb.constraints = RigidbodyConstraints.FreezePositionY;
+                    rb.constraints = RigidbodyConstraints.FreezePositionY | RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
                 break;
             case "Floor":
                 //
