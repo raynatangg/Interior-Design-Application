@@ -927,51 +927,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Padding: {x: -8, y: -5, z: -8, w: -5}
   m_Softness: {x: 0, y: 0}
---- !u!1 &710563553 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2455650149152160275, guid: a37d5bf2487a38646842b3b9cf6cbc9d, type: 3}
-  m_PrefabInstance: {fileID: 615683897081368360}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &710563557
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 710563553}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d77bf6686c5dfdf42925e8afe0e581aa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  deleteObj: {fileID: 0}
---- !u!114 &710563558 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7737562828243347195, guid: a37d5bf2487a38646842b3b9cf6cbc9d, type: 3}
-  m_PrefabInstance: {fileID: 615683897081368360}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 710563553}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26b716c41e9b56b4baafaf13a523ba2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &710563563
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 710563553}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 05eae85f7136eb446a14bd8523c0c2b9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _componentIndexCache: 0
-  _addedNetworkObject: {fileID: 710563558}
-  _networkObjectCache: {fileID: 710563558}
-  idList: 
 --- !u!114 &739828755 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2451736984489326494, guid: 6adf7fc622c6f1b4ba727f472b1bcbaf, type: 3}
@@ -1943,8 +1898,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1420140956}
-  - component: {fileID: 1420140955}
-  - component: {fileID: 1420140954}
   m_Layer: 0
   m_Name: Dissonance
   m_TagString: Untagged
@@ -1952,60 +1905,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1420140954
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1420140953}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26b716c41e9b56b4baafaf13a523ba2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  <IsNested>k__BackingField: 0
-  <ComponentIndex>k__BackingField: 0
-  <PredictedSpawn>k__BackingField: {fileID: 0}
-  _networkBehaviours:
-  - {fileID: 1420140955}
-  <ParentNetworkObject>k__BackingField: {fileID: 0}
-  <ChildNetworkObjects>k__BackingField: []
-  SerializedTransformProperties:
-    Position: {x: 61.288162, y: 509.52164, z: 0}
-    Rotation: {x: 0, y: 0, z: 0, w: 1}
-    LocalScale: {x: 1, y: 1, z: 1}
-  _isNetworked: 1
-  _isGlobal: 0
-  _initializeOrder: 0
-  _defaultDespawnType: 0
-  NetworkObserver: {fileID: 0}
-  <PrefabId>k__BackingField: 0
-  <SpawnableCollectionId>k__BackingField: 0
-  _scenePathHash: 3992017349
-  <SceneId>k__BackingField: 17145583961444397190
-  <AssetPathHash>k__BackingField: 0
---- !u!114 &1420140955
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1420140953}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b1be089d3d6b1914082f633fa7532c60, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _componentIndexCache: 0
-  _addedNetworkObject: {fileID: 1420140954}
-  _networkObjectCache: {fileID: 1420140954}
-  objs:
-  - obj: {fileID: 948936087}
-    active: 1
-  - obj: {fileID: 1385041197}
-    active: 1
-  player: {fileID: 6880981828507662101, guid: b1e7f4e98da4f9c48a20918ef1751681, type: 3}
 --- !u!4 &1420140956
 Transform:
   m_ObjectHideFlags: 0
@@ -3150,7 +3049,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d41fbf240f795114189571d0c415253b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!1001 &615683897081368360
+--- !u!1001 &7456757281273609510
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -3200,48 +3099,37 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2455650149152160275, guid: a37d5bf2487a38646842b3b9cf6cbc9d, type: 3}
       propertyPath: m_Name
-      value: KhaisObj
+      value: CustomNetworking
       objectReference: {fileID: 0}
-    - target: {fileID: 4479065239349504558, guid: a37d5bf2487a38646842b3b9cf6cbc9d, type: 3}
-      propertyPath: idList.Array.size
-      value: 0
-      objectReference: {fileID: 0}
+    - target: {fileID: 4188551165954353854, guid: a37d5bf2487a38646842b3b9cf6cbc9d, type: 3}
+      propertyPath: objs.Array.data[0].obj
+      value: 
+      objectReference: {fileID: 948936087}
+    - target: {fileID: 4188551165954353854, guid: a37d5bf2487a38646842b3b9cf6cbc9d, type: 3}
+      propertyPath: objs.Array.data[1].obj
+      value: 
+      objectReference: {fileID: 1385041197}
     - target: {fileID: 7737562828243347195, guid: a37d5bf2487a38646842b3b9cf6cbc9d, type: 3}
       propertyPath: <SceneId>k__BackingField
-      value: 17145583962454854505
+      value: 17145583961865735290
       objectReference: {fileID: 0}
-    - target: {fileID: 7737562828243347195, guid: a37d5bf2487a38646842b3b9cf6cbc9d, type: 3}
-      propertyPath: _networkBehaviours.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7737562828243347195, guid: a37d5bf2487a38646842b3b9cf6cbc9d, type: 3}
-      propertyPath: _networkBehaviours.Array.data[0]
-      value: 
-      objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 4479065239349504558, guid: a37d5bf2487a38646842b3b9cf6cbc9d, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2455650149152160275, guid: a37d5bf2487a38646842b3b9cf6cbc9d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 710563557}
-    - targetCorrespondingSourceObject: {fileID: 2455650149152160275, guid: a37d5bf2487a38646842b3b9cf6cbc9d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 710563563}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a37d5bf2487a38646842b3b9cf6cbc9d, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1239917176}
-  - {fileID: 615683897081368360}
   - {fileID: 1460390752}
   - {fileID: 1935876378}
   - {fileID: 312483558}
   - {fileID: 1671270075}
   - {fileID: 1096286344}
   - {fileID: 817950546}
+  - {fileID: 7456757281273609510}
   - {fileID: 1087077628}
   - {fileID: 1330767493}
   - {fileID: 1420140956}
