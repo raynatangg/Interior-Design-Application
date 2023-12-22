@@ -97,6 +97,10 @@ public class PlayerNameDisplayer : SingletonNetworkBehaviour<PlayerNameDisplayer
 
     public void CallSetName(string value)
     {
-        PlayerNameTracker.SetName(value, base.Owner);
+        if (IsOwner)
+        {
+            PlayerNameTracker.SetName(value, base.Owner);
+        }
+        
     }
 }

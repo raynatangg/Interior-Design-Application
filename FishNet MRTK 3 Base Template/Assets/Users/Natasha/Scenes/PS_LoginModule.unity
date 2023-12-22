@@ -2615,6 +2615,7 @@ GameObject:
   - component: {fileID: 518339141}
   - component: {fileID: 518339142}
   - component: {fileID: 518339143}
+  - component: {fileID: 518339144}
   m_Layer: 0
   m_Name: Scripts
   m_TagString: Untagged
@@ -2670,6 +2671,18 @@ MonoBehaviour:
   _UsernameCanvas: {fileID: 2116640359}
   _submitIPAddress: {fileID: 1477591309538684365}
   _submitUsername: {fileID: 930376543}
+--- !u!114 &518339144
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 518339140}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f07bfda6a65d16e4399aee44107801e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &547442369
 GameObject:
   m_ObjectHideFlags: 0
@@ -6191,7 +6204,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5542071133645411108, guid: 001093d35cfb579458a8e59ee118790e, type: 3}
       propertyPath: isServer
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

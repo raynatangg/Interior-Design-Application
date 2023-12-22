@@ -44,12 +44,14 @@ namespace SEEL.InteriorDesign
             {
                 Debug.Log("inputfield is null");
                 OnErrorMessage();
+                return;
             }
             string[] splitValues = _inputFieldIPAddress.text.Split('.');
             if (splitValues.Length != 4)
             {
                 Debug.Log("please enter the correct ip address");
                 _wrongIPAddressErrorMessage.gameObject.SetActive(true);
+                return;
             }
 
             byte tempForParsing;
@@ -60,6 +62,7 @@ namespace SEEL.InteriorDesign
                 APIConnection.Instance.OnLogin(_inputFieldIPAddress.text);
                 _IPAddressCanvas.gameObject.SetActive(false);
                 _UsernameCanvas.gameObject.SetActive(true);
+                
 
             }
             else
@@ -67,6 +70,7 @@ namespace SEEL.InteriorDesign
                 //check if subnetmask
                 Debug.Log("please enter the correct ip address");
                 OnErrorMessage();
+                return;
             }           
 
         }
