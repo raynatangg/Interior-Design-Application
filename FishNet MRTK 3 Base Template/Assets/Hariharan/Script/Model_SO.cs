@@ -23,6 +23,8 @@ public enum Object
     Chair,
     Sofa,
     Table,
-    Clock
+    Photo,
+    C_Fan,
+    Lamp
     
 }

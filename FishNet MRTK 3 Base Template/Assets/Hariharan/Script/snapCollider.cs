@@ -28,17 +28,17 @@ public class snapCollider : MonoBehaviour
             case "Floor":
                 //
                 if (obj == ObjectType.Floor)
-                    rb.constraints = RigidbodyConstraints.FreezePositionY;
+                    rb.constraints = RigidbodyConstraints.FreezePositionY | RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
                 break;
             case "Wall_Left_Right":
                 //
                 if (obj == ObjectType.Wall)
-                    rb.constraints = RigidbodyConstraints.FreezePositionZ;
+                    rb.constraints = RigidbodyConstraints.FreezePositionZ | RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
                 break;
             case "Wall_Front_Back":
                 //
                 if (obj == ObjectType.Wall)
-                    rb.constraints = RigidbodyConstraints.FreezePositionX;
+                    rb.constraints = RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
                 break;
             default:
                 break;

@@ -32,8 +32,14 @@ public class SpawningObjects : Singleton<SpawningObjects>
             case Object.Table:
                 SO = (models_SO.FirstOrDefault(obj => obj.name == "Table"));
                 break;
-            case Object.Clock:
-                SO = (models_SO.FirstOrDefault(obj => obj.name == "Clock"));
+            case Object.Photo:
+                SO = (models_SO.FirstOrDefault(obj => obj.name == "Photo"));
+                break;
+            case Object.C_Fan:
+                SO = (models_SO.FirstOrDefault(obj => obj.name == "C_Fan"));
+                break;
+            case Object.Lamp:
+                SO = (models_SO.FirstOrDefault(obj => obj.name == "Lamp"));
                 break;
 
 

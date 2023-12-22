@@ -5,11 +5,16 @@ using UnityEngine;
 public class ColorChanging : MonoBehaviour
 {
     [SerializeField]
-    private Renderer objectRenderer;
+    private Renderer[] objectRenderer;
     public void ChangeColor(string colorName)
     {
         Color newColor = GetColorFromString(colorName);
-        objectRenderer.material.color = newColor;
+        foreach (Renderer renderer in objectRenderer) 
+        {
+            renderer.material.color = newColor;
+        }
+
+        
     }
     Color GetColorFromString(string colorName)
     {
@@ -52,6 +57,11 @@ public class ColorChanging : MonoBehaviour
         Color newColor = new Color(Random.value, Random.value, Random.value);
 
         // Assign the new color to the object's material
-        objectRenderer.material.color = newColor;
+        //objectRenderer.material.color = newColor;
+
+        foreach (Renderer renderer in objectRenderer)
+        {
+            renderer.material.color = newColor;
+        }
     }
 }
