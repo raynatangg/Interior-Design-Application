@@ -1,5 +1,4 @@
 using FishNet.Connection;
-using FishNet.Managing;
 using FishNet.Object;
 using FishNet.Object.Synchronizing;
 using FishNet.Transporting;
@@ -7,8 +6,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.UI;
-using static UnityEngine.Mesh;
 
 public class PlayerNameTracker : SingletonNetworkBehaviour<PlayerNameTracker>
 {
@@ -29,6 +26,8 @@ public class PlayerNameTracker : SingletonNetworkBehaviour<PlayerNameTracker>
     private static PlayerNameTracker _instance;
 
     private int NameCounter;
+    private string oriName = "";
+    private int counter = 0;
     private void Awake()
     {
         _instance = this;
@@ -62,10 +61,7 @@ public class PlayerNameTracker : SingletonNetworkBehaviour<PlayerNameTracker>
     private void _playerNames_OnChange(SyncDictionaryOperation op, NetworkConnection key, string value, bool asServer)
     {
         if (op == SyncDictionaryOperation.Add || op == SyncDictionaryOperation.Set)
-        {
             OnNameChange?.Invoke(key, value);
-            //GameObject.Find("NameText").GetComponent<Text>().text = value;
-        }
     }
 
     /// <summary> 
@@ -99,7 +95,7 @@ public class PlayerNameTracker : SingletonNetworkBehaviour<PlayerNameTracker>
     private void ServerSetName(string name, NetworkConnection sender)
     {
         Debug.Log("Check name list 1 " + name);
-        if (_playerNames.Count == 0)// if list is empty
+        if (_playerNames.Count == 0)
         {
             Debug.Log("Check name list 2 " + sender.ClientId + "," + name);
             NameCounter++;
@@ -109,27 +105,31 @@ public class PlayerNameTracker : SingletonNetworkBehaviour<PlayerNameTracker>
         {
             Debug.Log("Check name list 3 " + sender.ClientId + " ," + name);
             NameCounter++;
+            oriName = name;
             _instance._playerNames[sender] = SearchSameName(name);
         }
 
     }
-    private int counter = 0;
-    private string SearchSameName(string name)
+   
+    private string SearchSameName(string cname)
     {
-        Debug.Log("Search name list 1 " + name) ;
-        KeyValuePair<NetworkConnection, string> searchResult = _playerNames.FirstOrDefault(s => s.Value == name);
+        Debug.Log("Search name list 1 " + cname) ;
+        KeyValuePair<NetworkConnection, string> searchResult = _playerNames.FirstOrDefault(s => s.Value == cname);
         if(searchResult.Value == null)
         {
             counter = 0;
             Debug.Log("Search name list 2 " + searchResult.Value + " , "+searchResult.Key);
-            Debug.Log("Search name list 2 " + name);
-            return name;
+            Debug.Log("Search name list 2 " + cname);
+            return cname;
         }
         else
         {
             Debug.Log("Search name list 3" + searchResult.Value + " " + searchResult.Key);
             counter++;
-            string cname = name+" "+counter.ToString();
+            string tmpName = cname;
+            string chgName = oriName + " " + counter.ToString();
+            cname = chgName;
+            chgName = tmpName;
             Debug.Log("Search name list 4" + cname);
             return SearchSameName(cname);
         }
