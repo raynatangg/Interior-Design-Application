@@ -5,16 +5,18 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using TMPro;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace SEEL.InteriorDesign
 {
-    public class LoginMenuController : SingletonNetworkBehaviour<LoginMenuController>
+    public class LoginMenuController : MonoBehaviour
     {
         [SerializeField] private MRTKTMPInputField _inputFieldIPAddress;
         [SerializeField] private MRTKTMPInputField _inputFieldUsername;
         [SerializeField] private Canvas _textErrorMessage;
+        [SerializeField] private Canvas _wrongIPAddressErrorMessage;
         [SerializeField] private Canvas _IPAddressCanvas;
         [SerializeField] private Canvas _UsernameCanvas;
         
@@ -22,15 +24,7 @@ namespace SEEL.InteriorDesign
         [SerializeField] private PressableButton _submitIPAddress;
         [SerializeField] private PressableButton _submitUsername;
 
-        //[RegularExperssion(@ "^(([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\.){3}([0-9]|[1 - 9][0 - 9] | 1[0 - 9]{2}|2[0-4][0-9]|25[0-5])$")]
-
-        //public string IPAddress
-        //{
-        //    get;
-        //    set;
-        //}
-
-
+        public Action<string> OnNameChanged;
 
         private void Start()
         {
@@ -55,7 +49,7 @@ namespace SEEL.InteriorDesign
             if (splitValues.Length != 4)
             {
                 Debug.Log("please enter the correct ip address");
-                OnErrorMessage();
+                _wrongIPAddressErrorMessage.gameObject.SetActive(true);
             }
 
             byte tempForParsing;
@@ -87,11 +81,8 @@ namespace SEEL.InteriorDesign
             }
             else
             {
-                PlayerNameTracker.SetName(_inputFieldUsername.text, base.Owner);
-                //int index = Random.Range(0, 10);
-                //string username = _inputFieldUsername.text;
+                OnNameChanged?.Invoke(_inputFieldUsername.text);
 
-                //_inputFieldUsername.text = username + " " + index;
 
                 Debug.Log("check ip address = false");
             }
@@ -100,7 +91,7 @@ namespace SEEL.InteriorDesign
         private void OnErrorMessage()
         {
             _textErrorMessage.gameObject.SetActive(true);
-
+            
         }
 
     }

@@ -1,6 +1,7 @@
 using FishNet;
 using FishNet.Connection;
 using FishNet.Object.Synchronizing;
+using SEEL.InteriorDesign;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -16,12 +17,16 @@ public class PlayerNameDisplayer : SingletonNetworkBehaviour<PlayerNameDisplayer
     [SerializeField]
     private Text _nametext;
 
+    LoginMenuController _loginMenuController;
+
     public override void OnStartClient()
     {
         base.OnStartClient();
         //SetName();
         PlayerNameTracker.OnNameChange += PlayerNameTracker_OnNameChange;
-      
+        _loginMenuController = GameObject.FindObjectOfType<LoginMenuController>();       
+        _loginMenuController.OnNameChanged += CallSetName;
+
     }
     private void Update()
     {
@@ -81,5 +86,10 @@ public class PlayerNameDisplayer : SingletonNetworkBehaviour<PlayerNameDisplayer
         {
           GameObject.Find("NameText").GetComponent<Text>().text = result;
         }
+    }
+
+    public void CallSetName(string value)
+    {
+        PlayerNameTracker.SetName(value, base.Owner);
     }
 }

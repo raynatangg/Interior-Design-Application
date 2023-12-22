@@ -7,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.UI;
 using static UnityEngine.Mesh;
 
 public class PlayerNameTracker : SingletonNetworkBehaviour<PlayerNameTracker>
@@ -61,7 +62,10 @@ public class PlayerNameTracker : SingletonNetworkBehaviour<PlayerNameTracker>
     private void _playerNames_OnChange(SyncDictionaryOperation op, NetworkConnection key, string value, bool asServer)
     {
         if (op == SyncDictionaryOperation.Add || op == SyncDictionaryOperation.Set)
+        {
             OnNameChange?.Invoke(key, value);
+            //GameObject.Find("NameText").GetComponent<Text>().text = value;
+        }
     }
 
     /// <summary> 
@@ -95,7 +99,7 @@ public class PlayerNameTracker : SingletonNetworkBehaviour<PlayerNameTracker>
     private void ServerSetName(string name, NetworkConnection sender)
     {
         Debug.Log("Check name list 1 " + name);
-        if (_playerNames.Count == 0)
+        if (_playerNames.Count == 0)// if list is empty
         {
             Debug.Log("Check name list 2 " + sender.ClientId + "," + name);
             NameCounter++;
