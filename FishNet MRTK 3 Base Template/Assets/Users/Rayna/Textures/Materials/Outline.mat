@@ -182,7 +182,7 @@ Material:
     - _VertexExtrusion: 1
     - _VertexExtrusionConstantWidth: 0
     - _VertexExtrusionSmoothNormals: 1
-    - _VertexExtrusionValue: 0.061
+    - _VertexExtrusionValue: 0.01
     - _ZOffsetFactor: 0
     - _ZOffsetUnits: 0
     - _ZTest: 8

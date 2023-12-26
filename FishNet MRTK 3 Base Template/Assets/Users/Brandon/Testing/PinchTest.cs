@@ -11,8 +11,8 @@ public class PinchTest : MonoBehaviour {
     HandsAggregatorSubsystem _HandsAggregatorSubsystem;
 
     private const float PinchTreshold = 0.95f;
-    [SerializeField] private bool leftHandTriggerStatus = false;
-    [SerializeField] private bool rightHandTriggerStatus = false;
+    public bool leftHandTriggerStatus = false;
+    public bool rightHandTriggerStatus = false;
 
     private ControllerLookup controllerLookup;
     public ControllerLookup ControllerLookup => controllerLookup;
