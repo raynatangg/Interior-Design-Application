@@ -345,6 +345,7 @@ GameObject:
   - component: {fileID: 5867993627407666888}
   - component: {fileID: 5976620928406841192}
   - component: {fileID: 5820431654719639374}
+  - component: {fileID: -5164675661003055022}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -434,7 +435,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
@@ -457,7 +458,8 @@ MonoBehaviour:
   <IsNested>k__BackingField: 0
   <ComponentIndex>k__BackingField: 0
   <PredictedSpawn>k__BackingField: {fileID: 0}
-  _networkBehaviours: []
+  _networkBehaviours:
+  - {fileID: 5820431654719639374}
   <ParentNetworkObject>k__BackingField: {fileID: 0}
   <ChildNetworkObjects>k__BackingField: []
   SerializedTransformProperties:
@@ -486,7 +488,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1819254b89349a42837846dfc219c70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _componentIndexCache: 255
+  _componentIndexCache: 0
   _addedNetworkObject: {fileID: 5976620928406841192}
-  _networkObjectCache: {fileID: 0}
+  _networkObjectCache: {fileID: 5976620928406841192}
   _cameraTransform: {fileID: 0}
+--- !u!114 &-5164675661003055022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4834333044711200823}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 741e8e160044f5942a5d56f2739b710f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  popUpPanel: {fileID: 0}
