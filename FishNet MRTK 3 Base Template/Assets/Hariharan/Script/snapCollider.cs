@@ -6,43 +6,80 @@ public class snapCollider : MonoBehaviour
 {
     [SerializeField]
     private Rigidbody rb;
-    
+
     public ObjectType obj;
 
-    
+    [SerializeField]
+    //private Outline outline;
+    private Material outline;
+
+
+
+
+    private bool offCol = false;
+
 
     //[SerializeField]
     //private Object obj;
 
-
+    private void Awake()
+    {
+        outline.SetFloat("_Scale", 0.0f);
+    }
 
     void OnTriggerEnter(Collider other)
     {
+
         switch (other.tag)
         {
             case "Ceiling":
                 //must check thisif(obj.Ceiling)
                 if (obj == ObjectType.Ceiling)
+                {
+                    
                     rb.constraints = RigidbodyConstraints.FreezePositionY | RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
+                   outline.color = Color.green;
+                    offCol = true;
+                }
                 break;
             case "Floor":
                 //
                 if (obj == ObjectType.Floor)
+                {
+                    
                     rb.constraints = RigidbodyConstraints.FreezePositionY | RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
+                    outline.color = Color.green;
+                    offCol = true;
+                }
+
                 break;
             case "Wall_Left_Right":
                 //
                 if (obj == ObjectType.Wall)
+                {
+                    
                     rb.constraints = RigidbodyConstraints.FreezePositionZ | RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
+                    outline.color = Color.green;
+                    offCol = true;
+                }
+
                 break;
             case "Wall_Front_Back":
                 //
                 if (obj == ObjectType.Wall)
+                {
+                    
                     rb.constraints = RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
+                    outline.color = Color.green;
+                    offCol = true;
+                }
+
                 break;
             default:
                 break;
         }
+
+
 
 
         //        if (other.CompareTag("Ceiling"))
@@ -53,6 +90,36 @@ public class snapCollider : MonoBehaviour
         //    //SnapObjectToWall(other);
         //}
     }
+
+
+    void OnTriggerExit(Collider other)
+        {
+        
+        outline.color = Color.red;
+        //outline.SetFloat("_Scale", 1.01f);
+        offCol = false;
+    }
+
+    public void ManipulationEnded()
+    {
+        if(offCol)
+        {
+            //Color currentColor = outline.color; 
+            //currentColor.a = 0;
+            //outline.color = currentColor;
+            ////outline.color.a = 0f;
+            //outline.SetFloat("_Scale", 0.0f);
+        }
+        outline.SetFloat("_Scale", 0f);
+
+
+    }
+
+    public void OnManipulationStarted()
+    {
+        outline.SetFloat("_Scale", 1.01f);
+    }
+
 
 
     void SnapObjectToWall(Collider other)
