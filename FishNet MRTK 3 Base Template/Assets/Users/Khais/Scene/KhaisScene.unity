@@ -1941,7 +1941,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8fd8eebefc0f475469ab6adfdfe983cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isServer: 0
+  isServer: 1
   networkDiscovery: {fileID: 0}
   NameList: []
 >>>>>>>> Khais:FishNet MRTK 3 Base Template/Assets/Users/Khais/Scene/KhaisScene.unity
