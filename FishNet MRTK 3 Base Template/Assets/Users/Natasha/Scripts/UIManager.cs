@@ -12,6 +12,7 @@ namespace SEEL.InteriorDesign
 
         /// <summary>
         /// This is a getter for login menu controller
+        /// 
         /// </summary>
         public LoginMenuController LoginMenu => _loginMenuController;
 

@@ -35,7 +35,6 @@ namespace SEEL.InteriorDesign
 
         /// <summary>
         /// Submit IP Address
-        /// 
         /// </summary>
         private void ConnectToServer()
         {

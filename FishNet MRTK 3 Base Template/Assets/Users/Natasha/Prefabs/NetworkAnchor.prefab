@@ -82,7 +82,6 @@ MonoBehaviour:
   _addedNetworkObject: {fileID: 7728459775651752253}
   _networkObjectCache: {fileID: 7728459775651752253}
   idList: 
-  text: {fileID: 0}
 --- !u!114 &7728459775651752253
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -115,7 +114,7 @@ MonoBehaviour:
   NetworkObserver: {fileID: 0}
   <PrefabId>k__BackingField: 0
   <SpawnableCollectionId>k__BackingField: 0
-  _scenePathHash: 2688819738
+  _scenePathHash: 2147799837
   <SceneId>k__BackingField: 0
   <AssetPathHash>k__BackingField: 10861170889895139635
 --- !u!114 &4125910142879586569
