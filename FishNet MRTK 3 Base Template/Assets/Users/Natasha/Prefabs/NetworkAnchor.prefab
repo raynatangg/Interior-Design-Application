@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &7750615601779344421
+--- !u!1 &21534993535870602
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,12 +8,12 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 7955136370994823161}
-  - component: {fileID: 741038504754255448}
-  - component: {fileID: 6118765145559352680}
-  - component: {fileID: 8829567797310637438}
-  - component: {fileID: 7728459775651752253}
-  - component: {fileID: 4125910142879586569}
+  - component: {fileID: 5565890822647238772}
+  - component: {fileID: 6546463080441253595}
+  - component: {fileID: 1246284079267987433}
+  - component: {fileID: 5628114145978106673}
+  - component: {fileID: 7413236327997006187}
+  - component: {fileID: 6402455894747758167}
   m_Layer: 0
   m_Name: NetworkAnchor
   m_TagString: Untagged
@@ -21,13 +21,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &7955136370994823161
+--- !u!4 &5565890822647238772
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7750615601779344421}
+  m_GameObject: {fileID: 21534993535870602}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -36,59 +36,59 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &741038504754255448
+--- !u!114 &6546463080441253595
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7750615601779344421}
+  m_GameObject: {fileID: 21534993535870602}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3a0326bf497f55c41ac3559a99db96b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _componentIndexCache: 0
-  _addedNetworkObject: {fileID: 7728459775651752253}
-  _networkObjectCache: {fileID: 7728459775651752253}
---- !u!114 &6118765145559352680
+  _addedNetworkObject: {fileID: 7413236327997006187}
+  _networkObjectCache: {fileID: 7413236327997006187}
+--- !u!114 &1246284079267987433
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7750615601779344421}
+  m_GameObject: {fileID: 21534993535870602}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2891efa9707f8a346a7f4c92b6b1b013, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _componentIndexCache: 1
-  _addedNetworkObject: {fileID: 7728459775651752253}
-  _networkObjectCache: {fileID: 7728459775651752253}
---- !u!114 &8829567797310637438
+  _addedNetworkObject: {fileID: 7413236327997006187}
+  _networkObjectCache: {fileID: 7413236327997006187}
+--- !u!114 &5628114145978106673
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7750615601779344421}
+  m_GameObject: {fileID: 21534993535870602}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a2323abf59f026d4ea8edebe13655cc4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _componentIndexCache: 2
-  _addedNetworkObject: {fileID: 7728459775651752253}
-  _networkObjectCache: {fileID: 7728459775651752253}
+  _addedNetworkObject: {fileID: 7413236327997006187}
+  _networkObjectCache: {fileID: 7413236327997006187}
   idList: 
---- !u!114 &7728459775651752253
+--- !u!114 &7413236327997006187
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7750615601779344421}
+  m_GameObject: {fileID: 21534993535870602}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 26b716c41e9b56b4baafaf13a523ba2e, type: 3}
@@ -98,9 +98,9 @@ MonoBehaviour:
   <ComponentIndex>k__BackingField: 0
   <PredictedSpawn>k__BackingField: {fileID: 0}
   _networkBehaviours:
-  - {fileID: 741038504754255448}
-  - {fileID: 6118765145559352680}
-  - {fileID: 8829567797310637438}
+  - {fileID: 6546463080441253595}
+  - {fileID: 1246284079267987433}
+  - {fileID: 5628114145978106673}
   <ParentNetworkObject>k__BackingField: {fileID: 0}
   <ChildNetworkObjects>k__BackingField: []
   SerializedTransformProperties:
@@ -117,13 +117,13 @@ MonoBehaviour:
   _scenePathHash: 2147799837
   <SceneId>k__BackingField: 0
   <AssetPathHash>k__BackingField: 10861170889895139635
---- !u!114 &4125910142879586569
+--- !u!114 &6402455894747758167
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7750615601779344421}
+  m_GameObject: {fileID: 21534993535870602}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c71fd7f855ec523429999fc4e14a1928, type: 3}
