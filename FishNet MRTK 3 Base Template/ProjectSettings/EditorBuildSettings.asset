@@ -12,7 +12,7 @@ EditorBuildSettings:
     path: Assets/Hariharan/Scene/V2.unity
     guid: 5bfeff22072de2e47a01b80f79794ae0
   - enabled: 1
-    path: Assets/Hariharan/Scene/House.unity
+    path: Assets/Users/Hari/Hariharan/Scene/House.unity
     guid: e8b950903de1fe54d9271dc5e2146d10
   m_configObjects:
     com.unity.xr.arfoundation.simulation_settings: {fileID: 11400000, guid: fe6f4c576e9dac84ba53b591cb04977e, type: 2}
