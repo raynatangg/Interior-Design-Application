@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: C_Fan
   m_EditorClassIdentifier: 
   prefabModel: {fileID: 5403665782514254324, guid: d59c0e8ee4b553f4ca8817a928d0a84f, type: 3}
-  obj: 4
+  objName: Fan 1
+  obj: 3
   objType: 0
-  sprite: {fileID: 0}
-  color: 
+  color: {r: 0, g: 0, b: 0, a: 0}
   tag: 

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Window
   m_EditorClassIdentifier: 
   prefabModel: {fileID: 5403665782514254324, guid: 78a74b0fac49e5e40b251ec5a3b4979f, type: 3}
+  objName: Window 1
   obj: 5
   objType: 2
-  sprite: {fileID: 0}
-  color: 
+  color: {r: 0, g: 0, b: 0, a: 0}
   tag: 

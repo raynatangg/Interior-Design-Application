@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Photo
   m_EditorClassIdentifier: 
   prefabModel: {fileID: 5403665782514254324, guid: 64e52fb7bc6e71b49888266fc1ea2c7b, type: 3}
-  obj: 3
+  objName: Photo Frame 1
+  obj: 5
   objType: 2
-  sprite: {fileID: 0}
-  color: 
+  color: {r: 0, g: 0, b: 0, a: 0}
   tag: 

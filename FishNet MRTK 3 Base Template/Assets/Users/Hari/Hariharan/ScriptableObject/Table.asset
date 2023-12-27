@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Table
   m_EditorClassIdentifier: 
   prefabModel: {fileID: 5403665782514254324, guid: e2145f14d92e27b47854c89b888979ba, type: 3}
+  objName: Table 1
   obj: 2
   objType: 1
-  sprite: {fileID: 0}
-  color: 
+  color: {r: 0, g: 0, b: 0, a: 0}
   tag: 
