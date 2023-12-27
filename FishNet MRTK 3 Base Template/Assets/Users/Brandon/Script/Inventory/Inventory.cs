@@ -5,19 +5,11 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-[Serializable]
-public class InventoryItem {
-    public string itemName;
-    public Sprite itemSprite;
-    public SpawnObjIndex itemType;
-    public GameObject itemPrefab;
-}
-
 public class Inventory : BasePanel {
-    public List<InventoryItem> spawnableItemList = new List<InventoryItem>();
+    public List<Model_SO> spawnableItemList = new List<Model_SO>();
     [SerializeField] int groupSize;
     [SerializeField] InventoryButton[] inventoryButtons;
-    List<List<InventoryItem>> splittedSpawnableItems = new List<List<InventoryItem>>();
+    List<List<Model_SO>> splittedSpawnableItems = new List<List<Model_SO>>();
     int listIndex = 0;
 
     public GameObject loadingPanel, errorPanel;
@@ -48,57 +40,47 @@ public class Inventory : BasePanel {
     }
 
     public void ActivationButtons(bool isActive) {
-        //for (int i = 0; i < itemHolder.childCount; i++) {
-        //    InventoryButton buttonParent = itemHolder.GetChild(i).GetComponent<InventoryButton>();
-        //    PressableButton button = buttonParent.transform.GetChild(0).GetComponent<PressableButton>();
-        //    button.enabled = isActive;
-        //}
-
         for (int i = 0; i < inventoryButtons.Length; i++) {
             inventoryButtons[i].buttonObj.enabled = isActive;
         }
     }
 
-    public List<InventoryItem> GetItemsByType(List<InventoryItem> itemsList, SpawnObjIndex itemTypeToFilter) {
-        List<InventoryItem> itemsOfType = itemsList
-            .Where(item => item.itemType == itemTypeToFilter)
+    public List<Model_SO> GetItemsByType(List<Model_SO> itemsList, SpawnObjIndex itemTypeToFilter) {
+        List<Model_SO> itemsOfType = itemsList
+            .Where(item => item.obj == itemTypeToFilter)
             .ToList();
 
         return itemsOfType;
     }
 
     private void TurnOffAllItems() {
-        //for (int i = 0; i < itemHolder.childCount; i++) {
-        //    itemHolder.GetChild(i).GetComponent<InventoryButton>().ButtonActivation(Color.red, false);
-        //    itemHolder.GetChild(i).gameObject.SetActive(false);
-        //}
         for (int i = 0; i < inventoryButtons.Length; i++) {
             inventoryButtons[i].ButtonActivation(Color.red, false);
             inventoryButtons[i].gameObject.SetActive(false);
         }
     }
 
-    private List<List<InventoryItem>> ListSplit(List<InventoryItem> itemList) {
+    private List<List<Model_SO>> ListSplit(List<Model_SO> itemList) {
         if (itemList.Count <= 0) return null;
         int numberOfGroups = itemList.Count / groupSize;
-        List<List<InventoryItem>> itemsData = new List<List<InventoryItem>>();
+        List<List<Model_SO>> itemsData = new List<List<Model_SO>>();
 
         for (int i = 0; i < numberOfGroups; i++) {
             int startIndex = i * groupSize;
-            List<InventoryItem> group = itemList.GetRange(startIndex, groupSize);
+            List<Model_SO> group = itemList.GetRange(startIndex, groupSize);
             itemsData.Add(group);
         }
 
         if (itemList.Count % groupSize != 0) {
             int startIndex = numberOfGroups * groupSize;
             int remainingItems = itemList.Count - startIndex;
-            List<InventoryItem> remainingGroup = itemList.GetRange(startIndex, remainingItems);
+            List<Model_SO> remainingGroup = itemList.GetRange(startIndex, remainingItems);
             itemsData.Add(remainingGroup);
         }
         return itemsData;
     }
 
-    private int CheckListValue(List<List<InventoryItem>> itemList, int itemIndex, int increamentalValue) {
+    private int CheckListValue(List<List<Model_SO>> itemList, int itemIndex, int increamentalValue) {
         if (itemList.Count <= 0) { return -1; }
         itemIndex += increamentalValue;
         if (itemIndex >= itemList.Count) itemIndex = 0;
@@ -106,11 +88,11 @@ public class Inventory : BasePanel {
         return itemIndex;
     }
 
-    private void ShowItems(List<InventoryItem> itemList) {
+    private void ShowItems(List<Model_SO> itemList) {
         for (int i = 0; i < itemList.Count; i++) {
             inventoryButtons[i].AssignValue(itemList[i]);
 
-            switch (itemList[i].itemType) {
+            switch (itemList[i].obj) {
                 case SpawnObjIndex.chair:
                 ItemAmountCheck(ServerBroadCasting.Instance.CurServerDataSetting.chairLimit, inventoryButtons[i]); break;
                 case SpawnObjIndex.sofa:

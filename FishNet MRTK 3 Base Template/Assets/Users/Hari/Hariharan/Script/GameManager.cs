@@ -4,13 +4,13 @@ using UnityEngine;
 
 public class GameManager : Singleton<GameManager>
 {
-    public Color color;
-    public string tag;
-    public Object obj;
+    //public Color color;
+    //public string tag;
+    //public Object obj;
 
-    private void Start()
-    {
-        SpawningObjects.Instance.Spawn(obj, color, tag);
+    //private void Start()
+    //{
+    //    //SpawningObjects.Instance.Spawn(obj, color, tag);
 
-    }
+    //}
 }

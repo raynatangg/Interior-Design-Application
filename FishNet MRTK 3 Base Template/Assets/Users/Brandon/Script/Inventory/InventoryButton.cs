@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 public class InventoryButton : MonoBehaviour {
-    InventoryItem itemData;
+    Model_SO itemData;
     public PressableButton buttonObj;
     [SerializeField] TMP_Text itemNameTextField, itemNameTextFieldPressed;
     [SerializeField] SpriteRenderer itemSpriteImage, itemSpriteImagePreseed;
@@ -16,11 +16,11 @@ public class InventoryButton : MonoBehaviour {
     public void SpawnObject() {
         Inventory.instance.ActivationButtons(false);
         Inventory.instance.loadingPanel.SetActive(true);
-        ServerBroadCasting.Instance.OnClientSpawn_Request(itemData.itemType, itemData.itemName);
+        ServerBroadCasting.Instance.OnClientSpawn_Request(itemData.obj, itemData.name);
         inventoryScript.ShowSplittedList();
     }
 
-    public void AssignValue(InventoryItem itemData) {
+    public void AssignValue(Model_SO itemData) {
         this.itemData = itemData;
         ShowUi();
     }
@@ -36,17 +36,17 @@ public class InventoryButton : MonoBehaviour {
     }
 
     private void ShowUi() {
-        itemNameTextField.text = itemData.itemName;
-        itemNameTextFieldPressed.text = itemData.itemName;
-        itemSpriteImage.sprite = itemData.itemSprite;
-        itemSpriteImagePreseed.sprite = itemData.itemSprite;
+        itemNameTextField.text = itemData.objName;
+        itemNameTextFieldPressed.text = itemData.objName;
+        //itemSpriteImage.sprite = itemData.objSprite;
+        //itemSpriteImagePreseed.sprite = itemData.objSprite;
 
         if (ServerBroadCasting.Instance.CurServerDataSetting == null || ServerBroadCasting.Instance.DefaultServerDataSetting == null) return;
 
-        switch(itemData.itemType) {
+        switch(itemData.obj) {
             case SpawnObjIndex.chair:
             itemAmountTextField.text = ServerBroadCasting.Instance.CurServerDataSetting.chairLimit.ToString() + "/" + ServerBroadCasting.Instance.DefaultServerDataSetting.chairLimit.ToString();
-            itemAmountTextFieldPressed.text = ServerBroadCasting.Instance.CurServerDataSetting.chairLimit.ToString() + "/" + ServerBroadCasting.Instance.CurServerDataSetting.chairLimit.ToString();
+            itemAmountTextFieldPressed.text = ServerBroadCasting.Instance.CurServerDataSetting.chairLimit.ToString() + "/" + ServerBroadCasting.Instance.DefaultServerDataSetting.chairLimit.ToString();
             break;
             case SpawnObjIndex.sofa:
             itemAmountTextField.text = ServerBroadCasting.Instance.CurServerDataSetting.sofaLimit.ToString() + "/" + ServerBroadCasting.Instance.DefaultServerDataSetting.sofaLimit.ToString();
