@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:FishNet MRTK 3 Base Template/Assets/Users/Brandon/Prefab/Button.prefab.meta
 guid: 81279d3b0e1626b48ae2f29c2e81de3d
+========
+guid: 7a7815bbefbb2f142bb54e0d0b1b0352
+>>>>>>>> feat/loginmodule:FishNet MRTK 3 Base Template/Assets/NetworkAnchor.prefab.meta
 PrefabImporter:
   externalObjects: {}
   userData: 

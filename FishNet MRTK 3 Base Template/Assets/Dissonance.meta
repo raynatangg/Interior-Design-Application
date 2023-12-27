@@ -1,7 +1,12 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:FishNet MRTK 3 Base Template/Assets/Dissonance.meta
 guid: ead2763017e8f2641b994f52c1baad0b
 folderAsset: yes
 DefaultImporter:
+========
+guid: 001093d35cfb579458a8e59ee118790e
+PrefabImporter:
+>>>>>>>> feat/loginmodule:FishNet MRTK 3 Base Template/Assets/NetworkManager.prefab.meta
   externalObjects: {}
   userData: 
   assetBundleName: 
