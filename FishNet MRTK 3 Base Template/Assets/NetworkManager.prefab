@@ -227,7 +227,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8fd8eebefc0f475469ab6adfdfe983cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isServer: 1
+  isServer: 0
   networkDiscovery: {fileID: 0}
   NameList: []
 --- !u!114 &8544453218747947054
