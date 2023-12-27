@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: DefaultPrefabObjects
   m_EditorClassIdentifier: 
   _prefabs:
+  - {fileID: 7413236327997006187, guid: 7a7815bbefbb2f142bb54e0d0b1b0352, type: 3}
   - {fileID: 3571647692655053943, guid: b1e7f4e98da4f9c48a20918ef1751681, type: 3}
   - {fileID: 7737562828243347195, guid: a37d5bf2487a38646842b3b9cf6cbc9d, type: 3}
+  - {fileID: 8814357932735947674, guid: 20b0f6771c293574a9348db7fbda8848, type: 3}
   - {fileID: 5976620928406841192, guid: 32f45b6459547814bbe3d1abf086806f, type: 3}
   - {fileID: 8475222101369129519, guid: 8cf33e8e99a9b0c4c8f29ff725650de6, type: 3}
   - {fileID: 4512293259955182956, guid: 44611030e61220d42ab7c37ba3c0ea92, type: 3}
@@ -30,4 +32,3 @@ MonoBehaviour:
   - {fileID: 201277550, guid: 5b712878ecece354ba4ffb026c0a221c, type: 3}
   - {fileID: 201277550, guid: 8ef354bfc16ca8a459074c3fa9b6727e, type: 3}
   - {fileID: 8192566354860284824, guid: 6331b3542e64a564c81bc39cedf70c8d, type: 3}
-  - {fileID: 7413236327997006187, guid: 7a7815bbefbb2f142bb54e0d0b1b0352, type: 3}
