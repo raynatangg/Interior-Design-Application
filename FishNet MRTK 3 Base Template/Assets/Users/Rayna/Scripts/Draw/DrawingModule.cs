@@ -12,7 +12,7 @@ public class DrawingModule : MonoBehaviour
         erasing
     }
 
-    public handModes currentHandMode;
+    //public handModes currentHandMode;
     public Material lineMaterial;
     public float lineWidth = 0.01f;
 
@@ -59,7 +59,7 @@ public class DrawingModule : MonoBehaviour
 
     private void Drawing()
     {
-        if (currentHandMode == handModes.drawing)
+        if (PlayerState.instance.currentState == TypeOfState.Drawing)
         {
             DisableOtherObjectManipulators();
             if (pinching != null && (pinching.leftHandTriggerStatus || pinching.rightHandTriggerStatus))
@@ -124,7 +124,7 @@ public class DrawingModule : MonoBehaviour
 
     private void Interact()
     {
-        if (currentHandMode == handModes.interact)
+        if (PlayerState.instance.currentState == TypeOfState.Default)
         {
             foreach (LineRenderer lineRenderer in lineRenderers)
             {
@@ -140,7 +140,7 @@ public class DrawingModule : MonoBehaviour
 
     private void Delete()
     {
-        if (currentHandMode == handModes.erasing)
+        if (PlayerState.instance.currentState == TypeOfState.Deleting)
         {
             if (manipulationScript != null)
             {

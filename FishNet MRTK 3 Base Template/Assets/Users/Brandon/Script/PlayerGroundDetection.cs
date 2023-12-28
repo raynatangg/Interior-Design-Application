@@ -6,6 +6,10 @@ public class PlayerGroundDetection : MonoBehaviour
 {
     public GameObject popUpPanel;
 
+    private void Start() {
+        popUpPanel = GameObject.Find("Room Detection");
+    }
+
     private void OnTriggerEnter(Collider other) {
         if (other.tag == "Floor") {
             if (popUpPanel) popUpPanel.SetActive(false);
