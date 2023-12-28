@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor;
 using UnityEngine;
 
 public class ColorChanging : MonoBehaviour
@@ -9,20 +10,20 @@ public class ColorChanging : MonoBehaviour
     public void ChangeColor(string colorName)
     {
         Color newColor = GetColorFromString(colorName);
-        foreach (Renderer renderer in objectRenderer) 
+        foreach (Renderer renderer in objectRenderer)
         {
-            renderer.material.color = newColor;
+            renderer.sharedMaterial.color = newColor; //changed here
         }
-
-        
     }
-    Color GetColorFromString(string colorName)
+
+    public Color GetColorFromString(string colorName)
     {
-        // Convert the color name to lowercase for case-insensitive comparison
+       // Convert the color name to lowercase for case-insensitive comparison
         colorName = colorName.ToLower();
 
         // Default color in case the provided color name is not recognized
         Color defaultColor = Color.white;
+
 
         switch (colorName)
         {
@@ -64,4 +65,6 @@ public class ColorChanging : MonoBehaviour
             renderer.material.color = newColor;
         }
     }
+
+    
 }
