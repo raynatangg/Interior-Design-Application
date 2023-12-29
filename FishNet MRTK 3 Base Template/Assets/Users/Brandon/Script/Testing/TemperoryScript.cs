@@ -37,12 +37,7 @@ public class TemperoryScript : NetworkBehaviour {
         Inventory.instance.loadingPanel.SetActive(false);
         if (spawnData_BC.isSpawnable) {
             Model_SO obj = Inventory.instance.spawnableItemList.FirstOrDefault(item => item.name == spawnData_BC.objName);
-            //ServerRPC_SpawnItem(obj, spawnData_BC.objName);
-            GameObject spawnedObject = SpawningObjects.Instance.SpawningObj(obj, obj.color, obj.tag);
-            SpawnedObjectScript objScript = spawnedObject.GetComponent<SpawnedObjectScript>();
-            objScript.objData = Inventory.instance.spawnableItemList.FirstOrDefault(item => item.objName == obj.name);
-            //objScript.name = objScript.objData.objName;
-            InstanceFinder.ServerManager.Spawn(spawnedObject);
+            ServerRPC_SpawnItem(obj, spawnData_BC.objName);
         } else {
             Inventory.instance.errorPanel.SetActive(true);
         }
