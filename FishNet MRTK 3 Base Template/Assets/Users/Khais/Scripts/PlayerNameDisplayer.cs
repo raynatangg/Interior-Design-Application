@@ -16,7 +16,7 @@ public class PlayerNameDisplayer : SingletonNetworkBehaviour<PlayerNameDisplayer
     //[SerializeField]
     //private TextMeshPro _text;
     [SerializeField]
-    private Text _nametext;
+    private TMP_Text _nametext;
 
     LoginMenuController _loginMenuController;
 
@@ -91,7 +91,7 @@ public class PlayerNameDisplayer : SingletonNetworkBehaviour<PlayerNameDisplayer
         else
         {
             Debug.Log("player final Name is :"+base.Owner+"::" + result);
-            GameObject.Find("NameText").GetComponent<Text>().text = result;
+            GameObject.Find("NameText").GetComponent<TMP_Text>().text = result;
         }
     }
 

@@ -347,6 +347,7 @@ GameObject:
   - component: {fileID: 5820431654719639374}
   - component: {fileID: -5164675661003055022}
   - component: {fileID: 5628006162063748791}
+  - component: {fileID: 5831497713704895966}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -461,6 +462,7 @@ MonoBehaviour:
   <PredictedSpawn>k__BackingField: {fileID: 0}
   _networkBehaviours:
   - {fileID: 5820431654719639374}
+  - {fileID: 5831497713704895966}
   <ParentNetworkObject>k__BackingField: {fileID: 0}
   <ChildNetworkObjects>k__BackingField: []
   SerializedTransformProperties:
@@ -505,7 +507,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 741e8e160044f5942a5d56f2739b710f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  popUpPanel: {fileID: 0}
+  popUpPanel: {fileID: 4637621362360299469}
 --- !u!54 &5628006162063748791
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -533,3 +535,19 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &5831497713704895966
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4834333044711200823}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e53babbef44622d40a5f0e90d31bd807, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _componentIndexCache: 1
+  _addedNetworkObject: {fileID: 5976620928406841192}
+  _networkObjectCache: {fileID: 5976620928406841192}
+  _nametext: {fileID: 4777881548823150047}

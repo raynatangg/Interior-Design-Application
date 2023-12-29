@@ -9,7 +9,7 @@ public class Inventory : BasePanel {
     public List<Model_SO> spawnableItemList = new List<Model_SO>();
     [SerializeField] int groupSize;
     [SerializeField] InventoryButton[] inventoryButtons;
-    List<List<Model_SO>> splittedSpawnableItems = new List<List<Model_SO>>();
+    [SerializeField] List<List<Model_SO>> splittedSpawnableItems = new List<List<Model_SO>>();
     int listIndex = 0;
 
     public GameObject loadingPanel, errorPanel;
