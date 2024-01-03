@@ -1,20 +1,73 @@
+using FishNet.Broadcast;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
+using FishNet;
+using FishNet.Broadcast;
+using FishNet.Connection;
 
 public class ColorChanging : MonoBehaviour
 {
+    public struct WhatColor : IBroadcast
+    {
+        public Color colorX;
+    }
+
+    private void OnEnable()
+    {
+        InstanceFinder.ClientManager.RegisterBroadcast<WhatColor>(OnColorReceived);
+        InstanceFinder.ServerManager.RegisterBroadcast<WhatColor>(OnClientColorReceived);
+    }
+    private void OnDisable()
+    {
+        InstanceFinder.ClientManager.UnregisterBroadcast<WhatColor>(OnColorReceived);
+        InstanceFinder.ServerManager.UnregisterBroadcast<WhatColor>(OnClientColorReceived);
+    }
+
+    public void SendColor()//for button
+    {
+        WhatColor clr = new WhatColor()
+        {
+            colorX = newColor//get which color //this is update to set later
+        };
+
+        if (InstanceFinder.IsServer)
+            InstanceFinder.ServerManager.Broadcast(clr);
+        else if (InstanceFinder.IsClient)
+            InstanceFinder.ClientManager.Broadcast(clr);
+    }
+
+    private void OnColorReceived(WhatColor clr)
+    {
+
+        //Color of the object = clr.colorX;
+        foreach (Renderer renderer in objectRenderer)
+        {
+            renderer.sharedMaterial.color = clr.colorX; //changed here
+        }
+    }
+    private void OnClientColorReceived(NetworkConnection networkConnection, WhatColor clr)
+    {
+        InstanceFinder.ServerManager.Broadcast(clr);
+    }
+
+
+
+
     [SerializeField]
     private Renderer[] objectRenderer;
+    public Color newColor;
     public void ChangeColor(string colorName)
     {
-        Color newColor = GetColorFromString(colorName);
+        newColor = GetColorFromString(colorName);
         foreach (Renderer renderer in objectRenderer)
         {
             renderer.sharedMaterial.color = newColor; //changed here
         }
     }
+
+
 
     public Color GetColorFromString(string colorName)
     {

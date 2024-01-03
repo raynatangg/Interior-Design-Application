@@ -17,36 +17,18 @@ public class TagText : NetworkBehaviour
     private void OnEnable() {
         TagUpdate.tagUpdate += SetupTagOnServer;
     }
-
-    private void Update() {
-        //if (changed) {
-        //    tagText.text = TagName;
-        //    changed = false;
-        //}
-    }
-
     void SetupTagOnClient(string oldTag, string newTag, bool asServer)
     {
         tagText.text = newTag;
-        Debug.LogError(newTag);
-        Debug.LogError(oldTag);
-        //TagName = newTag;
-        Debug.LogError("TELL ME WHY");
     }
+
     [ServerRpc(RequireOwnership = false)]
-    void SetupTagOnServer(string tag) {
-        Debug.LogError("I WANT IT THAT WAY");
+    void SetupTagOnServer(string tag) 
+    {
         TagName = tag;
-       // tagText.text = TagName;
-        //testF();
     }
     private void OnDisable() {
         TagUpdate.tagUpdate -= SetupTagOnServer;
-    }
-
-    public void testF() {
-        TagName = tagText.text;
-        changed = true;
     }
     
 }
