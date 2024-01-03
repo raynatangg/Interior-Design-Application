@@ -47,7 +47,7 @@ public class DrawingModule : MonoBehaviour
         {
             Debug.LogError("ColorChanging script not found.");
         }
-        
+
     }
 
     private void Update()
@@ -211,6 +211,6 @@ public class DrawingModule : MonoBehaviour
         Color newColor = colorChangingScript.GetColorFromString(colorName);
         lineColors.Add(newColor);
         previousColor = newColor;
-        isColorChosen = true;        
+        isColorChosen = true;
     }
 }
