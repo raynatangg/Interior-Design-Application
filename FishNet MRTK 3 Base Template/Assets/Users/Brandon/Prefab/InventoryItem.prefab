@@ -392,6 +392,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d41fbf240f795114189571d0c415253b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _componentIndexCache: 0
+  _addedNetworkObject: {fileID: 0}
+  _networkObjectCache: {fileID: 0}
   buttonObj: {fileID: 1117110404678365756}
   itemNameTextField: {fileID: 174820286323973210}
   itemNameTextFieldPressed: {fileID: 5355172396534669658}

@@ -1,3 +1,4 @@
+using FishNet.Object;
 using MixedReality.Toolkit.UX;
 using System.Collections;
 using System.Collections.Generic;
@@ -6,18 +7,25 @@ using UnityEngine;
 using UnityEngine.UI;
 
 public class InventoryButton : MonoBehaviour {
-    Model_SO itemData;
+    public Model_SO itemData;
+    public int buttonIndex;
     public PressableButton buttonObj;
     [SerializeField] TMP_Text itemNameTextField, itemNameTextFieldPressed;
     [SerializeField] SpriteRenderer itemSpriteImage, itemSpriteImagePreseed;
     [SerializeField] TMP_Text itemAmountTextField, itemAmountTextFieldPressed;
-    [SerializeField] Inventory inventoryScript;
+    //[SerializeField] Inventory inventoryScript;
+    [SerializeField] PlayerScript playerScript;
 
-    public void SpawnObject() {
-        Inventory.instance.ActivationButtons(false);
-        Inventory.instance.loadingPanel.SetActive(true);
-        ServerBroadCasting.Instance.OnClientSpawn_Request(itemData.obj, itemData.name);
-        inventoryScript.ShowSplittedList();
+    //public void SpawnObject() {
+    //    if (!IsOwner) return;
+    //    Inventory.instance.ActivationButtons(false);
+    //    Inventory.instance.loadingPanel.SetActive(true);
+    //    ServerBroadCasting.Instance.OnClientSpawn_Request(itemData.obj, itemData.name);
+    //    inventoryScript.ShowSplittedList();
+    //}
+
+    public void PreSpawning() {
+        playerScript.currentBtnIndex = buttonIndex;
     }
 
     public void AssignValue(Model_SO itemData) {
@@ -38,8 +46,6 @@ public class InventoryButton : MonoBehaviour {
     private void ShowUi() {
         itemNameTextField.text = itemData.objName;
         itemNameTextFieldPressed.text = itemData.objName;
-        //itemSpriteImage.sprite = itemData.objSprite;
-        //itemSpriteImagePreseed.sprite = itemData.objSprite;
 
         if (ServerBroadCasting.Instance.CurServerDataSetting == null || ServerBroadCasting.Instance.DefaultServerDataSetting == null) return;
 
