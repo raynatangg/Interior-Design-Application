@@ -6,8 +6,7 @@
 //using UnityEngine;
 //using UnityEngine.Events;
 
-//public class DissonanceReferences : MonoBehaviour
-//{
+//public class DissonanceReferences : MonoBehaviour {
 //    private VoiceBroadcastTrigger _voiceBroadcastTrigger;
 //    [SerializeField] private UnityEvent OnReferencesUpdated;
 //    public Action OnReferencesUpdatedAction;
@@ -25,8 +24,7 @@
 
 //    private Coroutine setupCoroutine = null;
 
-//    private void Awake()
-//    {
+//    private void Awake() {
 //        if (Instance == null)
 //            Instance = this;
 //        else
@@ -34,8 +32,7 @@
 //    }
 
 
-//    private void Initialise()
-//    {
+//    private void Initialise() {
 //#if UNITY_EDITOR
 //        if (!ParrelSync.ClonesManager.IsClone())
 //            DissonanceComms.IsMuted = true;
@@ -46,24 +43,20 @@
 //#endif
 //    }
 
-//    private void OnDisable()
-//    {
+//    private void OnDisable() {
 //        RemoveReferences();
 
-//        if (setupCoroutine != null)
-//        {
+//        if (setupCoroutine != null) {
 //            StopCoroutine(setupCoroutine);
 //            setupCoroutine = null;
 //        }
 //    }
 
-//    public void SetPlayerPrefab(GameObject playerPrefab)
-//    {
+//    public void SetPlayerPrefab(GameObject playerPrefab) {
 //        Debug.Log("SetPlayerPrefab");
 //        _playerPrefab = playerPrefab;
 
-//        if (setupCoroutine != null)
-//        {
+//        if (setupCoroutine != null) {
 //            StopCoroutine(setupCoroutine);
 //            setupCoroutine = null;
 //        }
@@ -71,8 +64,7 @@
 //        setupCoroutine = StartCoroutine(WaitForDissonanceSetup());
 //    }
 
-//    private IEnumerator WaitForDissonanceSetup()
-//    {
+//    private IEnumerator WaitForDissonanceSetup() {
 //        Debug.Log("DissonanceReferences Setup");
 
 //        yield return new WaitUntil(() => DissonanceFishNetComms.Instance != null);
@@ -83,8 +75,7 @@
 //        setupCoroutine = null;
 //    }
 
-//    public void SetupReferences()
-//    {
+//    public void SetupReferences() {
 //        _player = _playerPrefab.GetComponent<IDissonancePlayer>();
 //        _voiceBroadcastTrigger = _playerPrefab.GetComponent<VoiceBroadcastTrigger>();
 //        DissonanceComms = DissonanceFishNetComms.Instance.Comms;
@@ -95,8 +86,7 @@
 //        Initialise();
 //    }
 
-//    public void RemoveReferences()
-//    {
+//    public void RemoveReferences() {
 //        _player = null;
 //        _playerPrefab = null;
 

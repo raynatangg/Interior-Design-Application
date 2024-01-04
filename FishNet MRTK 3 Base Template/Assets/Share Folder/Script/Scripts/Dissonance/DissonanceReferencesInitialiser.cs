@@ -3,18 +3,14 @@
 //using System.Collections;
 //using UnityEngine;
 
-//public class DissonanceReferencesInitialiser : NetworkBehaviour
-//{
+//public class DissonanceReferencesInitialiser : NetworkBehaviour {
 //    private Coroutine setupCoroutine = null;
 
-//    public override void OnOwnershipClient(NetworkConnection prevOwner)
-//    {
+//    public override void OnOwnershipClient(NetworkConnection prevOwner) {
 //        base.OnOwnershipClient(prevOwner);
 
-//        if (base.IsOwner)
-//        {
-//            if (setupCoroutine != null)
-//            {
+//        if (base.IsOwner) {
+//            if (setupCoroutine != null) {
 //                StopCoroutine(setupCoroutine);
 //                setupCoroutine = null;
 //            }
@@ -23,17 +19,14 @@
 //        }
 //    }
 
-//    private void OnDisable()
-//    {
-//        if (setupCoroutine != null)
-//        {
+//    private void OnDisable() {
+//        if (setupCoroutine != null) {
 //            StopCoroutine(setupCoroutine);
 //            setupCoroutine = null;
 //        }
 //    }
 
-//    private IEnumerator CallbackOnSceneLoaded()
-//    {
+//    private IEnumerator CallbackOnSceneLoaded() {
 //        yield return new WaitUntil(() => DissonanceReferences.Instance != null);
 //        DissonanceReferences.Instance.SetPlayerPrefab(this.gameObject);
 //    }

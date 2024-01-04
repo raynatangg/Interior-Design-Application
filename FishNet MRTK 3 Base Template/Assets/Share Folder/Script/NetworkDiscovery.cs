@@ -42,7 +42,7 @@ namespace FishNet.Discovery
 		/// </summary>
 		[SerializeField]
 		[Tooltip("Port to use when advertising or searching for servers.")]
-		public ushort port;
+		private ushort port;
 
 		/// <summary>
 		/// How long to wait for a response when advertising or searching for servers.
@@ -57,10 +57,12 @@ namespace FishNet.Discovery
 		[SerializeField]
 		private bool automatic;
 
-		/// <summary>
-		/// SynchronizationContext of the main thread.
-		/// </summary>
-		private SynchronizationContext _mainThreadSynchronizationContext;
+        [SerializeField] GameObject[] obj;
+
+        /// <summary>
+        /// SynchronizationContext of the main thread.
+        /// </summary>
+        private SynchronizationContext _mainThreadSynchronizationContext;
 
 		/// <summary>
 		/// Used to cancel the search or advertising.
@@ -186,8 +188,12 @@ namespace FishNet.Discovery
 
 			_cancellationTokenSource = new CancellationTokenSource();
 
-			AdvertiseServerAsync(_cancellationTokenSource.Token).ConfigureAwait(false);
-		}
+            AdvertiseServerAsync(_cancellationTokenSource.Token).ConfigureAwait(false);
+
+            foreach (GameObject go in obj) {
+                go.SetActive(true);
+            }
+        }
 
 		/// <summary>
 		/// Searches for servers on the local network.
@@ -204,7 +210,11 @@ namespace FishNet.Discovery
 			_cancellationTokenSource = new CancellationTokenSource();
 
 			SearchForServersAsync(_cancellationTokenSource.Token).ConfigureAwait(false);
-		}
+
+            foreach (GameObject go in obj) {
+                go.SetActive(true);
+            }
+        }
 
 		/// <summary>
 		/// Stops searching or advertising.

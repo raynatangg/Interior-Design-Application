@@ -232,7 +232,7 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting>
         setting.wallPhotoFrameLimit = setting_BC.wallPhotoFrameLimit;
         setting.coachJoinLimit = setting_BC.coachJoinLimit;
         CurServerDataSetting = setting;
-        onClientReceiveCurData();
+        //onClientReceiveCurData();
        // Inventory.instance.ShowSplittedList();
     }
 

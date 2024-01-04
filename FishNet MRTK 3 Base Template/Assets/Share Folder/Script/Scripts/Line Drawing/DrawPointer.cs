@@ -1,11 +1,12 @@
-////using Microsoft.MixedReality.Toolkit.Input;
+//using Microsoft.MixedReality.Toolkit.Input;
 ////using Microsoft.MixedReality.Toolkit.Utilities;
 //using MixedReality.Toolkit.Input;
 //using System.Collections;
 //using System.Collections.Generic;
 //using UnityEngine;
 
-//public class DrawPointer : MonoBehaviour {
+//public class DrawPointer : MonoBehaviour
+//{
 //    [HideInInspector] public bool StartTracking = false;
 
 //    [Header("Left Hand")]
@@ -25,20 +26,23 @@
 
 //    public static DrawPointer Instance;
 
-//    private void Awake() {
+//    private void Awake()
+//    {
 //        if (Instance == null)
 //            Instance = this;
 //        else
 //            Destroy(gameObject);
 //    }
 
-//    private void Start() {
+//    private void Start()
+//    {
 //        ColourPaletteController.OnColourUpdated += UpdatePointerMeshVisuals;
 
 //        EnableDrawPointer(StartTracking);
 //    }
 
-//    public void EnableDrawPointer(bool isEnabled) {
+//    public void EnableDrawPointer(bool isEnabled)
+//    {
 //        PointerBehavior pointerBehavior = isEnabled ? PointerBehavior.AlwaysOff : PointerBehavior.Default;
 
 //        // NOTE: Only setting far pointer + grab pointer + gaze pointer
@@ -52,36 +56,46 @@
 //        StartTracking = isEnabled;
 //    }
 
-//    private void UpdatePointerMeshVisuals(Color colour) {
+//    private void UpdatePointerMeshVisuals(Color colour)
+//    {
 //        if (mpb == null)
 //            mpb = new MaterialPropertyBlock();
 
 //        mpb.SetColor(colourProperty, colour);
 
-//        for (int i = 0; i < leftPointerMeshVisuals.Count; i++) {
+//        for (int i = 0; i < leftPointerMeshVisuals.Count; i++)
+//        {
 //            leftPointerMeshVisuals[i].SetPropertyBlock(mpb);
 //        }
 
-//        for (int i = 0; i < rightPointerMeshVisuals.Count; i++) {
+//        for (int i = 0; i < rightPointerMeshVisuals.Count; i++)
+//        {
 //            rightPointerMeshVisuals[i].SetPropertyBlock(mpb);
 //        }
 //    }
 
-//    private void Update() {
+//    private void Update()
+//    {
 //        if (!StartTracking)
 //            return;
 
-//        if (HandJointUtils.TryGetJointPose(TrackedHandJoint.IndexTip, Handedness.Left, out leftindexFingerPose)) {
+//        if (HandJointUtils.TryGetJointPose(TrackedHandJoint.IndexTip, Handedness.Left, out leftindexFingerPose))
+//        {
 //            leftPointerObject.transform.SetPositionAndRotation(leftindexFingerPose, leftindexFingerPose.rotationAction);
 //            leftPointerObject.SetActive(true);
-//        } else {
+//        }
+//        else
+//        {
 //            leftPointerObject.SetActive(false);
 //        }
 
-//        if (HandJointUtils.TryGetJointPose(TrackedHandJoint.IndexTip, Handedness.Right, out rightindexFingerPose)) {
+//        if (HandJointUtils.TryGetJointPose(TrackedHandJoint.IndexTip, Handedness.Right, out rightindexFingerPose))
+//        {
 //            rightPointerObject.transform.SetPositionAndRotation(rightindexFingerPose.Position, rightindexFingerPose.Rotation);
 //            rightPointerObject.SetActive(true);
-//        } else {
+//        }
+//        else
+//        {
 //            rightPointerObject.SetActive(false);
 //        }
 //    }
