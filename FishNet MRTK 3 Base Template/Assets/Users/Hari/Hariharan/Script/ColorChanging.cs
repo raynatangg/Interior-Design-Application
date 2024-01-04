@@ -11,7 +11,8 @@ public class ColorChanging : MonoBehaviour
 {
     public struct WhatColor : IBroadcast
     {
-        public Color colorX;
+        public Color colorI;
+        public string gameObjName;
     }
 
     private void OnEnable()
@@ -29,7 +30,9 @@ public class ColorChanging : MonoBehaviour
     {
         WhatColor clr = new WhatColor()
         {
-            colorX = newColor//get which color //this is update to set later
+            colorI = newColor,//get which color //this is update to set later
+            gameObjName = this.gameObject.name
+            //matI = objectRenderer[0].material
         };
 
         if (InstanceFinder.IsServer)
@@ -40,12 +43,32 @@ public class ColorChanging : MonoBehaviour
 
     private void OnColorReceived(WhatColor clr)
     {
+        if(this.gameObject.name == clr.gameObjName)
+        {
+            // Renderer[] objectRendererI = this.objectRenderer;
+
+            foreach (Renderer renderer in objectRenderer)
+            {
+                Debug.Log(renderer.name);
+                renderer.sharedMaterial.color = clr.colorI; //changed here
+            }
+        }
+       
+
+        //foreach (Renderer renderer in clr.objectRendererI)
+        //{
+        //    Debug.Log(renderer.name);
+        //    renderer.sharedMaterial.color = clr.colorI; //changed here
+        //}
+
+        //clr.matI.color = clr.colorI;
 
         //Color of the object = clr.colorX;
-        foreach (Renderer renderer in objectRenderer)
-        {
-            renderer.sharedMaterial.color = clr.colorX; //changed here
-        }
+        //foreach (Renderer renderer in objectRenderer)
+        //{
+        //    Debug.Log(renderer.name);
+        //    renderer.sharedMaterial.color = clr.colorI; //changed here
+        //}
     }
     private void OnClientColorReceived(NetworkConnection networkConnection, WhatColor clr)
     {
@@ -61,8 +84,10 @@ public class ColorChanging : MonoBehaviour
     public void ChangeColor(string colorName)
     {
         newColor = GetColorFromString(colorName);
+        //objectRenderer = 
         foreach (Renderer renderer in objectRenderer)
         {
+            
             renderer.sharedMaterial.color = newColor; //changed here
         }
     }
