@@ -33,7 +33,7 @@ public class DrawingModule : MonoBehaviour
     private List<Color> lineColors = new List<Color>();
     private Color previousColor;
 
-
+    [SerializeField] PlayerScript player;
 
     private void Start()
     {
@@ -59,7 +59,7 @@ public class DrawingModule : MonoBehaviour
 
     private void Drawing()
     {
-        if (PlayerState.instance.currentState == TypeOfState.Drawing)
+        if (player.currentState == TypeOfState.Drawing)
         {
             DisableOtherObjectManipulators();
             if (pinching != null && (pinching.leftHandTriggerStatus || pinching.rightHandTriggerStatus))
@@ -124,7 +124,7 @@ public class DrawingModule : MonoBehaviour
 
     private void Interact()
     {
-        if (PlayerState.instance.currentState == TypeOfState.Default)
+        if (player.currentState == TypeOfState.Default)
         {
             foreach (LineRenderer lineRenderer in lineRenderers)
             {
@@ -140,7 +140,7 @@ public class DrawingModule : MonoBehaviour
 
     private void Delete()
     {
-        if (PlayerState.instance.currentState == TypeOfState.Deleting)
+        if (player.currentState == TypeOfState.Deleting)
         {
             if (manipulationScript != null)
             {

@@ -17,9 +17,10 @@ public class PlayerCam : NetworkBehaviour
             if (_cameraTransform == null)
                 _cameraTransform = Camera.main.transform;
         }
-
-        transform.SetPositionAndRotation(_cameraTransform.position, _cameraTransform.rotation);
-
     }
 
+
+    private void Update() {
+        transform.SetPositionAndRotation(_cameraTransform.position, _cameraTransform.rotation);
+    }
 }

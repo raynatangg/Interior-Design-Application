@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public class Inventory : BasePanel {
+public class Inventory : MonoBehaviour {
     public List<Model_SO> spawnableItemList = new List<Model_SO>();
     [SerializeField] int groupSize;
     [SerializeField] InventoryButton[] inventoryButtons;

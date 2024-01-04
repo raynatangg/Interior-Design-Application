@@ -1,4 +1,5 @@
 using FishNet.Broadcast;
+using FishNet.Connection;
 using UnityEngine;
 
 /// <summary>
@@ -33,6 +34,7 @@ public struct SpawnData_BC : IBroadcast
     public SpawnObjIndex spawnObjIndex;
     public bool isSpawnable;
     public string objName;
+    public NetworkConnection networkConnection;
 }
 
 public struct SpawnDeleteData_BC : IBroadcast
