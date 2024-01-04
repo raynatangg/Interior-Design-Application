@@ -92,10 +92,10 @@ public class PlayerScript : NetworkBehaviour {
         Inventory.instance.loadingPanel.SetActive(false);
         if (spawnData_BC.isSpawnable) {
             Model_SO obj = Inventory.instance.spawnableItemList.FirstOrDefault(item => item.name == spawnData_BC.objName);
-            Vector3 playerPosition = transform.position;
-            Vector3 playerForward = transform.forward;
-            Vector3 spawnPosition = playerPosition + playerForward * 0.5f;
-            GameObject spawnedObj = Instantiate(obj.prefabModel, spawnPosition, Quaternion.identity);
+            //Vector3 playerPosition = transform.position;
+            //Vector3 playerForward = transform.forward;
+            //Vector3 spawnPosition = playerPosition + playerForward * 0.5f;
+            GameObject spawnedObj = Instantiate(obj.prefabModel, new Vector3(0, 1.5f, 0), Quaternion.identity);
             SpawnedObjectScript objScript = spawnedObj.GetComponent<SpawnedObjectScript>();
             objScript.objData = Inventory.instance.spawnableItemList.FirstOrDefault(item => item.objName == spawnData_BC.objName);
             spawnedObj.GetComponent<ColorAssigning>().newColor = obj.color;
