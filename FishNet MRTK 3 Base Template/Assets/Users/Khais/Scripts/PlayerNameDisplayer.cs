@@ -24,9 +24,9 @@ public class PlayerNameDisplayer : SingletonNetworkBehaviour<PlayerNameDisplayer
     {
         base.OnStartClient();
         //SetName();
-        PlayerNameTracker.OnNameChange += PlayerNameTracker_OnNameChange;
-        _loginMenuController = GameObject.FindObjectOfType<LoginMenuController>();       
-        _loginMenuController.OnNameChanged += CallSetName;
+        //PlayerNameTracker.OnNameChange += PlayerNameTracker_OnNameChange;
+        //_loginMenuController = GameObject.FindObjectOfType<LoginMenuController>();       
+        //_loginMenuController.OnNameChanged += CallSetName;
 
     }
     private void Update()
