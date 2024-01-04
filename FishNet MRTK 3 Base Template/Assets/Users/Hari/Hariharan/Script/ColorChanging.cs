@@ -1,20 +1,98 @@
+using FishNet.Broadcast;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
+using FishNet;
+using FishNet.Broadcast;
+using FishNet.Connection;
 
 public class ColorChanging : MonoBehaviour
 {
+    public struct WhatColor : IBroadcast
+    {
+        public Color colorI;
+        public string gameObjName;
+    }
+
+    private void OnEnable()
+    {
+        InstanceFinder.ClientManager.RegisterBroadcast<WhatColor>(OnColorReceived);
+        InstanceFinder.ServerManager.RegisterBroadcast<WhatColor>(OnClientColorReceived);
+    }
+    private void OnDisable()
+    {
+        InstanceFinder.ClientManager.UnregisterBroadcast<WhatColor>(OnColorReceived);
+        InstanceFinder.ServerManager.UnregisterBroadcast<WhatColor>(OnClientColorReceived);
+    }
+
+    public void SendColor()//for button
+    {
+        WhatColor clr = new WhatColor()
+        {
+            colorI = newColor,//get which color //this is update to set later
+            gameObjName = this.gameObject.name
+            //matI = objectRenderer[0].material
+        };
+
+        if (InstanceFinder.IsServer)
+            InstanceFinder.ServerManager.Broadcast(clr);
+        else if (InstanceFinder.IsClient)
+            InstanceFinder.ClientManager.Broadcast(clr);
+    }
+
+    private void OnColorReceived(WhatColor clr)
+    {
+        if(this.gameObject.name == clr.gameObjName)
+        {
+            // Renderer[] objectRendererI = this.objectRenderer;
+
+            foreach (Renderer renderer in objectRenderer)
+            {
+                Debug.Log(renderer.name);
+                renderer.sharedMaterial.color = clr.colorI; //changed here
+            }
+        }
+       
+
+        //foreach (Renderer renderer in clr.objectRendererI)
+        //{
+        //    Debug.Log(renderer.name);
+        //    renderer.sharedMaterial.color = clr.colorI; //changed here
+        //}
+
+        //clr.matI.color = clr.colorI;
+
+        //Color of the object = clr.colorX;
+        //foreach (Renderer renderer in objectRenderer)
+        //{
+        //    Debug.Log(renderer.name);
+        //    renderer.sharedMaterial.color = clr.colorI; //changed here
+        //}
+    }
+    private void OnClientColorReceived(NetworkConnection networkConnection, WhatColor clr)
+    {
+        InstanceFinder.ServerManager.Broadcast(clr);
+    }
+
+
+
+
     [SerializeField]
     private Renderer[] objectRenderer;
+    public Color newColor;
     public void ChangeColor(string colorName)
     {
-        Color newColor = GetColorFromString(colorName);
+        newColor = GetColorFromString(colorName);
+        //objectRenderer = 
         foreach (Renderer renderer in objectRenderer)
         {
+            
             renderer.sharedMaterial.color = newColor; //changed here
         }
     }
+
+
 
     public Color GetColorFromString(string colorName)
     {
