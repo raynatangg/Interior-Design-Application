@@ -701,5 +701,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dddb8602a685d5d48af2b729c25c6baf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _componentIndexCache: 0
+  _addedNetworkObject: {fileID: 0}
+  _networkObjectCache: {fileID: 0}
+  ntObj: {fileID: 0}
   objectRenderer:
   - {fileID: 6512176077034192477}
+  newColor: {r: 0, g: 0, b: 0, a: 0}

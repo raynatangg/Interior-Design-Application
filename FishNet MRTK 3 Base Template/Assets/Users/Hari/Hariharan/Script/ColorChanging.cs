@@ -6,14 +6,31 @@ using UnityEngine;
 using FishNet;
 using FishNet.Broadcast;
 using FishNet.Connection;
+using FishNet.Object;
 
-public class ColorChanging : MonoBehaviour
+public class ColorChanging : NetworkBehaviour
 {
+
+    public NetworkObject ntObj;
     public struct WhatColor : IBroadcast
     {
         public Color colorI;
         public string gameObjName;
+        //public ObjectId netObj;
+        //public NetworkObject netObj;
+        public int objID;
     }
+
+    private void Awake()
+    {
+        ntObj = GetComponent<NetworkObject>();
+    }
+    //public override void OnStartClient()
+    //{
+    //    base.OnStartClient();
+    //    Debug.LogError(ntObj.ObjectId + "Is my ID");
+    //}
+
 
     private void OnEnable()
     {
@@ -31,7 +48,12 @@ public class ColorChanging : MonoBehaviour
         WhatColor clr = new WhatColor()
         {
             colorI = newColor,//get which color //this is update to set later
-            gameObjName = this.gameObject.name
+            gameObjName = this.gameObject.name,
+            objID = ntObj.ObjectId
+            //netObj.ObjectId = this.gameObject.GetComponent<NetworkObject>().ObjectId
+            //this.gameObject.GetComponent<NetworkConnection>().ClientId
+            //netObj = this.gameObject.GetComponent<NetworkObject>()
+
             //matI = objectRenderer[0].material
         };
 
@@ -43,7 +65,10 @@ public class ColorChanging : MonoBehaviour
 
     private void OnColorReceived(WhatColor clr)
     {
-        if(this.gameObject.name == clr.gameObjName)
+
+        //if(this.gameObject.name == clr.gameObjName)
+        //if (gameObject.GetComponent<NetworkObject>() == clr.netObj)
+        if(gameObject.GetComponent<NetworkObject>().ObjectId == clr.objID)
         {
             // Renderer[] objectRendererI = this.objectRenderer;
 
