@@ -1,6 +1,7 @@
 using FishNet;
 using FishNet.Connection;
 using FishNet.Object;
+using MixedReality.Toolkit.Input;
 using MixedReality.Toolkit.SpatialManipulation;
 using MixedReality.Toolkit.UX;
 using System;
@@ -21,6 +22,14 @@ public enum TypeOfState {
 }
 
 public class PlayerScript : NetworkBehaviour {
+    [SerializeField] Transform spawnPoint;
+
+    #region Delete Variables
+    [SerializeField] PinchTest pinching;
+    private Transform indexFinger;
+    public GameObject deleteObj;
+    #endregion
+
     #region Hand Menu Variables
     [SerializeField] HandConstraintPalmUp handMenu;
     [SerializeField] GameObject handMenuContent;
@@ -51,6 +60,9 @@ public class PlayerScript : NetworkBehaviour {
         }
 
         ServerBroadCasting.Instance.onClientReceiveSpawnObjApproval += SpawnObj;
+        ServerBroadCasting.Instance.onClientReceiveSpawnObjApproval += TurnOffLoadingPanel;
+        ServerBroadCasting.Instance.onClientReceiveDeletedSpawnObjApproval += DeleteSpawnedObj;
+
         foreach (PressableButton button in InventoryButtons) {
             button.OnClicked.AddListener(SpawnObject);
         }
@@ -59,6 +71,10 @@ public class PlayerScript : NetworkBehaviour {
         handMenu.OnLastHandLost.AddListener(delegate { OnOffPanel(handMenuContent); });
         inventoryButtonOnHandMenu.OnClicked.AddListener(delegate { OnOffPanel(inventoryContentPanel); });
         colorPalateButtonOnHandMenu.OnClicked.AddListener(delegate { OnOffPanel(colorPalateContentPanel); });
+    }
+
+    void Update() {
+        Delete();
     }
 
     public void SwitchMode(int state) {
@@ -73,58 +89,84 @@ public class PlayerScript : NetworkBehaviour {
     public void OnOffPanel(GameObject panel) {
         panel.SetActive(!panel.activeSelf);
     }
+
     #endregion
 
     #region Spawn
     public void SpawnObject() {
-        Inventory.instance.ActivationButtons(false);
-        Inventory.instance.loadingPanel.SetActive(true);
+        inventoryPanel.ActivationButtons(false);
+        inventoryPanel.ActiveLoadingPanel(true);
         ServerBroadCasting.Instance.OnClientSpawn_Request(inventoryButtonScript[currentBtnIndex].itemData.obj, inventoryButtonScript[currentBtnIndex].itemData.name);
         inventoryPanel.ShowSplittedList();
     }
 
+    private void TurnOffLoadingPanel(SpawnData_BC spawnData_BC) {
+        inventoryPanel.ActiveLoadingPanel(false);
+    }
+
     [ServerRpc]
     public void SpawnObj(SpawnData_BC spawnData_BC) {
-        //NetworkConnection id;
-        //id.ClientId == OwnerId;
-        //if (!base.IsOwner) return;
         if (spawnData_BC.networkConnection.ClientId != OwnerId) return;
-        Inventory.instance.loadingPanel.SetActive(false);
+        
         if (spawnData_BC.isSpawnable) {
-            Model_SO obj = Inventory.instance.spawnableItemList.FirstOrDefault(item => item.name == spawnData_BC.objName);
-            //Vector3 playerPosition = transform.position;
-            //Vector3 playerForward = transform.forward;
-            //Vector3 spawnPosition = playerPosition + playerForward * 0.5f;
-            GameObject spawnedObj = Instantiate(obj.prefabModel, new Vector3(0, 1.5f, 0), Quaternion.identity);
+            Model_SO obj = inventoryPanel.spawnableItemList.FirstOrDefault(item => item.name == spawnData_BC.objName);
+            GameObject spawnedObj = Instantiate(obj.prefabModel, spawnPoint.position, Quaternion.identity);
             SpawnedObjectScript objScript = spawnedObj.GetComponent<SpawnedObjectScript>();
-            objScript.objData = Inventory.instance.spawnableItemList.FirstOrDefault(item => item.objName == spawnData_BC.objName);
+            objScript.objData = inventoryPanel.spawnableItemList.FirstOrDefault(item => item.objName == spawnData_BC.objName);
             spawnedObj.GetComponent<ColorAssigning>().newColor = obj.color;
             spawnedObj.GetComponent<TagAssigning>().newtext = obj.tag;
             spawnedObj.transform.name = spawnData_BC.objName + Random.Range(0, 100);
             ServerManager.Spawn(spawnedObj);
+            UpdateSpawnObjectPos(spawnedObj, spawnPoint.position);
+            
         } else {
-            Inventory.instance.errorPanel.SetActive(true);
+            inventoryPanel.errorPanel.SetActive(true);
         }
+    }
+
+    [ObserversRpc]
+    private void UpdateSpawnObjectPos(GameObject obj, Vector3 position) {
+        obj.transform.localPosition = position;
     }
     #endregion
 
-    //private void Delete() {
-    //    if (currentState == TypeOfState.Deleting) {
-    //        if (manipulationScript != null) {
-    //            manipulationScript.enabled = true;
-    //        }
+    #region Delete Object
+    private void Delete() {
+        if (currentState == TypeOfState.Deleting) {
 
-    //        if (pinching != null && (pinching.leftHandTriggerStatus || pinching.rightHandTriggerStatus)) {
-    //            Vector3 handPosition = GetIndexTipPosition(pinching.leftHandTriggerStatus ? pinching.LeftHand : pinching.RightHand);
+            if (pinching != null && (pinching.leftHandTriggerStatus || pinching.rightHandTriggerStatus)) {
+                //Vector3 handPosition = GetIndexTipPosition(pinching.leftHandTriggerStatus ? pinching.LeftHand : pinching.RightHand);
 
-    //            RaycastHit hit;
-    //            if (Physics.Raycast(handPosition, Vector3.forward, out hit)) {
-    //                LineRenderer hitLineRenderer = hit.collider.GetComponent<LineRenderer>();
-    //                if (hitLineRenderer != null) {
-    //                    Destroy(hitLineRenderer.gameObject);
-    //                }
-    //            }
-    //        }
-    //    }
+                //RaycastHit hit;
+                //if (Physics.Raycast(handPosition, Vector3.forward, out hit)) {
+                //    SpawnedObjectScript obj = hit.collider.GetComponent<SpawnedObjectScript>();
+                //    deleteObj = obj.gameObject;
+                //    if(obj != null) {
+                //        ServerBroadCasting.Instance.OnClientSpawnObjectDelete_Request(obj.objData.obj, "");
+                //    }
+                //}
+            }
+        }
+    }
+
+    private void DeleteSpawnedObj(SpawnDeleteData_BC spawnData_BC) {
+        ServerRPC_DespawnItem(deleteObj);
+    }
+
+    [ServerRpc(RequireOwnership = false)]
+    private void ServerRPC_DespawnItem(GameObject _itemToDespawn) {
+        ServerManager.Despawn(_itemToDespawn);
+        Destroy(_itemToDespawn);
+    }
+
+    //private bool GetIndexTipPosition(ArticulatedHandController handController) {
+    //    //indexFinger = handController.transform.Find("NearInteractionModeDetector");
+
+    //    //if (indexFinger != null) {
+    //    //    return indexFinger.position;
+    //    //}
+    //    //return handController.transform.position;
+    //    return handController.gotPinchData;
     //}
+    #endregion
 }
