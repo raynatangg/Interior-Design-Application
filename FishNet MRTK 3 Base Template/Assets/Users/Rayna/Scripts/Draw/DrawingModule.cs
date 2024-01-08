@@ -20,7 +20,7 @@ public class DrawingModule : MonoBehaviour
     [SerializeField] private ColorChanging colorChangingScript;
 
     private ObjectManipulator manipulationScript;
-    private PinchTest pinching;
+    [SerializeField] private PinchTest pinching;
     private GameObject curline;
     private Transform indexFinger;
     private LineRenderer lineRenderer;
@@ -37,7 +37,7 @@ public class DrawingModule : MonoBehaviour
 
     private void Start()
     {
-        pinching = GetComponent<PinchTest>();
+        //pinching = GetComponent<PinchTest>();
         if (pinching == null)
         {
             Debug.LogError("PinchTest script not found on this GameObject.");
@@ -128,10 +128,11 @@ public class DrawingModule : MonoBehaviour
         {
             foreach (LineRenderer lineRenderer in lineRenderers)
             {
-                ObjectManipulator manipulationScript = lineRenderer.GetComponent<ObjectManipulator>();
-                if (manipulationScript != null)
-                {
-                    manipulationScript.enabled = true;
+                if(lineRenderer != null) {
+                    ObjectManipulator manipulationScript = lineRenderer.GetComponent<ObjectManipulator>();
+                    if (manipulationScript != null) {
+                        manipulationScript.enabled = true;
+                    }
                 }
             }
             EnableOtherObjectManipulators();
