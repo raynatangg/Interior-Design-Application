@@ -4171,7 +4171,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1488514756}
         m_TargetAssemblyTypeName: DrawModule, Assembly-CSharp
-        m_MethodName: RequestChangeColorServerRpc
+        m_MethodName: ChangeLocalDrawingColor
         m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -11483,7 +11483,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &337204653
 Transform:
   m_ObjectHideFlags: 0
@@ -16859,7 +16859,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &519275653
 Transform:
   m_ObjectHideFlags: 0
@@ -34242,7 +34242,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1488514756}
         m_TargetAssemblyTypeName: DrawModule, Assembly-CSharp
-        m_MethodName: RequestChangeColorServerRpc
+        m_MethodName: ChangeLocalDrawingColor
         m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -46318,10 +46318,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1488514753}
+  - component: {fileID: 1488514756}
   - component: {fileID: 1488514752}
   - component: {fileID: 1488514754}
   - component: {fileID: 1488514755}
-  - component: {fileID: 1488514756}
   m_Layer: 0
   m_Name: LineTest
   m_TagString: Untagged
@@ -46336,12 +46336,12 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1488514751}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 55bda67dce17b7e47a25d14be7573049, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  currentHandMode: 1
+  currentHandMode: 0
   lineMaterial: {fileID: 2100000, guid: 2661bda93fc92e2418e3b29f34b52901, type: 2}
   lineWidth: 0.01
   lineDrawPrefab: {fileID: 271970193880666263, guid: 062f59ada0393144ba8fa666a85eff56, type: 3}
@@ -46417,7 +46417,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1488514751}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 64234f3a0db8b9a4faaccc1eef41a857, type: 3}
   m_Name: 
@@ -46430,6 +46430,7 @@ MonoBehaviour:
   lineWidth: 0.001
   lineDrawPrefab: {fileID: 271970193880666263, guid: 062f59ada0393144ba8fa666a85eff56, type: 3}
   colorChangingScript: {fileID: 610790166665618971, guid: 062f59ada0393144ba8fa666a85eff56, type: 3}
+  curline: {fileID: 0}
 --- !u!1 &1494077527
 GameObject:
   m_ObjectHideFlags: 0
@@ -60373,7 +60374,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1488514756}
         m_TargetAssemblyTypeName: DrawModule, Assembly-CSharp
-        m_MethodName: RequestChangeColorServerRpc
+        m_MethodName: ChangeLocalDrawingColor
         m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -68189,6 +68190,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2471102458936864900, guid: ad5b753b73e311143a85055b15cea562, type: 3}
+      propertyPath: cameraSettings.moveSpeed
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 3493013819197874656, guid: ad5b753b73e311143a85055b15cea562, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

@@ -49,6 +49,7 @@ public class ColorChanging : MonoBehaviour
             default:
                 Debug.LogWarning("Unrecognized color name: " + colorName);
                 return defaultColor;
+
         }
     }
 

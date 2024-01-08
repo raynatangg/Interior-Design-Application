@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8391430136969755713}
-  - component: {fileID: 5024148441940682923}
+  - component: {fileID: 8560021801485897486}
   - component: {fileID: 6512176077034192477}
   - component: {fileID: 1530787606615564427}
   - component: {fileID: 1996141410174870708}
@@ -41,7 +41,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &5024148441940682923
+--- !u!65 &8560021801485897486
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -60,7 +60,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.1, y: 0.1, z: 1.1}
+  m_Size: {x: 0.01, y: 0.01, z: 1.01}
   m_Center: {x: 0, y: 0, z: 0.5}
 --- !u!120 &6512176077034192477
 LineRenderer:
