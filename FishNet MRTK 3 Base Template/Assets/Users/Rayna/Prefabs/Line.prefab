@@ -19,6 +19,7 @@ GameObject:
   - component: {fileID: 610790166665618971}
   - component: {fileID: -3008707400059457001}
   - component: {fileID: 2870416463490870519}
+  - component: {fileID: 2567317775241428973}
   m_Layer: 10
   m_Name: Line
   m_TagString: Untagged
@@ -56,12 +57,12 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.01, y: 0.01, z: 1.01}
-  m_Center: {x: 0, y: 0, z: 0.5}
+  m_Size: {x: 0.6128824, y: 0.42404485, z: 0.056488335}
+  m_Center: {x: 0.03533122, y: 1.5527123, z: 0.47657534}
 --- !u!120 &6512176077034192477
 LineRenderer:
   serializedVersion: 2
@@ -783,3 +784,18 @@ MonoBehaviour:
     X: 0
     Y: 0
     Z: 0
+--- !u!114 &2567317775241428973
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 271970193880666263}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c71fd7f855ec523429999fc4e14a1928, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _overrideType: 3
+  _updateHostVisibility: 1
+  _observerConditions: []
