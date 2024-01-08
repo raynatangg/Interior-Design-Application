@@ -705,6 +705,5 @@ MonoBehaviour:
   _addedNetworkObject: {fileID: 0}
   _networkObjectCache: {fileID: 0}
   ntObj: {fileID: 0}
-  objectRenderer:
-  - {fileID: 6512176077034192477}
+  meshRenderers: []
   newColor: {r: 0, g: 0, b: 0, a: 0}

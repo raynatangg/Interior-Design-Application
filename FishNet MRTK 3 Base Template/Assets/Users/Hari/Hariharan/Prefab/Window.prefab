@@ -22702,6 +22702,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5038104258917309793}
+  - component: {fileID: -1882646852328243881}
   - component: {fileID: 4726275328912199225}
   - component: {fileID: 8678587876032339659}
   - component: {fileID: 6293767981789206711}
@@ -22745,6 +22746,26 @@ Transform:
   - {fileID: 982058637766423217}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &-1882646852328243881
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5403665782514254324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a75759cda559ba942b44fea7d7537224, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  meshRenderers:
+  - {fileID: 3882634541400766774}
+  - {fileID: 3347553836107614222}
+  oldMaterial: {fileID: 2100000, guid: f6d95d7fcfdc8f248bf117cf33461a69, type: 2}
+  oldOutline: {fileID: 2100000, guid: 17aad3e5ac75e334fbbe01bd73add4e2, type: 2}
+  newMaterial: {fileID: 0}
+  newOutline: {fileID: 0}
+  newMaterials: []
 --- !u!114 &4726275328912199225
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23151,6 +23172,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   targetMaterial: {fileID: 2100000, guid: f6d95d7fcfdc8f248bf117cf33461a69, type: 2}
   newColor: {r: 0.47525808, g: 0.55201524, b: 0.9433962, a: 1}
+  allRenderers: {fileID: 0}
 --- !u!114 &1782967356430148865
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23177,8 +23199,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dddb8602a685d5d48af2b729c25c6baf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  objectRenderer:
-  - {fileID: 3882634541400766774}
+  _componentIndexCache: 0
+  _addedNetworkObject: {fileID: -1640416287993870065}
+  _networkObjectCache: {fileID: -1640416287993870065}
+  ntObj: {fileID: 0}
+  meshRenderers: []
   newColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!114 &7122161143576859749
 MonoBehaviour:
@@ -23256,6 +23281,7 @@ MonoBehaviour:
   rb: {fileID: 2759670920986083391}
   obj: 2
   outline: {fileID: 2100000, guid: 17aad3e5ac75e334fbbe01bd73add4e2, type: 2}
+  allRenderers: {fileID: 0}
 --- !u!114 &-1640416287993870065
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23272,14 +23298,15 @@ MonoBehaviour:
   <ComponentIndex>k__BackingField: 0
   <PredictedSpawn>k__BackingField: {fileID: 0}
   _networkBehaviours:
+  - {fileID: 1027084821319912742}
   - {fileID: 6472178163053774694}
   - {fileID: -4339475193903274309}
   <ParentNetworkObject>k__BackingField: {fileID: 0}
   <ChildNetworkObjects>k__BackingField: []
   SerializedTransformProperties:
     Position: {x: 0, y: 0, z: 0}
-    Rotation: {x: 0, y: 0, z: 0, w: 0}
-    LocalScale: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0, w: 1}
+    LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   _isNetworked: 1
   _isGlobal: 0
   _initializeOrder: 0
@@ -23302,7 +23329,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2836e36774ca1c4bbbee976e17b649c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _componentIndexCache: 0
+  _componentIndexCache: 1
   _addedNetworkObject: {fileID: -1640416287993870065}
   _networkObjectCache: {fileID: -1640416287993870065}
   _componentConfiguration: 0
@@ -23373,7 +23400,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c897d0750d4baf34cabd3218f067ec85, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _componentIndexCache: 1
+  _componentIndexCache: 2
   _addedNetworkObject: {fileID: -6253899991867005132, guid: d59c0e8ee4b553f4ca8817a928d0a84f, type: 3}
   _networkObjectCache: {fileID: -1640416287993870065}
   tagText: {fileID: 1094950649071639897}
@@ -35909,6 +35936,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9059aee1fdc83b1488b1e2b75058992b, type: 3}
+--- !u!23 &3347553836107614222 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 2837355594296268963, guid: 9059aee1fdc83b1488b1e2b75058992b, type: 3}
+  m_PrefabInstance: {fileID: 654334329476862125}
+  m_PrefabAsset: {fileID: 0}
 --- !u!23 &3882634541400766774 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 4392498445224864155, guid: 9059aee1fdc83b1488b1e2b75058992b, type: 3}

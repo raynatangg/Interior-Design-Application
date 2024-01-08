@@ -22702,6 +22702,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5038104258917309793}
+  - component: {fileID: 2786402152581477165}
   - component: {fileID: 4726275328912199225}
   - component: {fileID: 8678587876032339659}
   - component: {fileID: 6293767981789206711}
@@ -22745,6 +22746,27 @@ Transform:
   - {fileID: 4541557120452782244}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2786402152581477165
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5403665782514254324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a75759cda559ba942b44fea7d7537224, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  meshRenderers:
+  - {fileID: 8306794905729030391}
+  - {fileID: 4596509147980974396}
+  - {fileID: 3601659017043612188}
+  oldMaterial: {fileID: 2100000, guid: 22236675a7ffbf64a89d7711d69b482c, type: 2}
+  oldOutline: {fileID: 2100000, guid: 0b45cb60978465242bc9a45dee5392c4, type: 2}
+  newMaterial: {fileID: 0}
+  newOutline: {fileID: 0}
+  newMaterials: []
 --- !u!114 &4726275328912199225
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23151,6 +23173,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   targetMaterial: {fileID: 2100000, guid: 22236675a7ffbf64a89d7711d69b482c, type: 2}
   newColor: {r: 0.47525808, g: 0.55201524, b: 0.9433962, a: 1}
+  allRenderers: {fileID: 0}
 --- !u!114 &1782967356430148865
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23177,8 +23200,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dddb8602a685d5d48af2b729c25c6baf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  objectRenderer:
-  - {fileID: 4596509147980974396}
+  _componentIndexCache: 0
+  _addedNetworkObject: {fileID: -1587052684676286789}
+  _networkObjectCache: {fileID: -1587052684676286789}
+  ntObj: {fileID: 0}
+  meshRenderers: []
   newColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!114 &7122161143576859749
 MonoBehaviour:
@@ -23256,6 +23282,7 @@ MonoBehaviour:
   rb: {fileID: 2759670920986083391}
   obj: 2
   outline: {fileID: 2100000, guid: 0b45cb60978465242bc9a45dee5392c4, type: 2}
+  allRenderers: {fileID: 0}
 --- !u!114 &-1587052684676286789
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23272,6 +23299,7 @@ MonoBehaviour:
   <ComponentIndex>k__BackingField: 0
   <PredictedSpawn>k__BackingField: {fileID: 0}
   _networkBehaviours:
+  - {fileID: 1027084821319912742}
   - {fileID: -3724056617856204256}
   - {fileID: -6871225692812128710}
   <ParentNetworkObject>k__BackingField: {fileID: 0}
@@ -23302,7 +23330,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2836e36774ca1c4bbbee976e17b649c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _componentIndexCache: 0
+  _componentIndexCache: 1
   _addedNetworkObject: {fileID: -1587052684676286789}
   _networkObjectCache: {fileID: -1587052684676286789}
   _componentConfiguration: 0
@@ -23373,8 +23401,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c897d0750d4baf34cabd3218f067ec85, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _componentIndexCache: 1
-  _addedNetworkObject: {fileID: -6253899991867005132, guid: d59c0e8ee4b553f4ca8817a928d0a84f, type: 3}
+  _componentIndexCache: 2
+  _addedNetworkObject: {fileID: -1587052684676286789}
   _networkObjectCache: {fileID: -1587052684676286789}
   tagText: {fileID: 2842376404364299310}
   TagName: 
@@ -35930,6 +35958,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 739a4e7ce04286a4e9e8c9b2de1d6dca, type: 3}
+--- !u!23 &3601659017043612188 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 8948137603769763577, guid: 739a4e7ce04286a4e9e8c9b2de1d6dca, type: 3}
+  m_PrefabInstance: {fileID: 5608532358085252325}
+  m_PrefabAsset: {fileID: 0}
 --- !u!23 &4596509147980974396 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 8223457202938699225, guid: 739a4e7ce04286a4e9e8c9b2de1d6dca, type: 3}
@@ -35938,6 +35971,11 @@ MeshRenderer:
 --- !u!4 &6399728396820483566 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1514869081122248971, guid: 739a4e7ce04286a4e9e8c9b2de1d6dca, type: 3}
+  m_PrefabInstance: {fileID: 5608532358085252325}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &8306794905729030391 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 4508714016326306834, guid: 739a4e7ce04286a4e9e8c9b2de1d6dca, type: 3}
   m_PrefabInstance: {fileID: 5608532358085252325}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6267204342652574780

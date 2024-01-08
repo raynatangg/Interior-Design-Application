@@ -12,6 +12,15 @@ public class ColorChanging : NetworkBehaviour
 {
 
     public NetworkObject ntObj;
+
+    [SerializeField]
+    //private Renderer[] objectRenderer;
+    List<MeshRenderer> meshRenderers = new List<MeshRenderer>();
+    public Color newColor;
+
+    
+
+
     public struct WhatColor : IBroadcast
     {
         public Color colorI;
@@ -21,9 +30,15 @@ public class ColorChanging : NetworkBehaviour
         public int objID;
     }
 
+
     private void Awake()
     {
         ntObj = GetComponent<NetworkObject>();
+    }
+
+    private void Start()
+    {
+        meshRenderers = GetComponent<AllRenderers>().meshRenderers;
     }
     //public override void OnStartClient()
     //{
@@ -72,9 +87,9 @@ public class ColorChanging : NetworkBehaviour
         {
             // Renderer[] objectRendererI = this.objectRenderer;
 
-            foreach (Renderer renderer in objectRenderer)
+            foreach (Renderer renderer in meshRenderers)
             {
-                Debug.Log(renderer.name);
+               // Debug.Log(renderer.name);
                 renderer.sharedMaterial.color = clr.colorI; //changed here
             }
         }
@@ -103,14 +118,14 @@ public class ColorChanging : NetworkBehaviour
 
 
 
-    [SerializeField]
-    private Renderer[] objectRenderer;
-    public Color newColor;
+    
+
+   
     public void ChangeColor(string colorName)
     {
         newColor = GetColorFromString(colorName);
         //objectRenderer = 
-        foreach (Renderer renderer in objectRenderer)
+        foreach (MeshRenderer renderer in meshRenderers)
         {
             
             renderer.sharedMaterial.color = newColor; //changed here
@@ -163,7 +178,7 @@ public class ColorChanging : NetworkBehaviour
         // Assign the new color to the object's material
         //objectRenderer.material.color = newColor;
 
-        foreach (Renderer renderer in objectRenderer)
+        foreach (Renderer renderer in meshRenderers)
         {
             renderer.material.color = newColor;
         }
