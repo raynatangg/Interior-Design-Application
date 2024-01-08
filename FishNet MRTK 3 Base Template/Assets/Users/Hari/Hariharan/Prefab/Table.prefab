@@ -22719,7 +22719,7 @@ GameObject:
   - component: {fileID: -3939221122412194101}
   - component: {fileID: 1794514970853140351}
   - component: {fileID: 3628193169533414697}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Table
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23286,7 +23286,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _defaultDespawnType: 0
   NetworkObserver: {fileID: 0}
-  <PrefabId>k__BackingField: 21
+  <PrefabId>k__BackingField: 27
   <SpawnableCollectionId>k__BackingField: 0
   _scenePathHash: 0
   <SceneId>k__BackingField: 0
@@ -23348,7 +23348,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 202c7a8ba080c3448ab1e42bd72f0428, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  objData: {fileID: 0}
+  objData: {fileID: 11400000, guid: 23805426e01b9d24489d0281699525cf, type: 2}
 --- !u!114 &1794514970853140351
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23375,7 +23375,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _componentIndexCache: 1
-  _addedNetworkObject: {fileID: -6253899991867005132, guid: d59c0e8ee4b553f4ca8817a928d0a84f, type: 3}
+  _addedNetworkObject: {fileID: 6394094404531840124}
   _networkObjectCache: {fileID: 6394094404531840124}
   tagText: {fileID: 8574710955822113269}
   TagName: 

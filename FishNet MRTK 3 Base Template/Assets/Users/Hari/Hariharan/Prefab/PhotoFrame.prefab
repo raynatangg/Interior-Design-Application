@@ -22719,7 +22719,7 @@ GameObject:
   - component: {fileID: -4959841622134212615}
   - component: {fileID: -949654115042983217}
   - component: {fileID: -6871225692812128710}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: PhotoFrame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23347,7 +23347,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 202c7a8ba080c3448ab1e42bd72f0428, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  objData: {fileID: 0}
+  objData: {fileID: 11400000, guid: eca1d64ea141f0046bc183489be6bbae, type: 2}
 --- !u!114 &-949654115042983217
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23374,7 +23374,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _componentIndexCache: 1
-  _addedNetworkObject: {fileID: -6253899991867005132, guid: d59c0e8ee4b553f4ca8817a928d0a84f, type: 3}
+  _addedNetworkObject: {fileID: -1587052684676286789}
   _networkObjectCache: {fileID: -1587052684676286789}
   tagText: {fileID: 2842376404364299310}
   TagName: 

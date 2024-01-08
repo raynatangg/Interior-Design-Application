@@ -22719,7 +22719,7 @@ GameObject:
   - component: {fileID: 7155691830851300474}
   - component: {fileID: 2005746337892852471}
   - component: {fileID: 8288092885658114688}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: C_Fan
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23362,7 +23362,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 202c7a8ba080c3448ab1e42bd72f0428, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  objData: {fileID: 0}
+  objData: {fileID: 11400000, guid: 2dbfd18579e5eab499aae1a6dc238086, type: 2}
 --- !u!114 &2005746337892852471
 MonoBehaviour:
   m_ObjectHideFlags: 0
