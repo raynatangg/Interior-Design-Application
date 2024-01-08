@@ -1,7 +1,12 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:FishNet MRTK 3 Base Template/Assets/Dissonance.meta
 guid: ead2763017e8f2641b994f52c1baad0b
 folderAsset: yes
 DefaultImporter:
+========
+guid: 7a7815bbefbb2f142bb54e0d0b1b0352
+PrefabImporter:
+>>>>>>>> origin/feat/popupmodule:FishNet MRTK 3 Base Template/Assets/Users/Natasha/Prefabs/NetworkAnchor.prefab.meta
   externalObjects: {}
   userData: 
   assetBundleName: 

@@ -16,7 +16,7 @@ public class PlayerNameDisplayer : SingletonNetworkBehaviour<PlayerNameDisplayer
     //[SerializeField]
     //private TextMeshPro _text;
     [SerializeField]
-    private TMP_Text _nametext;
+    private Text _nametext;
 
     LoginMenuController _loginMenuController;
 
@@ -24,9 +24,9 @@ public class PlayerNameDisplayer : SingletonNetworkBehaviour<PlayerNameDisplayer
     {
         base.OnStartClient();
         //SetName();
-        //PlayerNameTracker.OnNameChange += PlayerNameTracker_OnNameChange;
-        //_loginMenuController = GameObject.FindObjectOfType<LoginMenuController>();       
-        //_loginMenuController.OnNameChanged += CallSetName;
+        PlayerNameTracker.OnNameChange += PlayerNameTracker_OnNameChange;
+        _loginMenuController = GameObject.FindObjectOfType<LoginMenuController>();       
+        _loginMenuController.OnNameChanged += CallSetName;
 
     }
     private void Update()
@@ -91,7 +91,7 @@ public class PlayerNameDisplayer : SingletonNetworkBehaviour<PlayerNameDisplayer
         else
         {
             Debug.Log("player final Name is :"+base.Owner+"::" + result);
-            GameObject.Find("NameText").GetComponent<TMP_Text>().text = result;
+            GameObject.Find("NameText").GetComponent<Text>().text = result;
         }
     }
 
