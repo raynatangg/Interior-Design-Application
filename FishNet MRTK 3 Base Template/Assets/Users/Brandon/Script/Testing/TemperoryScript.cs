@@ -19,7 +19,7 @@ public class ObjClass {
 public class TemperoryScript : NetworkBehaviour {
     public static TemperoryScript instance;
 
-    public GameObject deleteObj;
+    //public GameObject deleteObj;
 
     public ObjClass[] objs;
     private void Awake() {
@@ -28,7 +28,7 @@ public class TemperoryScript : NetworkBehaviour {
         }
 
         //ServerBroadCasting.Instance.onClientReceiveSpawnObjApproval += SpawnObj;
-        ServerBroadCasting.Instance.onClientReceiveDeletedSpawnObjApproval += DeleteSpawnedObj;
+        //ServerBroadCasting.Instance.onClientReceiveDeletedSpawnObjApproval += DeleteSpawnedObj;
     }
 
 
@@ -60,14 +60,14 @@ public class TemperoryScript : NetworkBehaviour {
     //#endregion
 
     #region Delete
-    public void DeleteSpawnedObj(SpawnDeleteData_BC spawnData_BC) {
-        ServerRPC_DespawnItem(deleteObj);
-    }
+    //public void DeleteSpawnedObj(SpawnDeleteData_BC spawnData_BC) {
+    //    ServerRPC_DespawnItem(deleteObj);
+    //}
 
-    [ServerRpc(RequireOwnership = false)]
-    private void ServerRPC_DespawnItem(GameObject _itemToDespawn) {
-        InstanceFinder.ServerManager.Despawn(_itemToDespawn);
-    }
+    //[ServerRpc(RequireOwnership = false)]
+    //private void ServerRPC_DespawnItem(GameObject _itemToDespawn) {
+    //    InstanceFinder.ServerManager.Despawn(_itemToDespawn);
+    //}
     #endregion
 
     #region Activation when server start/client join

@@ -1,6 +1,8 @@
 using FishNet;
 using FishNet.Connection;
 using FishNet.Object;
+using MixedReality.Toolkit;
+using MixedReality.Toolkit.Input;
 using MixedReality.Toolkit.SpatialManipulation;
 using MixedReality.Toolkit.UX;
 using System;
@@ -21,6 +23,19 @@ public enum TypeOfState {
 }
 
 public class PlayerScript : NetworkBehaviour {
+    [SerializeField] Transform spawnPoint;
+
+    #region Hands
+    private GameObject leftHandClosePoint, leftHandFarPoint, rightHandClosePoint, rightHandFarPoint;
+    #endregion
+
+    #region Delete Variables
+    [SerializeField] PinchTest pinching;
+    [SerializeField] private GameObject rayTarget;
+    public SpawnedObjectScript deleteObj;
+    [SerializeField] LayerMask deleteLayer;
+    #endregion
+
     #region Hand Menu Variables
     [SerializeField] HandConstraintPalmUp handMenu;
     [SerializeField] GameObject handMenuContent;
@@ -51,6 +66,9 @@ public class PlayerScript : NetworkBehaviour {
         }
 
         ServerBroadCasting.Instance.onClientReceiveSpawnObjApproval += SpawnObj;
+        ServerBroadCasting.Instance.onClientReceiveSpawnObjApproval += TurnOffLoadingPanel;
+        ServerBroadCasting.Instance.onClientReceiveDeletedSpawnObjApproval += DeleteSpawnedObj;
+
         foreach (PressableButton button in InventoryButtons) {
             button.OnClicked.AddListener(SpawnObject);
         }
@@ -59,6 +77,29 @@ public class PlayerScript : NetworkBehaviour {
         handMenu.OnLastHandLost.AddListener(delegate { OnOffPanel(handMenuContent); });
         inventoryButtonOnHandMenu.OnClicked.AddListener(delegate { OnOffPanel(inventoryContentPanel); });
         colorPalateButtonOnHandMenu.OnClicked.AddListener(delegate { OnOffPanel(colorPalateContentPanel); });
+
+        GameObject rightHand = GameObject.Find("MRTK RightHand Controller");
+        GameObject rightHandIndexTipPokeInteractor = rightHand.transform.Find("IndexTip PokeInteractor").gameObject;
+        GameObject rightHandIndexTipPokeInteractorPokeReticle = rightHandIndexTipPokeInteractor.transform.Find("PokeReticle").gameObject;
+        rightHandClosePoint = rightHandIndexTipPokeInteractorPokeReticle.transform.Find("RingVisual").gameObject;
+
+        GameObject rightHandFarRay = rightHand.transform.Find("Far Ray").gameObject;
+        GameObject rightHandFarRayRayReticle = rightHandFarRay.transform.Find("RayReticle").gameObject;
+        rightHandFarPoint = rightHandFarRayRayReticle.transform.Find("RingVisual").gameObject;
+
+        GameObject leftHand = GameObject.Find("MRTK LeftHand Controller");
+        GameObject leftHandIndexTipPokeInteractor = leftHand.transform.Find("IndexTip PokeInteractor").gameObject;
+        GameObject leftHandIndexTipPokeInteractorPokeReticle = leftHandIndexTipPokeInteractor.transform.Find("PokeReticle").gameObject;
+        leftHandClosePoint = leftHandIndexTipPokeInteractorPokeReticle.transform.Find("RingVisual").gameObject;
+
+        GameObject leftHandFarRay = leftHand.transform.Find("Far Ray").gameObject;
+        GameObject leftHandFarRayRayReticle = leftHandFarRay.transform.Find("RayReticle").gameObject;
+        leftHandFarPoint = leftHandFarRayRayReticle.transform.Find("RingVisual").gameObject;
+    }
+
+    void Update() {
+        GetIndexTipPosition();
+        Delete();
     }
 
     public void SwitchMode(int state) {
@@ -73,58 +114,88 @@ public class PlayerScript : NetworkBehaviour {
     public void OnOffPanel(GameObject panel) {
         panel.SetActive(!panel.activeSelf);
     }
+
     #endregion
 
     #region Spawn
     public void SpawnObject() {
-        Inventory.instance.ActivationButtons(false);
-        Inventory.instance.loadingPanel.SetActive(true);
+        inventoryPanel.ActivationButtons(false);
+        inventoryPanel.ActiveLoadingPanel(true);
         ServerBroadCasting.Instance.OnClientSpawn_Request(inventoryButtonScript[currentBtnIndex].itemData.obj, inventoryButtonScript[currentBtnIndex].itemData.name);
         inventoryPanel.ShowSplittedList();
     }
 
+    private void TurnOffLoadingPanel(SpawnData_BC spawnData_BC) {
+        inventoryPanel.ActiveLoadingPanel(false);
+    }
+
     [ServerRpc]
     public void SpawnObj(SpawnData_BC spawnData_BC) {
-        //NetworkConnection id;
-        //id.ClientId == OwnerId;
-        //if (!base.IsOwner) return;
         if (spawnData_BC.networkConnection.ClientId != OwnerId) return;
-        Inventory.instance.loadingPanel.SetActive(false);
+        
         if (spawnData_BC.isSpawnable) {
-            Model_SO obj = Inventory.instance.spawnableItemList.FirstOrDefault(item => item.name == spawnData_BC.objName);
-            //Vector3 playerPosition = transform.position;
-            //Vector3 playerForward = transform.forward;
-            //Vector3 spawnPosition = playerPosition + playerForward * 0.5f;
+            Model_SO obj = inventoryPanel.spawnableItemList.FirstOrDefault(item => item.name == spawnData_BC.objName);
+            //GameObject spawnedObj = Instantiate(obj.prefabModel, spawnPoint.position, Quaternion.identity);
             GameObject spawnedObj = Instantiate(obj.prefabModel, new Vector3(0, 1.5f, 0), Quaternion.identity);
-            SpawnedObjectScript objScript = spawnedObj.GetComponent<SpawnedObjectScript>();
-            objScript.objData = Inventory.instance.spawnableItemList.FirstOrDefault(item => item.objName == spawnData_BC.objName);
+            //SpawnedObjectScript objScript = spawnedObj.GetComponent<SpawnedObjectScript>();
+            //objScript.objData = obj;
             spawnedObj.GetComponent<ColorAssigning>().newColor = obj.color;
             spawnedObj.GetComponent<TagAssigning>().newtext = obj.tag;
             spawnedObj.transform.name = spawnData_BC.objName + Random.Range(0, 100);
             ServerManager.Spawn(spawnedObj);
+            //UpdateSpawnObjectPos(spawnedObj, spawnPoint.position);
+            
         } else {
-            Inventory.instance.errorPanel.SetActive(true);
+            inventoryPanel.errorPanel.SetActive(true);
         }
     }
+
+    //[ObserversRpc]
+    //private void UpdateSpawnObjectPos(GameObject obj, Vector3 position) {
+    //    obj.transform.localPosition = position;
+    //}
     #endregion
 
-    //private void Delete() {
-    //    if (currentState == TypeOfState.Deleting) {
-    //        if (manipulationScript != null) {
-    //            manipulationScript.enabled = true;
-    //        }
+    #region Delete Object
+    private void Delete() {
+        if (currentState == TypeOfState.Deleting) {
+            
+            if (pinching != null && (pinching.leftHandTriggerStatus || pinching.rightHandTriggerStatus)) {
+                if (rayTarget != null) {
+                    Collider[] item = Physics.OverlapSphere(rayTarget.transform.position, 0.01f, deleteLayer);
+                    foreach(Collider collider in item) {
+                        deleteObj = collider.gameObject.GetComponent<SpawnedObjectScript>();
+                        ServerBroadCasting.Instance.OnClientSpawnObjectDelete_Request(deleteObj.objData.obj, deleteObj.objData.name);
+                    }
+                }
+            }
+        }
+    }
 
-    //        if (pinching != null && (pinching.leftHandTriggerStatus || pinching.rightHandTriggerStatus)) {
-    //            Vector3 handPosition = GetIndexTipPosition(pinching.leftHandTriggerStatus ? pinching.LeftHand : pinching.RightHand);
+    private void DeleteSpawnedObj(SpawnDeleteData_BC spawnData_BC) {
+        if(deleteObj) ServerRPC_DespawnItem(deleteObj.gameObject);
+    }
 
-    //            RaycastHit hit;
-    //            if (Physics.Raycast(handPosition, Vector3.forward, out hit)) {
-    //                LineRenderer hitLineRenderer = hit.collider.GetComponent<LineRenderer>();
-    //                if (hitLineRenderer != null) {
-    //                    Destroy(hitLineRenderer.gameObject);
-    //                }
-    //            }
-    //        }
-    //    }
-    //}
+    [ServerRpc(RequireOwnership = false)]
+    private void ServerRPC_DespawnItem(GameObject _itemToDespawn) {
+        ServerManager.Despawn(_itemToDespawn);
+    }
+
+    private GameObject GetIndexTipPosition() {
+        if (pinching.LeftHand.gotPinchData) {
+            if (leftHandFarPoint.activeSelf == false) {
+                rayTarget = leftHandClosePoint;
+            } else {
+                rayTarget = leftHandFarPoint;
+            }
+        }else if (pinching.RightHand.gotPinchData) {
+            if(rightHandFarPoint.activeSelf == false) {
+                rayTarget = rightHandClosePoint;
+            } else {
+                rayTarget = rightHandFarPoint;
+            }
+        }
+        return rayTarget;
+    }
+    #endregion
 }

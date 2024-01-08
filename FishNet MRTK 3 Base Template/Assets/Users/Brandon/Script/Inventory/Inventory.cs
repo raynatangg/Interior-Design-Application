@@ -14,20 +14,16 @@ public class Inventory : MonoBehaviour {
 
     public GameObject loadingPanel, errorPanel;
 
-    public static Inventory instance;
-
-    private void Awake() {
-        if (instance == null) {
-            instance = this;
-        }
-    }
-
     private void Start() {
         splittedSpawnableItems = ListSplit(spawnableItemList);
         ServerBroadCasting.Instance.onClientReceiveCurData += ShowSplittedList;
     }
 
     #region Menu Panel
+
+    public void ActiveLoadingPanel(bool isActive) {
+        loadingPanel.SetActive(isActive);
+    }
 
     public void SwitchPage(int value) {
         listIndex = CheckListValue(splittedSpawnableItems, listIndex, value);

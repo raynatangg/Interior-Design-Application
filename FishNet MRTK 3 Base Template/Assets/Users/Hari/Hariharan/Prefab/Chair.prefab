@@ -22720,7 +22720,7 @@ GameObject:
   - component: {fileID: -3662120007050713338}
   - component: {fileID: -7764099782513370679}
   - component: {fileID: -4048588331505430329}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Chair
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23374,7 +23374,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 202c7a8ba080c3448ab1e42bd72f0428, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  objData: {fileID: 0}
+  objData: {fileID: 11400000, guid: 444aa7c5f12cf05449967ebd053e4df1, type: 2}
 --- !u!114 &-7764099782513370679
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -22720,7 +22720,7 @@ GameObject:
   - component: {fileID: 9064501174601059486}
   - component: {fileID: 1818051310192120682}
   - component: {fileID: 6590718198294911297}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Sofa
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23374,7 +23374,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 202c7a8ba080c3448ab1e42bd72f0428, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  objData: {fileID: 0}
+  objData: {fileID: 11400000, guid: fe6606950a97a6f439e1ebab371951fc, type: 2}
 --- !u!114 &1818051310192120682
 MonoBehaviour:
   m_ObjectHideFlags: 0
