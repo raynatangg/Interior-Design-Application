@@ -19,10 +19,19 @@ public class snapCollider : MonoBehaviour
     private bool offCol = false;
 
 
+    public AllRenderers allRenderers;
+
+
     //[SerializeField]
     //private Object obj;
 
     private void Awake()
+    {
+        allRenderers = GetComponent<AllRenderers>();
+        outline = allRenderers.newOutline;
+        
+    }
+    private void Start()
     {
         outline.SetFloat("_Scale", 0.0f);
     }

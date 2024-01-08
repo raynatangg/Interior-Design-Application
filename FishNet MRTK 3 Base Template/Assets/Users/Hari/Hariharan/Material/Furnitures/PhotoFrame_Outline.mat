@@ -29,7 +29,7 @@ Material:
     - _BUILTIN_QueueOffset: 0
     - _Scale: 0
     m_Colors:
-    - _Color: {r: 0, g: 1, b: 0, a: 1}
+    - _Color: {r: 1, g: 0, b: 0, a: 1}
   m_BuildTextureStacks: []
 --- !u!114 &7436623889471174624
 MonoBehaviour:

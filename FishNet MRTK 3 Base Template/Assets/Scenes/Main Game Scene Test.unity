@@ -2060,10 +2060,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1156997541}
-  - component: {fileID: 1156997540}
   - component: {fileID: 1156997542}
   - component: {fileID: 1156997544}
   - component: {fileID: 1156997543}
+  - component: {fileID: 1156997545}
   m_Layer: 0
   m_Name: NetworkManager
   m_TagString: Untagged
@@ -2071,25 +2071,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1156997540
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1156997536}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d2c95dfde7d73b54dbbdc23155d35d36, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _refreshDefaultPrefabs: 0
-  _runInBackground: 1
-  _dontDestroyOnLoad: 1
-  _objectPool: {fileID: 0}
-  _persistence: 0
-  _logging: {fileID: 0}
-  _spawnablePrefabs: {fileID: 11400000, guid: 869f99125edc34841b7d3469a351d74b, type: 2}
 --- !u!4 &1156997541
 Transform:
   m_ObjectHideFlags: 0
@@ -2160,6 +2141,25 @@ MonoBehaviour:
   searchTimeout: 3000
   automatic: 0
   obj: []
+--- !u!114 &1156997545
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1156997536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2c95dfde7d73b54dbbdc23155d35d36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _refreshDefaultPrefabs: 0
+  _runInBackground: 1
+  _dontDestroyOnLoad: 1
+  _objectPool: {fileID: 0}
+  _persistence: 0
+  _logging: {fileID: 0}
+  _spawnablePrefabs: {fileID: 11400000, guid: 869f99125edc34841b7d3469a351d74b, type: 2}
 --- !u!1 &1245521108
 GameObject:
   m_ObjectHideFlags: 0

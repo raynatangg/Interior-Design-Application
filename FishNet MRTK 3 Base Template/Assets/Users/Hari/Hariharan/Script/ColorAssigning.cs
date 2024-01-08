@@ -7,8 +7,16 @@ public class ColorAssigning : Singleton<ColorAssigning>
     public Material targetMaterial;
     public Color newColor = Color.red;
 
+    public AllRenderers allRenderers;
+
+    private void Awake()
+    {
+        allRenderers = GetComponent<AllRenderers>();
+    }
+
     void Start()
     {
+        targetMaterial = allRenderers.newMaterial;
         // Check if the target material is assigned
         if (targetMaterial != null)
         {

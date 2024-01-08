@@ -6,14 +6,46 @@ using UnityEngine;
 using FishNet;
 using FishNet.Broadcast;
 using FishNet.Connection;
+using FishNet.Object;
 
-public class ColorChanging : MonoBehaviour
+public class ColorChanging : NetworkBehaviour
 {
+
+    public NetworkObject ntObj;
+
+    [SerializeField]
+    //private Renderer[] objectRenderer;
+    List<MeshRenderer> meshRenderers = new List<MeshRenderer>();
+    public Color newColor;
+
+    
+
+
     public struct WhatColor : IBroadcast
     {
         public Color colorI;
         public string gameObjName;
+        //public ObjectId netObj;
+        //public NetworkObject netObj;
+        public int objID;
     }
+
+
+    private void Awake()
+    {
+        ntObj = GetComponent<NetworkObject>();
+    }
+
+    private void Start()
+    {
+        meshRenderers = GetComponent<AllRenderers>().meshRenderers;
+    }
+    //public override void OnStartClient()
+    //{
+    //    base.OnStartClient();
+    //    Debug.LogError(ntObj.ObjectId + "Is my ID");
+    //}
+
 
     private void OnEnable()
     {
@@ -31,7 +63,12 @@ public class ColorChanging : MonoBehaviour
         WhatColor clr = new WhatColor()
         {
             colorI = newColor,//get which color //this is update to set later
-            gameObjName = this.gameObject.name
+            gameObjName = this.gameObject.name,
+            objID = ntObj.ObjectId
+            //netObj.ObjectId = this.gameObject.GetComponent<NetworkObject>().ObjectId
+            //this.gameObject.GetComponent<NetworkConnection>().ClientId
+            //netObj = this.gameObject.GetComponent<NetworkObject>()
+
             //matI = objectRenderer[0].material
         };
 
@@ -43,13 +80,16 @@ public class ColorChanging : MonoBehaviour
 
     private void OnColorReceived(WhatColor clr)
     {
-        if(this.gameObject.name == clr.gameObjName)
+
+        //if(this.gameObject.name == clr.gameObjName)
+        //if (gameObject.GetComponent<NetworkObject>() == clr.netObj)
+        if(gameObject.GetComponent<NetworkObject>().ObjectId == clr.objID)
         {
             // Renderer[] objectRendererI = this.objectRenderer;
 
-            foreach (Renderer renderer in objectRenderer)
+            foreach (Renderer renderer in meshRenderers)
             {
-                Debug.Log(renderer.name);
+               // Debug.Log(renderer.name);
                 renderer.sharedMaterial.color = clr.colorI; //changed here
             }
         }
@@ -78,14 +118,14 @@ public class ColorChanging : MonoBehaviour
 
 
 
-    [SerializeField]
-    private Renderer[] objectRenderer;
-    public Color newColor;
+    
+
+   
     public void ChangeColor(string colorName)
     {
         newColor = GetColorFromString(colorName);
         //objectRenderer = 
-        foreach (Renderer renderer in objectRenderer)
+        foreach (MeshRenderer renderer in meshRenderers)
         {
             
             renderer.sharedMaterial.color = newColor; //changed here
@@ -138,7 +178,7 @@ public class ColorChanging : MonoBehaviour
         // Assign the new color to the object's material
         //objectRenderer.material.color = newColor;
 
-        foreach (Renderer renderer in objectRenderer)
+        foreach (Renderer renderer in meshRenderers)
         {
             renderer.material.color = newColor;
         }
