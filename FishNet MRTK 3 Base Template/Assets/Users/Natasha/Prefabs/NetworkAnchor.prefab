@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 6451601569511795680}
   - component: {fileID: 7226517497643220927}
   - component: {fileID: 5094721993872580852}
+  - component: {fileID: 7185498861671088563}
   m_Layer: 0
   m_Name: NetworkAnchor
   m_TagString: Untagged
@@ -112,9 +113,9 @@ MonoBehaviour:
   _initializeOrder: 0
   _defaultDespawnType: 0
   NetworkObserver: {fileID: 0}
-  <PrefabId>k__BackingField: 0
+  <PrefabId>k__BackingField: 5
   <SpawnableCollectionId>k__BackingField: 0
-  _scenePathHash: 2147799837
+  _scenePathHash: 216984836
   <SceneId>k__BackingField: 0
   <AssetPathHash>k__BackingField: 10861170889895139635
 --- !u!114 &5094721993872580852
@@ -132,3 +133,23 @@ MonoBehaviour:
   _overrideType: 3
   _updateHostVisibility: 1
   _observerConditions: []
+--- !u!114 &7185498861671088563
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1617558404922522520}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d77bf6686c5dfdf42925e8afe0e581aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _componentIndexCache: 0
+  _addedNetworkObject: {fileID: 7226517497643220927}
+  _networkObjectCache: {fileID: 0}
+  objs:
+  - obj: {fileID: 0}
+    active: 1
+  - obj: {fileID: 0}
+    active: 1

@@ -26,7 +26,7 @@ public class PlayerScript : NetworkBehaviour {
     [SerializeField] Transform spawnPoint;
 
     #region Hands
-    private GameObject leftHandClosePoint, leftHandFarPoint, rightHandClosePoint, rightHandFarPoint;
+    [SerializeField] private GameObject leftHandClosePoint, leftHandFarPoint, rightHandClosePoint, rightHandFarPoint;
     #endregion
 
     #region Delete Variables
@@ -65,7 +65,7 @@ public class PlayerScript : NetworkBehaviour {
             return;
         }
 
-        ServerBroadCasting.Instance.onClientReceiveSpawnObjApproval += SpawnObj;
+        //ServerBroadCasting.Instance.onClientReceiveSpawnObjApproval += SpawnObj;
         ServerBroadCasting.Instance.onClientReceiveSpawnObjApproval += TurnOffLoadingPanel;
         ServerBroadCasting.Instance.onClientReceiveDeletedSpawnObjApproval += DeleteSpawnedObj;
 
@@ -127,6 +127,7 @@ public class PlayerScript : NetworkBehaviour {
 
     private void TurnOffLoadingPanel(SpawnData_BC spawnData_BC) {
         inventoryPanel.ActiveLoadingPanel(false);
+        SpawnObj(spawnData_BC);
     }
 
     [ServerRpc]

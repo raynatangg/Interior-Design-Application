@@ -6,20 +6,11 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 0
-    path: Assets/Users/Brandon/Scene/Brandon The Great Dissonance.unity
-    guid: 7f42487bd05b9274e9d66094b3e2230b
-  - enabled: 0
-    path: Assets/Users/Brandon/Scene/Brandon The Great.unity
-    guid: 9c4f64e5085693c448ce22f8e9381ae7
-  - enabled: 0
-    path: Assets/Scenes/Main Game Scene.unity
-    guid: 6de7f7f922e4a404d9773d40ec7a379a
-  - enabled: 0
-    path: Assets/Users/Natasha/Scenes/PS_LoginModule.unity
-    guid: 8ed0ae2221b05f44eb97ddffbf2ac9ba
-  - enabled: 1
     path: Assets/Scenes/Main Game Scene Test.unity
     guid: d81c116fa0f5819498ad540389198cd4
+  - enabled: 1
+    path: Assets/Scenes/Main Game Scene Test 1.unity
+    guid: 6a1900f470d8cd845b845f23e4760fe7
   m_configObjects:
     com.unity.xr.arfoundation.simulation_settings: {fileID: 11400000, guid: fe6f4c576e9dac84ba53b591cb04977e, type: 2}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 5087f78993dbd00479228672a9330d6d, type: 2}
