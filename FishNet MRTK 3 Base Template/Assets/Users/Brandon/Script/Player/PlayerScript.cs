@@ -13,6 +13,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using Unity.Mathematics;
 using UnityEngine;
+using UnityEngine.XR;
 using Random = UnityEngine.Random;
 
 [Serializable]
@@ -183,13 +184,27 @@ public class PlayerScript : NetworkBehaviour {
     }
 
     private GameObject GetIndexTipPosition() {
-        if (pinching.LeftHand.gotPinchData) {
+
+        bool leftHandGotPinchData = XRSubsystemHelpers.HandsAggregator.TryGetPinchProgress(
+                    XRNode.LeftHand,
+                    out bool isLeftPinchReady,
+                    out bool isLeftPinching,
+                    out float leftpinchAmount
+                );
+        bool rightHandGotPinchData = XRSubsystemHelpers.HandsAggregator.TryGetPinchProgress(
+                    XRNode.RightHand,
+                    out bool isRightPinchReady,
+                    out bool isRightPinching,
+                    out float rightPinchAmount
+                );
+
+        if (leftHandGotPinchData) {
             if (leftHandFarPoint.activeSelf == false) {
                 rayTarget = leftHandClosePoint;
             } else {
                 rayTarget = leftHandFarPoint;
             }
-        }else if (pinching.RightHand.gotPinchData) {
+        }else if (rightHandGotPinchData) {
             if(rightHandFarPoint.activeSelf == false) {
                 rayTarget = rightHandClosePoint;
             } else {
