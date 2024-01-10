@@ -24,8 +24,6 @@ public enum TypeOfState {
 }
 
 public class PlayerScript : NetworkBehaviour {
-    [SerializeField] Transform spawnPoint;
-
     #region Hands
     GameObject leftHandClosePoint, leftHandFarPoint, rightHandClosePoint, rightHandFarPoint;
     #endregion
@@ -35,6 +33,7 @@ public class PlayerScript : NetworkBehaviour {
     GameObject rayTarget;
     SpawnedObjectScript deleteObj;
     [SerializeField] LayerMask deleteLayer;
+    [SerializeField] GameObject deleteHighlight;
     #endregion
 
     #region Hand Menu Variables
@@ -48,6 +47,7 @@ public class PlayerScript : NetworkBehaviour {
 
     [SerializeField] PressableButton[] InventoryButtons;
     [SerializeField] InventoryButton[] inventoryButtonScript;
+    [SerializeField] GameObject inventoryHighlight;
     public int currentBtnIndex = -1;
     [SerializeField] Inventory inventoryPanel;
     #endregion
@@ -55,6 +55,7 @@ public class PlayerScript : NetworkBehaviour {
     #region Color Palate Variables
     [SerializeField] PressableButton colorPalateButtonOnHandMenu;
     [SerializeField] GameObject colorPalateContentPanel;
+    [SerializeField] GameObject colorPalateHighlight;
     #endregion
 
     [SerializeField] Transform panelLocation;
@@ -77,7 +78,7 @@ public class PlayerScript : NetworkBehaviour {
 
         handMenu.OnFirstHandDetected.AddListener(delegate { OnOffPanel(handMenuContent); });
         handMenu.OnLastHandLost.AddListener(delegate { OnOffPanel(handMenuContent); });
-        inventoryButtonOnHandMenu.OnClicked.AddListener(delegate { OnOffPanel(inventoryContentPanel, true); });
+        inventoryButtonOnHandMenu.OnClicked.AddListener(delegate { OnOffPanel(inventoryContentPanel, true, true); });
         colorPalateButtonOnHandMenu.OnClicked.AddListener(delegate { OnOffPanel(colorPalateContentPanel, true); });
 
         GameObject rightHand = GameObject.Find("MRTK RightHand Controller");
@@ -110,12 +111,38 @@ public class PlayerScript : NetworkBehaviour {
         } else {
             currentState = (TypeOfState)state;
         }
+
+        if ((TypeOfState)state == TypeOfState.Default) {
+            Debug.LogError("Its Default");
+            inventoryHighlight.SetActive(true);
+            colorPalateHighlight.SetActive(false);
+            deleteHighlight.SetActive(false);
+        } else if ((TypeOfState)state == TypeOfState.Drawing) {
+            Debug.LogError("Its Drawing");
+            inventoryHighlight.SetActive(false);
+            colorPalateHighlight.SetActive(true);
+            deleteHighlight.SetActive(false);
+        } else if ((TypeOfState)state == TypeOfState.Deleting) {
+            Debug.LogError("Its Deleting");
+            inventoryHighlight.SetActive(false);
+            colorPalateHighlight.SetActive(false);
+            deleteHighlight.SetActive(true);
+        }
     }
 
     #region Panel Activation
-    public void OnOffPanel(GameObject panel, bool? wantFixPosition = false) {
+    public void OnOffPanel(GameObject panel, bool? wantFixPosition = false, bool? needRotate = false) {
         panel.SetActive(!panel.activeSelf);
-        if (wantFixPosition == true) panel.transform.position = panelLocation.position;
+        if (wantFixPosition == true) {
+            Vector3 desiredPosition = Camera.main.transform.position + Camera.main.transform.forward * 1;
+            panel.transform.position = desiredPosition;
+            if (needRotate == true) {
+                Vector3 directionToCamera = Camera.main.transform.position - panel.transform.position;
+                panel.transform.rotation = Quaternion.LookRotation(-directionToCamera);
+            } else {
+                panel.transform.LookAt(Camera.main.transform.position);
+            }
+        }
     }
 
     #endregion
