@@ -166,7 +166,8 @@ public class PlayerScript : NetworkBehaviour {
         
         if (spawnData_BC.isSpawnable) {
             Model_SO obj = inventoryPanel.spawnableItemList.FirstOrDefault(item => item.name == spawnData_BC.objName);
-            GameObject spawnedObj = Instantiate(obj.prefabModel, new Vector3(0, 1.5f, 0), Quaternion.identity);
+            Vector3 desiredPosition = Camera.main.transform.position + Camera.main.transform.forward * 1;
+            GameObject spawnedObj = Instantiate(obj.prefabModel, desiredPosition, Quaternion.identity);
             spawnedObj.GetComponent<ColorAssigning>().newColor = obj.color;
             spawnedObj.GetComponent<TagAssigning>().newtext = obj.tag;
             spawnedObj.transform.name = spawnData_BC.objName + Random.Range(0, 100);
