@@ -8,15 +8,20 @@ using FishNet.Object.Synchronizing;
 
 public class TagUpdate : NetworkBehaviour {
     [SerializeField] TMP_InputField nameInput;
+    //private NetworkObject networkObject;
 
-    public delegate void TagUpdateDelegate(string name);
-    public static TagUpdateDelegate tagUpdate;
+    //public delegate void TagUpdateDelegate(string name, int ntObj_ID);
+    //public static TagUpdateDelegate tagUpdate;
 
+    //private void Awake()
+    //{
+    //    networkObject = GetComponent<NetworkObject>();
+    //}
+    //public void UpdatingTag()
+    //{
+    //    //if (base.IsOwner)
 
-    public void UpdatingTag()
-    {
-        if (IsOwner)
-            tagUpdate?.Invoke(nameInput.text);
-    }
+    //        tagUpdate?.Invoke(nameInput.text, networkObject.ObjectId);
+    //}
 
 }
