@@ -136,7 +136,11 @@ PlayerSettings:
   vulkanEnableCommandBufferRecycling: 1
   loadStoreDebugModeEnabled: 0
   bundleVersion: 0.1
-  preloadedAssets: []
+  preloadedAssets:
+  - {fileID: 11400000, guid: c677e5c4eb85b7849a8da406775c299d, type: 2}
+  - {fileID: -7780209918097306220, guid: 5087f78993dbd00479228672a9330d6d, type: 2}
+  - {fileID: 11400000, guid: fe6f4c576e9dac84ba53b591cb04977e, type: 2}
+  - {fileID: 2196477268432356311, guid: 40184d79bed933349919090bb3b72179, type: 2}
   metroInputSource: 0
   wsaTransparentSwapchain: 0
   m_HolographicPauseOnTrackingLoss: 1
