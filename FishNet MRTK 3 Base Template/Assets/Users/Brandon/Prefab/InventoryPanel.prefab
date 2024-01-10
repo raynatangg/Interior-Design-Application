@@ -3909,7 +3909,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <IsNested>k__BackingField: 0
-  <ComponentIndex>k__BackingField: 0
+  <ComponentIndex>k__BackingField: 2
   <PredictedSpawn>k__BackingField: {fileID: 0}
   _networkBehaviours: []
   <ParentNetworkObject>k__BackingField: {fileID: 0}
@@ -10348,7 +10348,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemData: {fileID: 0}
-  buttonIndex: 0
+  buttonIndex: 3
   buttonObj: {fileID: 8160632689316276059}
   itemNameTextField: {fileID: 8067523943083879376}
   itemNameTextFieldPressed: {fileID: 4200727927644781965}
@@ -26260,7 +26260,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemData: {fileID: 0}
-  buttonIndex: 0
+  buttonIndex: 2
   buttonObj: {fileID: 9085022597501149519}
   itemNameTextField: {fileID: 6340263859399328862}
   itemNameTextFieldPressed: {fileID: 1314115135007243628}
@@ -35896,7 +35896,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemData: {fileID: 0}
-  buttonIndex: 0
+  buttonIndex: 1
   buttonObj: {fileID: 1244046200191230667}
   itemNameTextField: {fileID: 9109758738995352503}
   itemNameTextFieldPressed: {fileID: 337526239218844707}

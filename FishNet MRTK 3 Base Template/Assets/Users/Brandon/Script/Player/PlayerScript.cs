@@ -27,13 +27,13 @@ public class PlayerScript : NetworkBehaviour {
     [SerializeField] Transform spawnPoint;
 
     #region Hands
-    [SerializeField] private GameObject leftHandClosePoint, leftHandFarPoint, rightHandClosePoint, rightHandFarPoint;
+    GameObject leftHandClosePoint, leftHandFarPoint, rightHandClosePoint, rightHandFarPoint;
     #endregion
 
     #region Delete Variables
     [SerializeField] PinchTest pinching;
-    [SerializeField] private GameObject rayTarget;
-    public SpawnedObjectScript deleteObj;
+    GameObject rayTarget;
+    SpawnedObjectScript deleteObj;
     [SerializeField] LayerMask deleteLayer;
     #endregion
 
@@ -121,7 +121,7 @@ public class PlayerScript : NetworkBehaviour {
     #endregion
 
     #region Spawn
-    public void SpawnObject() {
+    private void SpawnObject() {
         inventoryPanel.ActivationButtons(false);
         inventoryPanel.ActiveLoadingPanel(true);
         ServerBroadCasting.Instance.OnClientSpawn_Request(inventoryButtonScript[currentBtnIndex].itemData.obj, inventoryButtonScript[currentBtnIndex].itemData.name);
