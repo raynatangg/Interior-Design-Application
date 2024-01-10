@@ -123,11 +123,11 @@ public class PlayerScript : NetworkBehaviour {
         inventoryPanel.ActivationButtons(false);
         inventoryPanel.ActiveLoadingPanel(true);
         ServerBroadCasting.Instance.OnClientSpawn_Request(inventoryButtonScript[currentBtnIndex].itemData.obj, inventoryButtonScript[currentBtnIndex].itemData.name);
-        inventoryPanel.ShowSplittedList();
     }
 
     private void TurnOffLoadingPanel(SpawnData_BC spawnData_BC) {
         inventoryPanel.ActiveLoadingPanel(false);
+        inventoryPanel.ShowSplittedList();
         SpawnObj(spawnData_BC);
     }
 
@@ -137,25 +137,16 @@ public class PlayerScript : NetworkBehaviour {
         
         if (spawnData_BC.isSpawnable) {
             Model_SO obj = inventoryPanel.spawnableItemList.FirstOrDefault(item => item.name == spawnData_BC.objName);
-            //GameObject spawnedObj = Instantiate(obj.prefabModel, spawnPoint.position, Quaternion.identity);
             GameObject spawnedObj = Instantiate(obj.prefabModel, new Vector3(0, 1.5f, 0), Quaternion.identity);
-            //SpawnedObjectScript objScript = spawnedObj.GetComponent<SpawnedObjectScript>();
-            //objScript.objData = obj;
             spawnedObj.GetComponent<ColorAssigning>().newColor = obj.color;
             spawnedObj.GetComponent<TagAssigning>().newtext = obj.tag;
             spawnedObj.transform.name = spawnData_BC.objName + Random.Range(0, 100);
             ServerManager.Spawn(spawnedObj);
-            //UpdateSpawnObjectPos(spawnedObj, spawnPoint.position);
             
         } else {
             inventoryPanel.errorPanel.SetActive(true);
         }
     }
-
-    //[ObserversRpc]
-    //private void UpdateSpawnObjectPos(GameObject obj, Vector3 position) {
-    //    obj.transform.localPosition = position;
-    //}
     #endregion
 
     #region Delete Object

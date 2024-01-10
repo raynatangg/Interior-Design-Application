@@ -710,6 +710,10 @@ MonoBehaviour:
   _addedNetworkObject: {fileID: 8171959207383885181}
   _networkObjectCache: {fileID: 8171959207383885181}
   spawnPoint: {fileID: 5169198792378492218}
+  leftHandClosePoint: {fileID: 0}
+  leftHandFarPoint: {fileID: 0}
+  rightHandClosePoint: {fileID: 0}
+  rightHandFarPoint: {fileID: 0}
   pinching: {fileID: 1706972632114179232}
   rayTarget: {fileID: 0}
   deleteObj: {fileID: 0}
@@ -1521,16 +1525,68 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2244997362317662005, guid: a1f8afce3b2ed4545a71312fca16a722, type: 3}
+      propertyPath: <OnClicked>k__BackingField.m_PersistentCalls.m_Calls.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2244997362317662005, guid: a1f8afce3b2ed4545a71312fca16a722, type: 3}
+      propertyPath: <OnClicked>k__BackingField.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2244997362317662005, guid: a1f8afce3b2ed4545a71312fca16a722, type: 3}
+      propertyPath: <OnClicked>k__BackingField.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2244997362317662005, guid: a1f8afce3b2ed4545a71312fca16a722, type: 3}
       propertyPath: <OnClicked>k__BackingField.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 711722579150803555}
+    - target: {fileID: 2244997362317662005, guid: a1f8afce3b2ed4545a71312fca16a722, type: 3}
+      propertyPath: <OnClicked>k__BackingField.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 23550197417638148}
+    - target: {fileID: 2244997362317662005, guid: a1f8afce3b2ed4545a71312fca16a722, type: 3}
+      propertyPath: <OnClicked>k__BackingField.m_PersistentCalls.m_Calls.Array.data[2].m_Target
+      value: 
+      objectReference: {fileID: 86077575392040398}
+    - target: {fileID: 2244997362317662005, guid: a1f8afce3b2ed4545a71312fca16a722, type: 3}
+      propertyPath: <OnClicked>k__BackingField.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2244997362317662005, guid: a1f8afce3b2ed4545a71312fca16a722, type: 3}
+      propertyPath: <OnClicked>k__BackingField.m_PersistentCalls.m_Calls.Array.data[2].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 2244997362317662005, guid: a1f8afce3b2ed4545a71312fca16a722, type: 3}
       propertyPath: <OnClicked>k__BackingField.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: SwitchMode
       objectReference: {fileID: 0}
     - target: {fileID: 2244997362317662005, guid: a1f8afce3b2ed4545a71312fca16a722, type: 3}
+      propertyPath: <OnClicked>k__BackingField.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: SetActive
+      objectReference: {fileID: 0}
+    - target: {fileID: 2244997362317662005, guid: a1f8afce3b2ed4545a71312fca16a722, type: 3}
+      propertyPath: <OnClicked>k__BackingField.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
+      value: SetActive
+      objectReference: {fileID: 0}
+    - target: {fileID: 2244997362317662005, guid: a1f8afce3b2ed4545a71312fca16a722, type: 3}
       propertyPath: <OnClicked>k__BackingField.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: PlayerScript, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2244997362317662005, guid: a1f8afce3b2ed4545a71312fca16a722, type: 3}
+      propertyPath: <OnClicked>k__BackingField.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: UnityEngine.GameObject, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 2244997362317662005, guid: a1f8afce3b2ed4545a71312fca16a722, type: 3}
+      propertyPath: <OnClicked>k__BackingField.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
+      value: UnityEngine.GameObject, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 2244997362317662005, guid: a1f8afce3b2ed4545a71312fca16a722, type: 3}
+      propertyPath: <OnClicked>k__BackingField.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 2244997362317662005, guid: a1f8afce3b2ed4545a71312fca16a722, type: 3}
+      propertyPath: <OnClicked>k__BackingField.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 5222040565963031458, guid: a1f8afce3b2ed4545a71312fca16a722, type: 3}
       propertyPath: <OnClicked>k__BackingField.m_PersistentCalls.m_Calls.Array.size

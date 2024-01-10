@@ -25,6 +25,7 @@ public class TagText : NetworkBehaviour
     [ServerRpc(RequireOwnership = false)]
     void SetupTagOnServer(string tag) 
     {
+        
         TagName = tag;
     }
     private void OnDisable() {
