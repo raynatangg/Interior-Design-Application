@@ -13,16 +13,7 @@ public class InventoryButton : MonoBehaviour {
     [SerializeField] TMP_Text itemNameTextField, itemNameTextFieldPressed;
     [SerializeField] SpriteRenderer itemSpriteImage, itemSpriteImagePreseed;
     [SerializeField] TMP_Text itemAmountTextField, itemAmountTextFieldPressed;
-    //[SerializeField] Inventory inventoryScript;
     [SerializeField] PlayerScript playerScript;
-
-    //public void SpawnObject() {
-    //    if (!IsOwner) return;
-    //    Inventory.instance.ActivationButtons(false);
-    //    Inventory.instance.loadingPanel.SetActive(true);
-    //    ServerBroadCasting.Instance.OnClientSpawn_Request(itemData.obj, itemData.name);
-    //    inventoryScript.ShowSplittedList();
-    //}
 
     public void PreSpawning() {
         playerScript.currentBtnIndex = buttonIndex;

@@ -18,8 +18,8 @@ using Random = UnityEngine.Random;
 
 [Serializable]
 public enum TypeOfState {
-    Drawing,
     Default,
+    Drawing,
     Deleting
 }
 
@@ -57,6 +57,8 @@ public class PlayerScript : NetworkBehaviour {
     [SerializeField] GameObject colorPalateContentPanel;
     #endregion
 
+    [SerializeField] Transform panelLocation;
+
     public TypeOfState currentState;
 
     public override void OnStartClient() {
@@ -66,7 +68,6 @@ public class PlayerScript : NetworkBehaviour {
             return;
         }
 
-        //ServerBroadCasting.Instance.onClientReceiveSpawnObjApproval += SpawnObj;
         ServerBroadCasting.Instance.onClientReceiveSpawnObjApproval += TurnOffLoadingPanel;
         ServerBroadCasting.Instance.onClientReceiveDeletedSpawnObjApproval += DeleteSpawnedObj;
 
@@ -76,8 +77,8 @@ public class PlayerScript : NetworkBehaviour {
 
         handMenu.OnFirstHandDetected.AddListener(delegate { OnOffPanel(handMenuContent); });
         handMenu.OnLastHandLost.AddListener(delegate { OnOffPanel(handMenuContent); });
-        inventoryButtonOnHandMenu.OnClicked.AddListener(delegate { OnOffPanel(inventoryContentPanel); });
-        colorPalateButtonOnHandMenu.OnClicked.AddListener(delegate { OnOffPanel(colorPalateContentPanel); });
+        inventoryButtonOnHandMenu.OnClicked.AddListener(delegate { OnOffPanel(inventoryContentPanel, true); });
+        colorPalateButtonOnHandMenu.OnClicked.AddListener(delegate { OnOffPanel(colorPalateContentPanel, true); });
 
         GameObject rightHand = GameObject.Find("MRTK RightHand Controller");
         GameObject rightHandIndexTipPokeInteractor = rightHand.transform.Find("IndexTip PokeInteractor").gameObject;
@@ -104,16 +105,17 @@ public class PlayerScript : NetworkBehaviour {
     }
 
     public void SwitchMode(int state) {
-        switch (state) {
-            case 1: currentState = TypeOfState.Drawing; break;
-            case 0: currentState = TypeOfState.Default; break;
-            case 2: currentState = TypeOfState.Deleting; break;
+        if((int)currentState == state) {
+            currentState = TypeOfState.Default;
+        } else {
+            currentState = (TypeOfState)state;
         }
     }
 
     #region Panel Activation
-    public void OnOffPanel(GameObject panel) {
+    public void OnOffPanel(GameObject panel, bool? wantFixPosition = false) {
         panel.SetActive(!panel.activeSelf);
+        if (wantFixPosition == true) panel.transform.position = panelLocation.position;
     }
 
     #endregion
@@ -127,12 +129,12 @@ public class PlayerScript : NetworkBehaviour {
 
     private void TurnOffLoadingPanel(SpawnData_BC spawnData_BC) {
         inventoryPanel.ActiveLoadingPanel(false);
-        inventoryPanel.ShowSplittedList();
         SpawnObj(spawnData_BC);
     }
 
     [ServerRpc]
     public void SpawnObj(SpawnData_BC spawnData_BC) {
+        inventoryPanel.ShowSplittedList();
         if (spawnData_BC.networkConnection.ClientId != OwnerId) return;
         
         if (spawnData_BC.isSpawnable) {

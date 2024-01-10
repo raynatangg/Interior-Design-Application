@@ -7,7 +7,7 @@ using UnityEngine;
 
 public class Inventory : MonoBehaviour {
     public List<Model_SO> spawnableItemList = new List<Model_SO>();
-    [SerializeField] int groupSize;
+    //[SerializeField] int groupSize;
     [SerializeField] InventoryButton[] inventoryButtons;
     [SerializeField] List<List<Model_SO>> splittedSpawnableItems = new List<List<Model_SO>>();
     int listIndex = 0;
@@ -58,17 +58,17 @@ public class Inventory : MonoBehaviour {
 
     private List<List<Model_SO>> ListSplit(List<Model_SO> itemList) {
         if (itemList.Count <= 0) return null;
-        int numberOfGroups = itemList.Count / groupSize;
+        int numberOfGroups = itemList.Count / inventoryButtons.Length;
         List<List<Model_SO>> itemsData = new List<List<Model_SO>>();
 
         for (int i = 0; i < numberOfGroups; i++) {
-            int startIndex = i * groupSize;
-            List<Model_SO> group = itemList.GetRange(startIndex, groupSize);
+            int startIndex = i * inventoryButtons.Length;
+            List<Model_SO> group = itemList.GetRange(startIndex, inventoryButtons.Length);
             itemsData.Add(group);
         }
 
-        if (itemList.Count % groupSize != 0) {
-            int startIndex = numberOfGroups * groupSize;
+        if (itemList.Count % inventoryButtons.Length != 0) {
+            int startIndex = numberOfGroups * inventoryButtons.Length;
             int remainingItems = itemList.Count - startIndex;
             List<Model_SO> remainingGroup = itemList.GetRange(startIndex, remainingItems);
             itemsData.Add(remainingGroup);
