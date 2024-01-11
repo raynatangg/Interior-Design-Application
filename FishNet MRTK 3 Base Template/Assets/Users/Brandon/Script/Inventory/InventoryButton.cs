@@ -11,7 +11,6 @@ public class InventoryButton : MonoBehaviour {
     public int buttonIndex;
     public PressableButton buttonObj;
     [SerializeField] TMP_Text itemNameTextField, itemNameTextFieldPressed;
-    [SerializeField] SpriteRenderer itemSpriteImage, itemSpriteImagePreseed;
     [SerializeField] TMP_Text itemAmountTextField, itemAmountTextFieldPressed;
     [SerializeField] PlayerScript playerScript;
 
@@ -27,8 +26,6 @@ public class InventoryButton : MonoBehaviour {
     public void ButtonActivation(Color color, bool isActive) {
         itemNameTextField.color = color;
         itemNameTextFieldPressed.color = color;
-        itemSpriteImage.color = color;
-        itemSpriteImagePreseed.color = color;
         itemAmountTextField.color = color;
         itemAmountTextFieldPressed.color = color;
         buttonObj.enabled = isActive;
