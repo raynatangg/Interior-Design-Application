@@ -22712,7 +22712,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6303673609710902381, guid: 001093d35cfb579458a8e59ee118790e, type: 3}
       propertyPath: isServer
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6303673609710902381, guid: 001093d35cfb579458a8e59ee118790e, type: 3}
       propertyPath: networkDiscovery

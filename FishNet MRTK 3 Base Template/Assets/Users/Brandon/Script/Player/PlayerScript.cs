@@ -38,10 +38,10 @@ public class PlayerScript : NetworkBehaviour {
     [Header("Inventory")]
     [SerializeField] PressableButton inventoryButtonOnHandMenu;
     //[SerializeField] GameObject inventoryContentPanel;
-    [SerializeField] PressableButton[] InventoryButtons;
-    [SerializeField] InventoryButton[] inventoryButtonScript;
+    //[SerializeField] PressableButton[] InventoryButtons;
+    //[SerializeField] InventoryButton[] inventoryButtonScript;
     [SerializeField] GameObject inventoryHighlight;
-    public int currentBtnIndex = -1;
+    [HideInInspector] public int currentBtnIndex = -1;
     [SerializeField] Inventory inventoryPanel;
     [Space(0.5f)]
     #endregion
@@ -67,6 +67,9 @@ public class PlayerScript : NetworkBehaviour {
     public TypeOfState currentState;
 
     public override void OnStartClient() {
+        ServerBroadCasting.Instance.onClientReceiveSpawnObjApproval += UpdateAllUsersSpawned;
+        ServerBroadCasting.Instance.onClientReceiveDeletedSpawnObjApproval += UpdateAllUsersDeleted;
+
         base.OnStartClient();
         if (!IsOwner) {
             GetComponent<PlayerScript>().enabled = false;
@@ -76,8 +79,9 @@ public class PlayerScript : NetworkBehaviour {
         ServerBroadCasting.Instance.onClientReceiveSpawnObjApproval += TurnOffLoadingPanel;
         ServerBroadCasting.Instance.onClientReceiveDeletedSpawnObjApproval += DeleteSpawnedObj;
 
-        foreach (PressableButton button in InventoryButtons) {
-            button.OnClicked.AddListener(SpawnObject);
+        foreach (InventoryButton button in inventoryPanel.inventoryButtons) {
+            PressableButton mrtkButtonScript = button.buttonObj;
+            mrtkButtonScript.OnClicked.AddListener(SpawnObject);
         }
 
         handMenu.OnFirstHandDetected.AddListener(delegate { OnOffPanel(handMenuContent); });
@@ -152,7 +156,7 @@ public class PlayerScript : NetworkBehaviour {
     private void SpawnObject() {
         inventoryPanel.ActivationButtons(false);
         inventoryPanel.ActiveLoadingPanel(true);
-        ServerBroadCasting.Instance.OnClientSpawn_Request(inventoryButtonScript[currentBtnIndex].itemData.obj, inventoryButtonScript[currentBtnIndex].itemData.name);
+        ServerBroadCasting.Instance.OnClientSpawn_Request(inventoryPanel.inventoryButtons[currentBtnIndex].itemData.obj, inventoryPanel.inventoryButtons[currentBtnIndex].itemData.name);
     }
 
     private void TurnOffLoadingPanel(SpawnData_BC spawnData_BC) {
@@ -160,9 +164,12 @@ public class PlayerScript : NetworkBehaviour {
         SpawnObj(spawnData_BC);
     }
 
+    private void UpdateAllUsersSpawned(SpawnData_BC spawnData_BC) {
+        inventoryPanel.ShowSplittedList();
+    }
+
     [ServerRpc]
     public void SpawnObj(SpawnData_BC spawnData_BC) {
-        inventoryPanel.ShowSplittedList();
         if (spawnData_BC.networkConnection.ClientId != OwnerId) return;
         
         if (spawnData_BC.isSpawnable) {
@@ -203,6 +210,10 @@ public class PlayerScript : NetworkBehaviour {
     [ServerRpc(RequireOwnership = false)]
     private void ServerRPC_DespawnItem(GameObject _itemToDespawn) {
         ServerManager.Despawn(_itemToDespawn);
+    }
+
+    private void UpdateAllUsersDeleted(SpawnDeleteData_BC spawnData_BC) {
+        inventoryPanel.ShowSplittedList();
     }
 
     private GameObject GetIndexTipPosition() {
