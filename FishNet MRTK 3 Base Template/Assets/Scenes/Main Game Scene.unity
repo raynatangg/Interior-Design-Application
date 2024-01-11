@@ -22634,6 +22634,10 @@ PrefabInstance:
       propertyPath: searchTimeout
       value: 3000
       objectReference: {fileID: 0}
+    - target: {fileID: 2921783851480387462, guid: 001093d35cfb579458a8e59ee118790e, type: 3}
+      propertyPath: _spawnablePrefabs
+      value: 
+      objectReference: {fileID: 11400000, guid: 9426e48dc3e0cc94795cf8263f454a30, type: 2}
     - target: {fileID: 3592154669270582817, guid: 001093d35cfb579458a8e59ee118790e, type: 3}
       propertyPath: _playerPrefab
       value: 
@@ -24918,8 +24922,8 @@ MonoBehaviour:
   NetworkObserver: {fileID: 0}
   <PrefabId>k__BackingField: 14
   <SpawnableCollectionId>k__BackingField: 0
-  _scenePathHash: 216984836
-  <SceneId>k__BackingField: 931942776022483631
+  _scenePathHash: 3345436369
+  <SceneId>k__BackingField: 14368539797089939782
   <AssetPathHash>k__BackingField: 10861170889895139635
 --- !u!114 &7226517497288448712
 MonoBehaviour:
