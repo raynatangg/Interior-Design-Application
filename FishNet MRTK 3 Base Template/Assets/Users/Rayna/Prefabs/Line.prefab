@@ -61,8 +61,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.6128824, y: 0.42404485, z: 0.056488335}
-  m_Center: {x: 0.03533122, y: 1.5527123, z: 0.47657534}
+  m_Size: {x: 0.42768478, y: 0.33874273, z: 0.4138975}
+  m_Center: {x: 4.752098, y: 1.5197186, z: 0.44755793}
 --- !u!120 &6512176077034192477
 LineRenderer:
   serializedVersion: 2
@@ -106,8 +106,7 @@ LineRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_Positions:
-  - {x: 0, y: 0, z: 0}
-  - {x: 0, y: 0, z: 1}
+  - {x: -0.24653223, y: 1.7385362, z: 0.5047668}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 0.01

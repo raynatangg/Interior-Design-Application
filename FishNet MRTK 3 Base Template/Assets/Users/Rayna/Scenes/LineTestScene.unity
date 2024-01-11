@@ -46289,6 +46289,7 @@ GameObject:
   - component: {fileID: 1488514752}
   - component: {fileID: 1488514754}
   - component: {fileID: 1488514755}
+  - component: {fileID: 1488514757}
   m_Layer: 0
   m_Name: LineTest
   m_TagString: Untagged
@@ -46360,6 +46361,7 @@ MonoBehaviour:
   <PredictedSpawn>k__BackingField: {fileID: 0}
   _networkBehaviours:
   - {fileID: 1488514756}
+  - {fileID: 1488514757}
   <ParentNetworkObject>k__BackingField: {fileID: 0}
   <ChildNetworkObjects>k__BackingField: []
   SerializedTransformProperties:
@@ -46392,6 +46394,27 @@ MonoBehaviour:
   _addedNetworkObject: {fileID: 1488514755}
   _networkObjectCache: {fileID: 1488514755}
   currentHandMode: 1
+  lineMaterial: {fileID: 2100000, guid: 2661bda93fc92e2418e3b29f34b52901, type: 2}
+  lineWidth: 0.01
+  lineDrawPrefab: {fileID: 271970193880666263, guid: 062f59ada0393144ba8fa666a85eff56, type: 3}
+  colorChangingScript: {fileID: 610790166665618971, guid: 062f59ada0393144ba8fa666a85eff56, type: 3}
+  curline: {fileID: 271970193880666263, guid: 062f59ada0393144ba8fa666a85eff56, type: 3}
+--- !u!114 &1488514757
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1488514751}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39d048b1f7b83524a95d69f0bcc64bce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _componentIndexCache: 1
+  _addedNetworkObject: {fileID: 1488514755}
+  _networkObjectCache: {fileID: 1488514755}
+  currentHandMode: 0
   lineMaterial: {fileID: 2100000, guid: 2661bda93fc92e2418e3b29f34b52901, type: 2}
   lineWidth: 0.01
   lineDrawPrefab: {fileID: 271970193880666263, guid: 062f59ada0393144ba8fa666a85eff56, type: 3}

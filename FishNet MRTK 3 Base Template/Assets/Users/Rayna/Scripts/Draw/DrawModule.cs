@@ -1,4 +1,5 @@
 using FishNet;
+using FishNet.Connection;
 using FishNet.Object;
 using FishNet.Object.Synchronizing;
 using MixedReality.Toolkit.Input;
@@ -47,6 +48,7 @@ public class DrawModule : NetworkBehaviour
         pinching = GetComponent<PinchTest>();
         SyncList<Vector3>.SyncListChanged onSyncLinePointsChanged = OnSyncLinePointsChanged;
         syncLinePoints.OnChange += onSyncLinePointsChanged;
+
     }
 
     private void OnSyncLinePointsChanged(SyncListOperation op, int index, Vector3 oldItem, Vector3 newItem, bool asServer)
@@ -58,13 +60,16 @@ public class DrawModule : NetworkBehaviour
         }
     }
 
-    // Update is called once per frame
-    private void Update()
-    {
-
+     private void Update()
+     {
         Vector3 handPosition = GetIndexTipPosition(pinching.leftHandTriggerStatus ? pinching.LeftHand : pinching.RightHand);
         bool currentlyPinching = IsPinching();
 
+        if (IsClient && !IsOwner) 
+        {
+            TransferOwnershipToClient(InstanceFinder.ClientManager.Connection);
+        }
+        
         if (currentHandMode == handModes.drawing)
         {
             if (currentlyPinching && !wasPinchingLastFrame)
@@ -82,20 +87,26 @@ public class DrawModule : NetworkBehaviour
                 // Continue drawing
                 RequestDrawServerRpc(handPosition, false, false);
             }
-        }
-        if (currentHandMode == handModes.interact)
-        {
-            if (currentlyPinching)
-            {
 
-                Interact();
-            }
         }
-        if (currentHandMode == handModes.erasing)
+
+        if (IsOwner)
         {
-            Delete(handPosition);
+            if (currentHandMode == handModes.interact)
+            {
+                if (currentlyPinching)
+                {
+
+                    Interact();
+                }
+            }
+            if (currentHandMode == handModes.erasing)
+            {
+                Delete(handPosition);
+            }
+            wasPinchingLastFrame = currentlyPinching; // Track pinching status across frames
+
         }
-        wasPinchingLastFrame = currentlyPinching; // Track pinching status across frames
     }
 
     private void UpdateLineRenderer()
@@ -108,36 +119,47 @@ public class DrawModule : NetworkBehaviour
     }
 
     [ServerRpc(RequireOwnership = false)]
+    private void TransferOwnershipToClient(NetworkConnection conn)
+    {
+        NetworkObject netObj = GetComponent<NetworkObject>();
+
+        if (netObj != null)
+        {
+            if (netObj.IsServer)
+            {
+                netObj.GiveOwnership(conn);
+            }
+        }
+    }
+
+    [ServerRpc(RequireOwnership = false)]
     private void RequestDrawServerRpc(Vector3 position, bool isStarting, bool isEnding)
     {
         if (isStarting)
         {
+           
             StartDrawClientRpc(position);
+
         }
-        if (isEnding)
+        else if (isEnding)
         {
-            //Debug.LogError("Directly testing isEnding block"); // Confirm this executes
-            if (curline != null)
-            {
-                //Debug.LogError("isEnding is true, inside condition.");
-                UpdateDrawEndClientRpc(position); // Notify all clients to finalize drawing
-                                                  //curline = null; // Set to null to indicate the end of drawing
-            }
-            else
-            {
-                Debug.LogError("curline is null at isEnding condition."); // Check if curline unexpectedly null
-            }
+            //if (curline != null)
+            //{
+            Debug.LogError($"In Requestserver for End Draw curline: " + curline == null);
+            UpdateDrawEndClientRpc(position);
+            //}
         }
-        else
+        else 
         {
             // Update the drawing
-            if (curline != null && lineRenderer != null)
-            {
-                // Inside the RequestDrawServerRpc or wherever UpdateDrawClientRpc is called
-                //Log("Calling UpdateDrawClientRpc with position: " + position);
-                UpdateDrawClientRpc(position);
-            }
+            //if (curline != null)
+            //{
+            Debug.LogError($"In Requestserver for Update Draw curline: " + curline == null);
+            UpdateDrawClientRpc(position);
+            //}
         }
+
+
 
     }
 
@@ -146,11 +168,11 @@ public class DrawModule : NetworkBehaviour
     {
         // Initialize and start a new drawing
         curline = Instantiate(lineDrawPrefab);
-        //curline.SetActive(true);
+        //InstanceFinder.ServerManager.Spawn(curline);
 
-        
 
         lineRenderer = curline.GetComponent<LineRenderer>();
+        curline.SetActive(true);
 
 
         Vector3 localPosition = curline.transform.InverseTransformPoint(position);
@@ -158,7 +180,7 @@ public class DrawModule : NetworkBehaviour
         // Set the initial position
         lineRenderer.positionCount = +1;
         lineRenderer.SetPosition(0, localPosition);
-        lineRenderer.SetPosition(0, localPosition);
+        //lineRenderer.SetPosition(0, localPosition);
 
         if (isColorChosen)
         {
@@ -173,30 +195,18 @@ public class DrawModule : NetworkBehaviour
             }
         }
         colorlineRenderers.Add(lineRenderer); // Keep track of line renderers if needed
-        //InstanceFinder.ServerManager.Spawn(curline);
-        Debug.LogError($"curline after starting draw: {curline}");
     }
 
     [ObserversRpc]
     private void UpdateDrawClientRpc(Vector3 position)
     {
-        curline.SetActive(true);
-        // This check ensures the following logs and operations are executed on all clients, including host-client
-        if (IsClient) // Includes host-client and pure clients
+        if (curline != null /*&& lineRenderer != null*/)
         {
-            Debug.LogError("[Client/Host] Received drawing update. Position: " + position);
+            Vector3 localPosition = curline.transform.InverseTransformPoint(position);
 
-            if (curline != null && lineRenderer != null)
-            {
-                Vector3 localPosition = curline.transform.InverseTransformPoint(position);
-
-                lineRenderer.positionCount += 1;
-                lineRenderer.SetPosition(lineRenderer.positionCount - 1, localPosition);
-            }
-            else
-            {
-                Debug.LogError("[Client/Host] curline or lineRenderer is null when trying to update drawing.");
-            }
+            lineRenderer.positionCount += 1;
+            lineRenderer.SetPosition(lineRenderer.positionCount - 1, localPosition);
+            curline.SetActive(true);
         }
     }
 
@@ -205,7 +215,7 @@ public class DrawModule : NetworkBehaviour
     [ObserversRpc]
     private void UpdateDrawEndClientRpc(Vector3 position)
     {
-        if (curline != null && lineRenderer != null)
+        if (curline != null /*&& lineRenderer != null*/)
         {
             curline.SetActive(true);
             // Finalize the drawing
