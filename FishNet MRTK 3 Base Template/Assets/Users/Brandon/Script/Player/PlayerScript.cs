@@ -26,39 +26,43 @@ public enum TypeOfState {
 public class PlayerScript : NetworkBehaviour {
     #region Hands
     GameObject leftHandClosePoint, leftHandFarPoint, rightHandClosePoint, rightHandFarPoint;
-    #endregion
-
-    #region Delete Variables
-    [SerializeField] PinchTest pinching;
-    GameObject rayTarget;
-    SpawnedObjectScript deleteObj;
-    [SerializeField] LayerMask deleteLayer;
-    [SerializeField] GameObject deleteHighlight;
-    #endregion
-
     #region Hand Menu Variables
+    [Header("Hands Setting")]
     [SerializeField] HandConstraintPalmUp handMenu;
     [SerializeField] GameObject handMenuContent;
+    [Space(0.5f)]
+    #endregion
     #endregion
 
     #region Inventory Variables
+    [Header("Inventory")]
     [SerializeField] PressableButton inventoryButtonOnHandMenu;
-    [SerializeField] GameObject inventoryContentPanel;
-
+    //[SerializeField] GameObject inventoryContentPanel;
     [SerializeField] PressableButton[] InventoryButtons;
     [SerializeField] InventoryButton[] inventoryButtonScript;
     [SerializeField] GameObject inventoryHighlight;
     public int currentBtnIndex = -1;
     [SerializeField] Inventory inventoryPanel;
+    [Space(0.5f)]
     #endregion
 
     #region Color Palate Variables
+    [Header("Color Palate")]
     [SerializeField] PressableButton colorPalateButtonOnHandMenu;
     [SerializeField] GameObject colorPalateContentPanel;
     [SerializeField] GameObject colorPalateHighlight;
+    [Space(0.5f)]
     #endregion
 
-    [SerializeField] Transform panelLocation;
+    #region Delete Variables
+    [Header("Delete")]
+    [SerializeField] PinchTest pinching;
+    GameObject rayTarget;
+    SpawnedObjectScript deleteObj;
+    [SerializeField] LayerMask deleteLayer;
+    [SerializeField] GameObject deleteHighlight;
+    [Space(0.5f)]
+    #endregion
 
     public TypeOfState currentState;
 
@@ -78,7 +82,7 @@ public class PlayerScript : NetworkBehaviour {
 
         handMenu.OnFirstHandDetected.AddListener(delegate { OnOffPanel(handMenuContent); });
         handMenu.OnLastHandLost.AddListener(delegate { OnOffPanel(handMenuContent); });
-        inventoryButtonOnHandMenu.OnClicked.AddListener(delegate { OnOffPanel(inventoryContentPanel, true, true); });
+        inventoryButtonOnHandMenu.OnClicked.AddListener(delegate { OnOffPanel(inventoryPanel.inventoryContent, true, true); });
         colorPalateButtonOnHandMenu.OnClicked.AddListener(delegate { OnOffPanel(colorPalateContentPanel, true); });
 
         GameObject rightHand = GameObject.Find("MRTK RightHand Controller");
@@ -113,17 +117,14 @@ public class PlayerScript : NetworkBehaviour {
         }
 
         if ((TypeOfState)state == TypeOfState.Default) {
-            Debug.LogError("Its Default");
             inventoryHighlight.SetActive(true);
             colorPalateHighlight.SetActive(false);
             deleteHighlight.SetActive(false);
         } else if ((TypeOfState)state == TypeOfState.Drawing) {
-            Debug.LogError("Its Drawing");
             inventoryHighlight.SetActive(false);
             colorPalateHighlight.SetActive(true);
             deleteHighlight.SetActive(false);
         } else if ((TypeOfState)state == TypeOfState.Deleting) {
-            Debug.LogError("Its Deleting");
             inventoryHighlight.SetActive(false);
             colorPalateHighlight.SetActive(false);
             deleteHighlight.SetActive(true);
@@ -166,7 +167,7 @@ public class PlayerScript : NetworkBehaviour {
         
         if (spawnData_BC.isSpawnable) {
             Model_SO obj = inventoryPanel.spawnableItemList.FirstOrDefault(item => item.name == spawnData_BC.objName);
-            Vector3 desiredPosition = Camera.main.transform.position + Camera.main.transform.forward * 1;
+            Vector3 desiredPosition = Camera.main.transform.position + Camera.main.transform.forward * 1.5f;
             GameObject spawnedObj = Instantiate(obj.prefabModel, desiredPosition, Quaternion.identity);
             spawnedObj.GetComponent<ColorAssigning>().newColor = obj.color;
             spawnedObj.GetComponent<TagAssigning>().newtext = obj.tag;

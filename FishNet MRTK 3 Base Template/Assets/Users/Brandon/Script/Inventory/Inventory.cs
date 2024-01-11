@@ -6,6 +6,7 @@ using System.Linq;
 using UnityEngine;
 
 public class Inventory : MonoBehaviour {
+    public GameObject inventoryContent;
     public List<Model_SO> spawnableItemList = new List<Model_SO>();
     [SerializeField] InventoryButton[] inventoryButtons;
     [SerializeField] List<List<Model_SO>> splittedSpawnableItems = new List<List<Model_SO>>();
