@@ -37,9 +37,6 @@ public class PlayerScript : NetworkBehaviour {
     #region Inventory Variables
     [Header("Inventory")]
     [SerializeField] PressableButton inventoryButtonOnHandMenu;
-    //[SerializeField] GameObject inventoryContentPanel;
-    //[SerializeField] PressableButton[] InventoryButtons;
-    //[SerializeField] InventoryButton[] inventoryButtonScript;
     [SerializeField] GameObject inventoryHighlight;
     [HideInInspector] public int currentBtnIndex = -1;
     [SerializeField] Inventory inventoryPanel;
@@ -56,8 +53,8 @@ public class PlayerScript : NetworkBehaviour {
 
     #region Delete Variables
     [Header("Delete")]
-    [SerializeField] PinchTest pinching;
-    GameObject rayTarget;
+    [SerializeField] PinchTracker pinchTracker;
+    [SerializeField] GameObject rayTarget;
     SpawnedObjectScript deleteObj;
     [SerializeField] LayerMask deleteLayer;
     [SerializeField] GameObject deleteHighlight;
@@ -87,7 +84,7 @@ public class PlayerScript : NetworkBehaviour {
         handMenu.OnFirstHandDetected.AddListener(delegate { OnOffPanel(handMenuContent); });
         handMenu.OnLastHandLost.AddListener(delegate { OnOffPanel(handMenuContent); });
         inventoryButtonOnHandMenu.OnClicked.AddListener(delegate { OnOffPanel(inventoryPanel.inventoryContent, true, true); });
-        colorPalateButtonOnHandMenu.OnClicked.AddListener(delegate { OnOffPanel(colorPalateContentPanel, true); });
+        colorPalateButtonOnHandMenu.OnClicked.AddListener(delegate { OnOffPanel(colorPalateContentPanel, true, true); });
 
         GameObject rightHand = GameObject.Find("MRTK RightHand Controller");
         GameObject rightHandIndexTipPokeInteractor = rightHand.transform.Find("IndexTip PokeInteractor").gameObject;
@@ -109,7 +106,7 @@ public class PlayerScript : NetworkBehaviour {
     }
 
     void Update() {
-        GetIndexTipPosition();
+        GetRayTarget();
         Delete();
     }
 
@@ -191,7 +188,7 @@ public class PlayerScript : NetworkBehaviour {
     private void Delete() {
         if (currentState == TypeOfState.Deleting) {
             
-            if (pinching != null && (pinching.leftHandTriggerStatus || pinching.rightHandTriggerStatus)) {
+            if (pinchTracker != null && (pinchTracker.leftHandTriggerStatus || pinchTracker.rightHandTriggerStatus)) {
                 if (rayTarget != null) {
                     Collider[] item = Physics.OverlapSphere(rayTarget.transform.position, 0.01f, deleteLayer);
                     foreach(Collider collider in item) {
@@ -216,28 +213,14 @@ public class PlayerScript : NetworkBehaviour {
         inventoryPanel.ShowSplittedList();
     }
 
-    private GameObject GetIndexTipPosition() {
-
-        bool leftHandGotPinchData = XRSubsystemHelpers.HandsAggregator.TryGetPinchProgress(
-                    XRNode.LeftHand,
-                    out bool isLeftPinchReady,
-                    out bool isLeftPinching,
-                    out float leftpinchAmount
-                );
-        bool rightHandGotPinchData = XRSubsystemHelpers.HandsAggregator.TryGetPinchProgress(
-                    XRNode.RightHand,
-                    out bool isRightPinchReady,
-                    out bool isRightPinching,
-                    out float rightPinchAmount
-                );
-
-        if (leftHandGotPinchData) {
+    private GameObject GetRayTarget() {
+           if (pinchTracker.leftHandGotPinchData) {
             if (leftHandFarPoint.activeSelf == false) {
                 rayTarget = leftHandClosePoint;
             } else {
                 rayTarget = leftHandFarPoint;
             }
-        }else if (rightHandGotPinchData) {
+        }else if (pinchTracker.rightHandGotPinchData) {
             if(rightHandFarPoint.activeSelf == false) {
                 rayTarget = rightHandClosePoint;
             } else {

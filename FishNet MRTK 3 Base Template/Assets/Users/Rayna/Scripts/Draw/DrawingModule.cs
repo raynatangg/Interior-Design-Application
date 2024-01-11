@@ -20,7 +20,7 @@ public class DrawingModule : MonoBehaviour
     [SerializeField] private ColorChanging colorChangingScript;
 
     private ObjectManipulator manipulationScript;
-    [SerializeField] private PinchTest pinching;
+    [SerializeField] private PinchTracker pinching;
     private GameObject curline;
     private Transform indexFinger;
     private LineRenderer lineRenderer;

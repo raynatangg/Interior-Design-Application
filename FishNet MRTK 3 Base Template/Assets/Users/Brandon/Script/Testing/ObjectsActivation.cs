@@ -16,16 +16,9 @@ public class ObjClass {
     public bool active;
 }
 
-public class TemperoryScript : NetworkBehaviour {
-    public static TemperoryScript instance;
-
+public class ObjectsActivation : NetworkBehaviour {
     [Header("Objects")]
     [Tooltip("Objects to activate when server/client started")] public ObjClass[] objs;
-    private void Awake() {
-        if (instance == null) {
-            instance = this;
-        }
-    }
 
     #region Activation when server start/client join
     public override void OnStartServer() {

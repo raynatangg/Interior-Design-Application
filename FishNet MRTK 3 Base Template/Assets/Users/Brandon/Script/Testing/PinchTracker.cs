@@ -5,14 +5,26 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.XR;
 using UnityEngine.XR.ARSubsystems;
 
-public class PinchTest : MonoBehaviour {
+public class PinchTracker : MonoBehaviour {
     HandsAggregatorSubsystem _HandsAggregatorSubsystem;
 
     private const float PinchTreshold = 0.95f;
+
+    [Header("Hands Status")]
+    [Tooltip("To detect if left hand is currently pinching")]
     public bool leftHandTriggerStatus = false;
+    [Tooltip("To detect if right hand is currently pinching")]
     public bool rightHandTriggerStatus = false;
+    [Space(0.5f)]
+
+    [Header("Ray Tracker")]
+    [Tooltip("To detect if left hand ray cast is hitting anything")]
+    public bool leftHandGotPinchData = false;
+    [Tooltip("To detect if right hand ray cast is hitting anything")]
+    public bool rightHandGotPinchData = false;
 
     private ControllerLookup controllerLookup;
     public ControllerLookup ControllerLookup => controllerLookup;
@@ -46,6 +58,7 @@ public class PinchTest : MonoBehaviour {
     }
 
     private void Update() {
+        GetHandPinchData();
         Pinching();
     }
 
@@ -73,5 +86,20 @@ public class PinchTest : MonoBehaviour {
                                                         out float pinchAmount);
 
         return progressDetectable && isPinching && pinchAmount > PinchTreshold;
+    }
+
+    private void GetHandPinchData() {
+        leftHandGotPinchData = XRSubsystemHelpers.HandsAggregator.TryGetPinchProgress(
+                    XRNode.LeftHand,
+                    out bool isLeftPinchReady,
+                    out bool isLeftPinching,
+                    out float leftpinchAmount
+                );
+        rightHandGotPinchData = XRSubsystemHelpers.HandsAggregator.TryGetPinchProgress(
+                    XRNode.RightHand,
+                    out bool isRightPinchReady,
+                    out bool isRightPinching,
+                    out float rightPinchAmount
+                );
     }
 }
