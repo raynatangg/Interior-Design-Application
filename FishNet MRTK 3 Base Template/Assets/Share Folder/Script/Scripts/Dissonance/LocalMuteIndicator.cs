@@ -1,11 +1,10 @@
 //using Dissonance;
-//using Microsoft.MixedReality.Toolkit.UI;
+////using Microsoft.MixedReality.Toolkit.UI;
 //using System.Collections;
 //using System.Collections.Generic;
 //using UnityEngine;
 
-//public class LocalMuteIndicator : MonoBehaviour
-//{
+//public class LocalMuteIndicator : MonoBehaviour {
 //    [SerializeField] private GameObject muteIndicator;
 //    [SerializeField] private float volumeThresholdConsideredToBeSpeaking = 0.01f;
 
@@ -13,11 +12,9 @@
 //    private bool muteIndicatorShown = false;
 //    private bool startMuteCheck = false;
 
-//    public bool StartMuteCheck
-//    {
+//    public bool StartMuteCheck {
 //        get { return startMuteCheck; }
-//        set
-//        {
+//        set {
 //            startMuteCheck = value;
 //            if (!value)
 //                HideMuteIndicator();
@@ -26,58 +23,48 @@
 
 //    public static LocalMuteIndicator Instance = null;
 
-//    private void Awake()
-//    {
+//    private void Awake() {
 //        if (Instance == null)
 //            Instance = this;
 //        else
 //            Destroy(Instance);
 //    }
 
-//    private void Start()
-//    {
+//    private void Start() {
 //        StartCoroutine(SubscribeToDissonanceReferences());
 //    }
 
-//    private IEnumerator SubscribeToDissonanceReferences()
-//    {
+//    private IEnumerator SubscribeToDissonanceReferences() {
 //        yield return new WaitUntil(() => DissonanceReferences.Instance != null);
 //        DissonanceReferences.Instance.OnReferencesUpdatedAction += InitialiseLocalMuteIndicator;
 //    }
 
-//    private void Update()
-//    {
+//    private void Update() {
 //        if (!dissonanceInitialised || !StartMuteCheck)
 //            return;
 
 //        if ((DissonanceReferences.Instance == null) || (DissonanceReferences.Instance.VoicePlayerState == null))
 //            return;
 
-//        if (DissonanceReferences.Instance.VoicePlayerState.IsSpeaking && !muteIndicatorShown)
-//        {
+//        if (DissonanceReferences.Instance.VoicePlayerState.IsSpeaking && !muteIndicatorShown) {
 //            if (DissonanceReferences.Instance.VoicePlayerState.Amplitude >= volumeThresholdConsideredToBeSpeaking)
 //                ShowMuteIndicator();
-//        }
-//        else if (!DissonanceReferences.Instance.VoicePlayerState.IsSpeaking && muteIndicatorShown)
-//        {
+//        } else if (!DissonanceReferences.Instance.VoicePlayerState.IsSpeaking && muteIndicatorShown) {
 //            if (DissonanceReferences.Instance.VoicePlayerState.Amplitude < volumeThresholdConsideredToBeSpeaking)
 //                HideMuteIndicator();
 //        }
 //    }
 
-//    private void InitialiseLocalMuteIndicator()
-//    {
+//    private void InitialiseLocalMuteIndicator() {
 //        dissonanceInitialised = true;
 //    }
 
-//    private void ShowMuteIndicator()
-//    {
+//    private void ShowMuteIndicator() {
 //        muteIndicatorShown = true;
 //        muteIndicator.SetActive(true);
 //    }
 
-//    private void HideMuteIndicator()
-//    {
+//    private void HideMuteIndicator() {
 //        muteIndicatorShown = false;
 //        muteIndicator.SetActive(false);
 //    }

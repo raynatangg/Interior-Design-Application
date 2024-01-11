@@ -12,7 +12,7 @@ public class DrawingModule : MonoBehaviour
         erasing
     }
 
-    public handModes currentHandMode;
+    //public handModes currentHandMode;
     public Material lineMaterial;
     public float lineWidth = 0.01f;
 
@@ -20,7 +20,7 @@ public class DrawingModule : MonoBehaviour
     [SerializeField] private ColorChanging colorChangingScript;
 
     private ObjectManipulator manipulationScript;
-    private PinchTest pinching;
+    [SerializeField] private PinchTracker pinching;
     private GameObject curline;
     private Transform indexFinger;
     private LineRenderer lineRenderer;
@@ -33,11 +33,11 @@ public class DrawingModule : MonoBehaviour
     private List<Color> lineColors = new List<Color>();
     private Color previousColor;
 
-
+    [SerializeField] PlayerScript player;
 
     private void Start()
     {
-        pinching = GetComponent<PinchTest>();
+        //pinching = GetComponent<PinchTest>();
         if (pinching == null)
         {
             Debug.LogError("PinchTest script not found on this GameObject.");
@@ -59,7 +59,7 @@ public class DrawingModule : MonoBehaviour
 
     private void Drawing()
     {
-        if (currentHandMode == handModes.drawing)
+        if (player.currentState == TypeOfState.Drawing)
         {
             DisableOtherObjectManipulators();
             if (pinching != null && (pinching.leftHandTriggerStatus || pinching.rightHandTriggerStatus))
@@ -124,14 +124,15 @@ public class DrawingModule : MonoBehaviour
 
     private void Interact()
     {
-        if (currentHandMode == handModes.interact)
+        if (player.currentState == TypeOfState.Default)
         {
             foreach (LineRenderer lineRenderer in lineRenderers)
             {
-                ObjectManipulator manipulationScript = lineRenderer.GetComponent<ObjectManipulator>();
-                if (manipulationScript != null)
-                {
-                    manipulationScript.enabled = true;
+                if(lineRenderer != null) {
+                    ObjectManipulator manipulationScript = lineRenderer.GetComponent<ObjectManipulator>();
+                    if (manipulationScript != null) {
+                        manipulationScript.enabled = true;
+                    }
                 }
             }
             EnableOtherObjectManipulators();
@@ -140,7 +141,7 @@ public class DrawingModule : MonoBehaviour
 
     private void Delete()
     {
-        if (currentHandMode == handModes.erasing)
+        if (player.currentState == TypeOfState.Deleting)
         {
             if (manipulationScript != null)
             {
