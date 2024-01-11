@@ -22653,7 +22653,7 @@ Transform:
   m_GameObject: {fileID: 5403665782514254324}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -23337,7 +23337,6 @@ MonoBehaviour:
   _addedNetworkObject: {fileID: -6253899991867005132}
   _networkObjectCache: {fileID: -6253899991867005132}
   tagText: {fileID: 6462661253066412525}
-  ntObj: {fileID: 0}
 --- !u!1 &5426663637929390304
 GameObject:
   m_ObjectHideFlags: 0
@@ -35753,7 +35752,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8008645128334983964, guid: 10ef59517c853ba4a80cf2331a560f63, type: 3}
       propertyPath: <OnClicked>k__BackingField.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: SendColor
+      value: OnBtn
       objectReference: {fileID: 0}
     - target: {fileID: 8008645128334983964, guid: 10ef59517c853ba4a80cf2331a560f63, type: 3}
       propertyPath: <OnClicked>k__BackingField.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName

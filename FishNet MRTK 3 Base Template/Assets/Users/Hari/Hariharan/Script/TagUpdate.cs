@@ -17,11 +17,11 @@ public class TagUpdate : NetworkBehaviour {
     //{
     //    networkObject = GetComponent<NetworkObject>();
     //}
-    //public void UpdatingTag()
+    //public void updatingtag()
     //{
-    //    //if (base.IsOwner)
+    //    //if (base.isowner)
 
-    //        tagUpdate?.Invoke(nameInput.text, networkObject.ObjectId);
+    //        tagupdate?.invoke(nameinput.text, networkobject.objectid);
     //}
 
 }

@@ -14,19 +14,13 @@ public class ColorChanging : NetworkBehaviour
     public NetworkObject ntObj;
 
     [SerializeField]
-    //private Renderer[] objectRenderer;
     List<MeshRenderer> meshRenderers = new List<MeshRenderer>();
     public Color newColor;
-
-    
-
 
     public struct WhatColor : IBroadcast
     {
         public Color colorI;
         public string gameObjName;
-        //public ObjectId netObj;
-        //public NetworkObject netObj;
         public int objID;
     }
 
@@ -40,11 +34,6 @@ public class ColorChanging : NetworkBehaviour
     {
         meshRenderers = GetComponent<AllRenderers>().meshRenderers;
     }
-    //public override void OnStartClient()
-    //{
-    //    base.OnStartClient();
-    //    Debug.LogError(ntObj.ObjectId + "Is my ID");
-    //}
 
 
     private void OnEnable()
@@ -65,11 +54,7 @@ public class ColorChanging : NetworkBehaviour
             colorI = newColor,//get which color //this is update to set later
             gameObjName = this.gameObject.name,
             objID = ntObj.ObjectId
-            //netObj.ObjectId = this.gameObject.GetComponent<NetworkObject>().ObjectId
-            //this.gameObject.GetComponent<NetworkConnection>().ClientId
-            //netObj = this.gameObject.GetComponent<NetworkObject>()
 
-            //matI = objectRenderer[0].material
         };
 
         if (InstanceFinder.IsServer)
@@ -81,34 +66,19 @@ public class ColorChanging : NetworkBehaviour
     private void OnColorReceived(WhatColor clr)
     {
 
-        //if(this.gameObject.name == clr.gameObjName)
-        //if (gameObject.GetComponent<NetworkObject>() == clr.netObj)
-        if(gameObject.GetComponent<NetworkObject>().ObjectId == clr.objID)
+        if (gameObject.GetComponent<NetworkObject>().ObjectId == clr.objID)
         {
-            // Renderer[] objectRendererI = this.objectRenderer;
+
 
             foreach (Renderer renderer in meshRenderers)
             {
-               // Debug.Log(renderer.name);
+
                 renderer.sharedMaterial.color = clr.colorI; //changed here
             }
         }
-       
 
-        //foreach (Renderer renderer in clr.objectRendererI)
-        //{
-        //    Debug.Log(renderer.name);
-        //    renderer.sharedMaterial.color = clr.colorI; //changed here
-        //}
 
-        //clr.matI.color = clr.colorI;
 
-        //Color of the object = clr.colorX;
-        //foreach (Renderer renderer in objectRenderer)
-        //{
-        //    Debug.Log(renderer.name);
-        //    renderer.sharedMaterial.color = clr.colorI; //changed here
-        //}
     }
     private void OnClientColorReceived(NetworkConnection networkConnection, WhatColor clr)
     {
@@ -116,27 +86,20 @@ public class ColorChanging : NetworkBehaviour
     }
 
 
-
-
-    
-
-   
     public void ChangeColor(string colorName)
     {
         newColor = GetColorFromString(colorName);
         //objectRenderer = 
         foreach (MeshRenderer renderer in meshRenderers)
         {
-            
+
             renderer.sharedMaterial.color = newColor; //changed here
         }
     }
 
-
-
     public Color GetColorFromString(string colorName)
     {
-       // Convert the color name to lowercase for case-insensitive comparison
+        // Convert the color name to lowercase for case-insensitive comparison
         colorName = colorName.ToLower();
 
         // Default color in case the provided color name is not recognized
@@ -184,5 +147,5 @@ public class ColorChanging : NetworkBehaviour
         }
     }
 
-    
+
 }

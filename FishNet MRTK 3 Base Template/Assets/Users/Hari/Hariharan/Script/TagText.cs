@@ -12,102 +12,119 @@ using FishNet.Connection;
 public class TagText : NetworkBehaviour
 {
     //[SerializeField] TextMeshProUGUI tagText;
-    public  TMP_InputField tagText;
-    public NetworkObject ntObj;
-    private void Awake()
+
+   // private int objID;
+
+    private NetworkObject networkObject;
+
+
+   
+    private void Start()
     {
-        ntObj = GetComponent<NetworkObject>();
+        networkObject = GetComponent<NetworkObject>();
     }
 
-    //private int objID;
-
-    //private NetworkObject networkObject;
-    //private void Start()
-    //{
-    //    networkObject = GetComponent<NetworkObject>();
-    //}
     //[SyncVar(OnChange = nameof(SetupTagOnClient))]
     //string TagName;
     //bool changed = false;
 
-    //private void OnEnable() {
+
+    public void OnBtn()
+    {
+        //if(base.IsOwner)
+        SetupTagOnServer(networkObject.ObjectId, tagText.text);
+    }
+    
+
+    //private void OnEnable()
+    //{
     //    TagUpdate.tagUpdate += SetupTagOnServer;
     //}
     //void SetupTagOnClient(string oldTag, string newTag, bool asServer)
     //{
-    //    if(networkObject.ObjectId == objID)
-    //    tagText.text = newTag;
+    //    if (networkObject.ObjectId == objID)
+    //        tagText.text = newTag;
     //}
 
-    //[ServerRpc(RequireOwnership = false)]
-    //void SetupTagOnServer(string tag, int obj_ID) 
+    [ServerRpc(RequireOwnership = false)]//Req
+    void SetupTagOnServer(int objID, string tgText)
+    {
+        
+            if (networkObject.ObjectId == objID)
+                ToAllRPC(objID, tgText);
+
+        //ToAllRPC(objID, tgText);
+
+        //TagName = tagText.text;
+        //objID = obj_ID;
+    }
+
+    [ObserversRpc]
+    private void ToAllRPC(int objID, string tgText)
+    {
+        if (networkObject.ObjectId == objID)
+            tagText.text = tgText;
+    }
+    //private void OnDisable()
     //{
-
-    //    TagName = tag;
-    //    objID = obj_ID;
-    //}
-    //private void OnDisable() {
     //    TagUpdate.tagUpdate -= SetupTagOnServer;
     //}
 
-    public struct whatTag : IBroadcast
-    {
-        public int objID;
-        public string tagTxt;
-    }
 
-    private void OnEnable()
-    {
-        InstanceFinder.ClientManager.RegisterBroadcast<whatTag>(OnTagReceived);
-        InstanceFinder.ServerManager.RegisterBroadcast<whatTag>(OnClienTagReceived);
-    }
-    private void OnDisable()
-    {
-        InstanceFinder.ClientManager.UnregisterBroadcast<whatTag>(OnTagReceived);
-        InstanceFinder.ServerManager.UnregisterBroadcast<whatTag>(OnClienTagReceived);
-    }
 
-    public void SendColor()//for button
-    {
-        whatTag tg = new whatTag()
-        {
-            //colorI = newColor,//get which color //this is update to set later
-            tagTxt = tagText.ToString(),
-            objID = ntObj.ObjectId
-            //netObj.ObjectId = this.gameObject.GetComponent<NetworkObject>().ObjectId
-            //this.gameObject.GetComponent<NetworkConnection>().ClientId
-            //netObj = this.gameObject.GetComponent<NetworkObject>()
+    public TMP_InputField tagText;
+   // public NetworkObject ntObj;
+    //public struct whatTag : IBroadcast
+    //{
+    //    public int objID;
+    //    public string tagTxt;
+    //}
 
-            //matI = objectRenderer[0].material
-        };
+    //private void Awake()
+    //{
+    //    ntObj = GetComponent<NetworkObject>();
+    //}
 
-        if (InstanceFinder.IsServer)
-            InstanceFinder.ServerManager.Broadcast(tg);
-        else if (InstanceFinder.IsClient)
-            InstanceFinder.ClientManager.Broadcast(tg);
-    }
 
-    private void OnTagReceived(whatTag tg)
-    {
+    //private void OnEnable()
+    //{
+    //    InstanceFinder.ClientManager.RegisterBroadcast<whatTag>(OnTagReceived);
+    //    InstanceFinder.ServerManager.RegisterBroadcast<whatTag>(OnClienTagReceived);
+    //}
+    //private void OnDisable()
+    //{
+    //    InstanceFinder.ClientManager.UnregisterBroadcast<whatTag>(OnTagReceived);
+    //    InstanceFinder.ServerManager.UnregisterBroadcast<whatTag>(OnClienTagReceived);
+    //}
 
-        //if(this.gameObject.name == clr.gameObjName)
-        //if (gameObject.GetComponent<NetworkObject>() == clr.netObj)
-        if (gameObject.GetComponent<NetworkObject>().ObjectId == tg.objID)
-        {
-            // Renderer[] objectRendererI = this.objectRenderer;
+    //public void SendColor()//for button
+    //{
+    //    whatTag tg = new whatTag()
+    //    {
 
-            //foreach (Renderer renderer in meshRenderers)
-            //{
-            //    // Debug.Log(renderer.name);
-            //    renderer.sharedMaterial.color = tg.colorI; //changed here
-            //}
-            tagText.text = tg.tagTxt;
-        }
+    //        tagTxt = tagText.text.ToString(),
 
-    }
+    //    };
 
-    private void OnClienTagReceived(NetworkConnection networkConnection, whatTag tg)
-    {
-        InstanceFinder.ServerManager.Broadcast(tg);
-    }
+    //    if (InstanceFinder.IsServer)
+    //        InstanceFinder.ServerManager.Broadcast(tg);
+    //    else if (InstanceFinder.IsClient)
+    //        InstanceFinder.ClientManager.Broadcast(tg);
+    //}
+
+    //private void OnTagReceived(whatTag tg)
+    //{
+
+
+    //    if (gameObject.GetComponent<NetworkObject>().ObjectId == tg.objID)
+    //    {
+    //        tagText.text = tg.tagTxt;
+    //    }
+
+    //}
+
+    //private void OnClienTagReceived(NetworkConnection networkConnection, whatTag tg)
+    //{
+    //    InstanceFinder.ServerManager.Broadcast(tg);
+    //}
 }
