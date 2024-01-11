@@ -6,12 +6,23 @@ using System.Linq;
 using UnityEngine;
 
 public class Inventory : MonoBehaviour {
+    [Header("Content Object")]
     public GameObject inventoryContent;
-    public List<Model_SO> spawnableItemList = new List<Model_SO>();
-    [SerializeField] InventoryButton[] inventoryButtons;
-    [SerializeField] List<List<Model_SO>> splittedSpawnableItems = new List<List<Model_SO>>();
+    [Space(0.5f)]
+
+    [Header("Items List")]
+    public List<Model_SO> spawnableItemList = new List<Model_SO>(); 
+    [Space(0.5f)] 
+    
+
+    [Header("Spawn Buttons")]
+    public InventoryButton[] inventoryButtons;
+    [Space(0.5f)]
+
+    List<List<Model_SO>> splittedSpawnableItems = new List<List<Model_SO>>();
     int listIndex = 0;
 
+    [Header("Pop Up")]
     public GameObject loadingPanel, errorPanel;
 
     private void Start() {
