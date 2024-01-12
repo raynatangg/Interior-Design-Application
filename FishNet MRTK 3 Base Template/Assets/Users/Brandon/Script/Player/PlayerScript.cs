@@ -109,6 +109,7 @@ public class PlayerScript : NetworkBehaviour {
     void Update() {
         GetRayTarget();
         Delete();
+        StealOwner();
     }
 
     #region Mic Control AKA Dissonance
