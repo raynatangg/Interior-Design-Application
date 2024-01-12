@@ -61,10 +61,7 @@ public class PlayerScript : NetworkBehaviour {
     SpawnedObjectScript deleteObj;
     [SerializeField] LayerMask deleteLayer;
     [SerializeField] GameObject deleteHighlight;
-    [Space(0.5f)]
     #endregion
-
-    [SerializeField] DissonanceComms DissonanceComms;
 
     public override void OnStartClient() {
         ServerBroadCasting.Instance.onClientReceiveSpawnObjApproval += UpdateAllUsersSpawned;
@@ -114,8 +111,17 @@ public class PlayerScript : NetworkBehaviour {
         Delete();
     }
 
+    #region Mic Control AKA Dissonance
+    [SerializeField] DissonanceComms DissonanceComms;
+
+    public void ToggleMuted(bool isMuted) {
+        DissonanceComms.IsMuted = isMuted;
+    }
+    #endregion
+
+    #region Panel Activation
     public void SwitchMode(int state) {
-        if((int)currentState == state) {
+        if ((int)currentState == state) {
             currentState = TypeOfState.Default;
         } else {
             currentState = (TypeOfState)state;
@@ -136,11 +142,6 @@ public class PlayerScript : NetworkBehaviour {
         }
     }
 
-    public void ToggleMuted(bool isMuted) {
-        DissonanceComms.IsMuted = isMuted;
-    }
-
-    #region Panel Activation
     public void OnOffPanel(GameObject panel, bool? wantFixPosition = false, bool? needRotate = false) {
         panel.SetActive(!panel.activeSelf);
         if (wantFixPosition == true) {
