@@ -424,7 +424,7 @@ MonoBehaviour:
   _objectPool: {fileID: 0}
   _persistence: 0
   _logging: {fileID: 0}
-  _spawnablePrefabs: {fileID: 11400000, guid: 869f99125edc34841b7d3469a351d74b, type: 2}
+  _spawnablePrefabs: {fileID: 11400000, guid: 9426e48dc3e0cc94795cf8263f454a30, type: 2}
 --- !u!4 &1096286344
 Transform:
   m_ObjectHideFlags: 0
@@ -1028,6 +1028,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   leftHandTriggerStatus: 0
   rightHandTriggerStatus: 0
+  leftHandGotPinchData: 0
+  rightHandGotPinchData: 0
 --- !u!114 &1935876382
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1042,6 +1044,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   leftHandTriggerStatus: 0
   rightHandTriggerStatus: 0
+  leftHandGotPinchData: 0
+  rightHandGotPinchData: 0
 --- !u!1001 &7456757281273609510
 PrefabInstance:
   m_ObjectHideFlags: 0

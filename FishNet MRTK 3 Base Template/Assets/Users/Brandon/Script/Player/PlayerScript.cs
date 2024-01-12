@@ -1,3 +1,4 @@
+using Dissonance;
 using FishNet;
 using FishNet.Connection;
 using FishNet.Object;
@@ -24,6 +25,8 @@ public enum TypeOfState {
 }
 
 public class PlayerScript : NetworkBehaviour {
+    public TypeOfState currentState;
+
     #region Hands
     GameObject leftHandClosePoint, leftHandFarPoint, rightHandClosePoint, rightHandFarPoint;
     #region Hand Menu Variables
@@ -61,7 +64,7 @@ public class PlayerScript : NetworkBehaviour {
     [Space(0.5f)]
     #endregion
 
-    public TypeOfState currentState;
+    [SerializeField] DissonanceComms DissonanceComms;
 
     public override void OnStartClient() {
         ServerBroadCasting.Instance.onClientReceiveSpawnObjApproval += UpdateAllUsersSpawned;
@@ -72,6 +75,7 @@ public class PlayerScript : NetworkBehaviour {
             GetComponent<PlayerScript>().enabled = false;
             return;
         }
+        DissonanceComms = GameObject.Find("DissonanceSetup").GetComponent<DissonanceComms>();
 
         ServerBroadCasting.Instance.onClientReceiveSpawnObjApproval += TurnOffLoadingPanel;
         ServerBroadCasting.Instance.onClientReceiveDeletedSpawnObjApproval += DeleteSpawnedObj;
@@ -130,6 +134,10 @@ public class PlayerScript : NetworkBehaviour {
             colorPalateHighlight.SetActive(false);
             deleteHighlight.SetActive(true);
         }
+    }
+
+    public void ToggleMuted(bool isMuted) {
+        DissonanceComms.IsMuted = isMuted;
     }
 
     #region Panel Activation

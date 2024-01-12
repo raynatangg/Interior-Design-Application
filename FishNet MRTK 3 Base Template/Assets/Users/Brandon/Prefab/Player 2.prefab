@@ -4738,8 +4738,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 3743466807837829454}
-        m_TargetAssemblyTypeName: MicControl, Assembly-CSharp
+      - m_Target: {fileID: 711722579150803555}
+        m_TargetAssemblyTypeName: PlayerScript, Assembly-CSharp
         m_MethodName: ToggleMuted
         m_Mode: 6
         m_Arguments:
@@ -22054,8 +22054,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 3743466807837829454}
-        m_TargetAssemblyTypeName: MicControl, Assembly-CSharp
+      - m_Target: {fileID: 711722579150803555}
+        m_TargetAssemblyTypeName: PlayerScript, Assembly-CSharp
         m_MethodName: ToggleMuted
         m_Mode: 6
         m_Arguments:
@@ -29997,6 +29997,7 @@ MonoBehaviour:
   _componentIndexCache: 2
   _addedNetworkObject: {fileID: 8171959207383885181}
   _networkObjectCache: {fileID: 8171959207383885181}
+  currentState: 0
   handMenu: {fileID: 8078480761099001540}
   handMenuContent: {fileID: 5821807648873397161}
   inventoryButtonOnHandMenu: {fileID: 1642397686134615420}
@@ -30012,7 +30013,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 1024
   deleteHighlight: {fileID: 4484947272527815204}
-  currentState: 0
+  DissonanceComms: {fileID: 0}
 --- !u!114 &1706972632114179232
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31303,7 +31304,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8293251857974695427}
-  - component: {fileID: 3743466807837829454}
   m_Layer: 0
   m_Name: Audio Setting
   m_TagString: Untagged
@@ -31328,19 +31328,6 @@ Transform:
   - {fileID: 5695824935668634574}
   m_Father: {fileID: 1997434258994252734}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3743466807837829454
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7838953350342739692}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1228e9c324ace724a867d8d5339a305e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  DissonanceComms: {fileID: 0}
 --- !u!1 &7845366647484143022
 GameObject:
   m_ObjectHideFlags: 0
