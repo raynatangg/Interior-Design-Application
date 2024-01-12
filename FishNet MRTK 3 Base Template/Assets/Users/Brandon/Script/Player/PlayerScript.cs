@@ -61,11 +61,7 @@ public class PlayerScript : NetworkBehaviour {
     SpawnedObjectScript deleteObj;
     [SerializeField] LayerMask deleteLayer;
     [SerializeField] GameObject deleteHighlight;
-    [Space(0.5f)]
     #endregion
-    
-
-    [SerializeField] DissonanceComms DissonanceComms;
 
     public override void OnStartClient() {
         ServerBroadCasting.Instance.onClientReceiveSpawnObjApproval += UpdateAllUsersSpawned;
@@ -113,15 +109,19 @@ public class PlayerScript : NetworkBehaviour {
     void Update() {
         GetRayTarget();
         Delete();
-        //Hari
-        StealOwner();
-        //
     }
 
-    
+    #region Mic Control AKA Dissonance
+    [SerializeField] DissonanceComms DissonanceComms;
 
+    public void ToggleMuted(bool isMuted) {
+        DissonanceComms.IsMuted = isMuted;
+    }
+    #endregion
+
+    #region Panel Activation
     public void SwitchMode(int state) {
-        if((int)currentState == state) {
+        if ((int)currentState == state) {
             currentState = TypeOfState.Default;
         } else {
             currentState = (TypeOfState)state;
@@ -142,11 +142,6 @@ public class PlayerScript : NetworkBehaviour {
         }
     }
 
-    public void ToggleMuted(bool isMuted) {
-        DissonanceComms.IsMuted = isMuted;
-    }
-
-    #region Panel Activation
     public void OnOffPanel(GameObject panel, bool? wantFixPosition = false, bool? needRotate = false) {
         panel.SetActive(!panel.activeSelf);
         if (wantFixPosition == true) {
@@ -242,39 +237,6 @@ public class PlayerScript : NetworkBehaviour {
             }
         }
         return rayTarget;
-    }
-    #endregion
-
-    #region StealOwnership
-    private void StealOwner()
-    {
-        if (!base.IsOwner)
-            return;
-        if (pinchTracker != null && (pinchTracker.leftHandTriggerStatus || pinchTracker.rightHandTriggerStatus))
-        {
-            if (rayTarget != null)
-            {
-                Debug.Log("I hitted something");
-                Collider[] item = Physics.OverlapSphere(rayTarget.transform.position, 0.01f, deleteLayer);
-                foreach (Collider collider in item)
-                {
-                    NetworkObject nob = collider.gameObject.GetComponent<NetworkObject>();
-                    if(nob!=null && !nob.IsOwner)
-                    {
-                        ServerRequestOwnership(nob);
-                    }
-                    // deleteObj = collider.gameObject.GetComponent<SpawnedObjectScript>();
-                    //ServerBroadCasting.Instance.OnClientSpawnObjectDelete_Request(deleteObj.objData.obj, deleteObj.objData.name);
-                }
-            }
-        }
-    }
-
-    [ServerRpc]
-    private void ServerRequestOwnership(NetworkObject nob)
-    {
-        Debug.Log("Received req for ownership[ " + nob.gameObject.name);
-        nob.GiveOwnership(base.Owner);
     }
     #endregion
 }
