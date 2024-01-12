@@ -63,6 +63,7 @@ public class PlayerScript : NetworkBehaviour {
     [SerializeField] GameObject deleteHighlight;
     [Space(0.5f)]
     #endregion
+    
 
     [SerializeField] DissonanceComms DissonanceComms;
 
@@ -112,7 +113,12 @@ public class PlayerScript : NetworkBehaviour {
     void Update() {
         GetRayTarget();
         Delete();
+        //Hari
+        StealOwner();
+        //
     }
+
+    
 
     public void SwitchMode(int state) {
         if((int)currentState == state) {
@@ -236,6 +242,39 @@ public class PlayerScript : NetworkBehaviour {
             }
         }
         return rayTarget;
+    }
+    #endregion
+
+    #region StealOwnership
+    private void StealOwner()
+    {
+        if (!base.IsOwner)
+            return;
+        if (pinchTracker != null && (pinchTracker.leftHandTriggerStatus || pinchTracker.rightHandTriggerStatus))
+        {
+            if (rayTarget != null)
+            {
+                Debug.Log("I hitted something");
+                Collider[] item = Physics.OverlapSphere(rayTarget.transform.position, 0.01f, deleteLayer);
+                foreach (Collider collider in item)
+                {
+                    NetworkObject nob = collider.gameObject.GetComponent<NetworkObject>();
+                    if(nob!=null && !nob.IsOwner)
+                    {
+                        ServerRequestOwnership(nob);
+                    }
+                    // deleteObj = collider.gameObject.GetComponent<SpawnedObjectScript>();
+                    //ServerBroadCasting.Instance.OnClientSpawnObjectDelete_Request(deleteObj.objData.obj, deleteObj.objData.name);
+                }
+            }
+        }
+    }
+
+    [ServerRpc]
+    private void ServerRequestOwnership(NetworkObject nob)
+    {
+        Debug.Log("Received req for ownership[ " + nob.gameObject.name);
+        nob.GiveOwnership(base.Owner);
     }
     #endregion
 }
