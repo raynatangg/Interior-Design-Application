@@ -20,6 +20,7 @@ using Random = UnityEngine.Random;
 [Serializable]
 public enum TypeOfState {
     Default,
+    Inventory,
     Drawing,
     Deleting
 }
@@ -64,9 +65,6 @@ public class PlayerScript : NetworkBehaviour {
     #endregion
 
     public override void OnStartClient() {
-        ServerBroadCasting.Instance.onClientReceiveSpawnObjApproval += UpdateAllUsersSpawned;
-        ServerBroadCasting.Instance.onClientReceiveDeletedSpawnObjApproval += UpdateAllUsersDeleted;
-
         base.OnStartClient();
         if (!IsOwner) {
             GetComponent<PlayerScript>().enabled = false;
@@ -127,15 +125,19 @@ public class PlayerScript : NetworkBehaviour {
             currentState = (TypeOfState)state;
         }
 
-        if ((TypeOfState)state == TypeOfState.Default) {
+        if (currentState == TypeOfState.Default) {
+            inventoryHighlight.SetActive(false);
+            colorPalateHighlight.SetActive(false);
+            deleteHighlight.SetActive(false);
+        } else if (currentState == TypeOfState.Inventory) {
             inventoryHighlight.SetActive(true);
             colorPalateHighlight.SetActive(false);
             deleteHighlight.SetActive(false);
-        } else if ((TypeOfState)state == TypeOfState.Drawing) {
+        } else if (currentState == TypeOfState.Drawing) {
             inventoryHighlight.SetActive(false);
             colorPalateHighlight.SetActive(true);
             deleteHighlight.SetActive(false);
-        } else if ((TypeOfState)state == TypeOfState.Deleting) {
+        } else if (currentState == TypeOfState.Deleting) {
             inventoryHighlight.SetActive(false);
             colorPalateHighlight.SetActive(false);
             deleteHighlight.SetActive(true);
@@ -168,10 +170,6 @@ public class PlayerScript : NetworkBehaviour {
     private void TurnOffLoadingPanel(SpawnData_BC spawnData_BC) {
         inventoryPanel.ActiveLoadingPanel(false);
         SpawnObj(spawnData_BC);
-    }
-
-    private void UpdateAllUsersSpawned(SpawnData_BC spawnData_BC) {
-        inventoryPanel.ShowSplittedList();
     }
 
     [ServerRpc]
@@ -216,10 +214,6 @@ public class PlayerScript : NetworkBehaviour {
     [ServerRpc(RequireOwnership = false)]
     private void ServerRPC_DespawnItem(GameObject _itemToDespawn) {
         ServerManager.Despawn(_itemToDespawn);
-    }
-
-    private void UpdateAllUsersDeleted(SpawnDeleteData_BC spawnData_BC) {
-        inventoryPanel.ShowSplittedList();
     }
 
     private GameObject GetRayTarget() {
