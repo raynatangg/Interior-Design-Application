@@ -91,10 +91,24 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting> 
             result = System.IO.File.ReadAllText(filePath);
         }
         DefaultServerDataSetting = JsonHelper.Instance.ServerDataSettingFromJSon(result);
-        CurServerDataSetting = DefaultServerDataSetting;
+        //CurServerDataSetting = DefaultServerDataSetting;
+        SetDefaultValue();
         InstanceFinder.TransportManager.Transport.SetMaximumClients(CurServerDataSetting.playerJoinLimit);
         //SetServerSettingServer(serverDataSetting);
 
+    }
+
+    private void SetDefaultValue() {
+        CurServerDataSetting = new ServerDataSetting() {
+            playerJoinLimit = DefaultServerDataSetting.playerJoinLimit,
+            chairLimit = DefaultServerDataSetting.chairLimit,
+            sofaLimit = DefaultServerDataSetting.sofaLimit,
+            tableLimit = DefaultServerDataSetting.tableLimit,
+            ceilingFanLimit = DefaultServerDataSetting.ceilingFanLimit,
+            ceilingLampLimit = DefaultServerDataSetting.ceilingLampLimit,
+            wallPhotoFrameLimit = DefaultServerDataSetting.wallPhotoFrameLimit,
+            coachJoinLimit = DefaultServerDataSetting.coachJoinLimit
+        };
     }
     /// <summary>
     /// On BroadCast
