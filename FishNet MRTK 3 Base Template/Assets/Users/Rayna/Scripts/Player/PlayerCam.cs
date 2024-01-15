@@ -4,7 +4,7 @@ using FishNet.Object;
 public class PlayerCam : NetworkBehaviour
 {
     [SerializeField]
-    private Transform _cameraTransform;
+    private Camera mainCamera;
     public override void OnStartClient()
     {
         base.OnStartClient();
@@ -14,13 +14,19 @@ public class PlayerCam : NetworkBehaviour
         }
         else
         {
-            if (_cameraTransform == null)
-                _cameraTransform = Camera.main.transform;
+            
+            mainCamera = Camera.main;
+            if(mainCamera != null )
+            {
+                mainCamera.transform.position = transform.position;
+            }
+            
         }
     }
 
 
     private void Update() {
-        transform.SetPositionAndRotation(_cameraTransform.position, _cameraTransform.rotation);
+        transform.position = Camera.main.transform.position;
+       // transform.SetPositionAndRotation(_cameraTransform.position, _cameraTransform.rotation);
     }
 }

@@ -3077,7 +3077,6 @@ GameObject:
   - component: {fileID: 1293089467460023513}
   - component: {fileID: 5270657515542149370}
   - component: {fileID: 2112789479697779726}
-  - component: {fileID: 4498365156105371308}
   - component: {fileID: 6782136269596374163}
   - component: {fileID: 3606074602673229475}
   m_Layer: 0
@@ -3166,22 +3165,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   popUpPanel: {fileID: 2874382933410846575}
---- !u!114 &4498365156105371308
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1032301358278266572}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e1819254b89349a42837846dfc219c70, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _componentIndexCache: 3
-  _addedNetworkObject: {fileID: 8171959207383885181}
-  _networkObjectCache: {fileID: 8171959207383885181}
-  _cameraTransform: {fileID: 0}
 --- !u!54 &6782136269596374163
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -29896,6 +29879,7 @@ GameObject:
   - component: {fileID: 2175599536576307860}
   - component: {fileID: 711722579150803555}
   - component: {fileID: 1706972632114179232}
+  - component: {fileID: 2194607092729813053}
   m_Layer: 0
   m_Name: Player 2
   m_TagString: Untagged
@@ -29943,7 +29927,7 @@ MonoBehaviour:
   - {fileID: 8266768446041728247}
   - {fileID: 2175599536576307860}
   - {fileID: 711722579150803555}
-  - {fileID: 4498365156105371308}
+  - {fileID: 0}
   <ParentNetworkObject>k__BackingField: {fileID: 0}
   <ChildNetworkObjects>k__BackingField:
   - {fileID: 7747753825012852650}
@@ -30042,6 +30026,22 @@ MonoBehaviour:
   rightHandTriggerStatus: 0
   leftHandGotPinchData: 0
   rightHandGotPinchData: 0
+--- !u!114 &2194607092729813053
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7538786334320346986}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1819254b89349a42837846dfc219c70, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _componentIndexCache: 3
+  _addedNetworkObject: {fileID: 8171959207383885181}
+  _networkObjectCache: {fileID: 8171959207383885181}
+  _cameraTransform: {fileID: 0}
 --- !u!1 &7558171515253248586
 GameObject:
   m_ObjectHideFlags: 0
