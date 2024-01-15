@@ -70,3 +70,185 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+FishNet MRTK 3 Base Template/ProjectSettings/EditorBuildSettings.asset
+FishNet MRTK 3 Base Template/ProjectSettings/EditorBuildSettings.asset
+FishNet MRTK 3 Base Template/ProjectSettings/ProjectSettings.asset
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template.exe
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/app.info
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/boot.config
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/globalgamemanagers
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/globalgamemanagers.assets
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/globalgamemanagers.assets.resS
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/level0
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/level0.resS
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/Assembly-CSharp.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/DissonanceVoip.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/DissonanceVoip.FishNet.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/FishNet.CodeAnalysis.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/FishNet.Demos.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/FishNet.Runtime.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/GameKit.Dependencies.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/GameKit.Utilities.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/Microsoft.MixedReality.GraphicsTools.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/Microsoft.MixedReality.OpenXR.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/MixedReality.Toolkit.Core.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/MixedReality.Toolkit.Input.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/MixedReality.Toolkit.SpatialManipulation.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/MixedReality.Toolkit.UXComponents.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/MixedReality.Toolkit.UXComponents.NonCanvas.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/MixedReality.Toolkit.UXCore.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/Mono.Security.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/mscorlib.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/netstandard.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/System.ComponentModel.Composition.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/System.Configuration.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/System.Core.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/System.Data.DataSetExtensions.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/System.Data.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/System.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/System.Drawing.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/System.EnterpriseServices.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/System.IO.Compression.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/System.IO.Compression.FileSystem.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/System.Net.Http.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/System.Numerics.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/System.Runtime.Serialization.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/System.Security.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/System.ServiceModel.Internals.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/System.Transactions.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/System.Xml.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/System.Xml.Linq.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/Unity.InputSystem.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/Unity.InputSystem.ForUI.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/Unity.Mathematics.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/Unity.RenderPipelines.Core.Runtime.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/Unity.RenderPipelines.Core.ShaderLibrary.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/Unity.TextMeshPro.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/Unity.Timeline.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/Unity.VisualScripting.Antlr3.Runtime.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/Unity.VisualScripting.Core.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/Unity.VisualScripting.Flow.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/Unity.VisualScripting.State.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/Unity.XR.ARFoundation.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/Unity.XR.ARFoundation.InternalUtils.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/Unity.XR.ARSubsystems.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/Unity.XR.CoreUtils.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/Unity.XR.Interaction.Toolkit.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/Unity.XR.Management.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/Unity.XR.OpenXR.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/Unity.XR.OpenXR.Features.ConformanceAutomation.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/Unity.XR.OpenXR.Features.MetaQuestSupport.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/Unity.XR.OpenXR.Features.MockRuntime.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/Unity.XR.OpenXR.Features.OculusQuestSupport.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/Unity.XR.OpenXR.Features.RuntimeDebugger.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/Unity.XR.Simulation.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.AccessibilityModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.AIModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.AndroidJNIModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.AnimationModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.ARModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.AssetBundleModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.AudioModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.ClothModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.ClusterInputModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.ClusterRendererModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.ContentLoadModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.CoreModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.CrashReportingModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.DirectorModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.DSPGraphModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.GameCenterModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.GIModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.GridModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.HotReloadModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.ImageConversionModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.IMGUIModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.InputLegacyModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.InputModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.JSONSerializeModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.LocalizationModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.NVIDIAModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.ParticleSystemModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.PerformanceReportingModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.Physics2DModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.PhysicsModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.ProfilerModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.PropertiesModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.ScreenCaptureModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.SharedInternalsModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.SpatialTracking.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.SpriteMaskModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.SpriteShapeModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.StreamingModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.SubstanceModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.SubsystemsModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.TerrainModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.TerrainPhysicsModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.TextCoreFontEngineModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.TextCoreTextEngineModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.TextRenderingModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.TilemapModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.TLSModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.UI.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.UIElementsModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.UIModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.UmbraModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.UnityAnalyticsCommonModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.UnityAnalyticsModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.UnityConnectModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.UnityCurlModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.UnityTestProtocolModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.UnityWebRequestAssetBundleModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.UnityWebRequestAudioModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.UnityWebRequestModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.UnityWebRequestTextureModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.UnityWebRequestWWWModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.VehiclesModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.VFXModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.VideoModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.VirtualTexturingModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.VRModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.WindModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.XR.LegacyInputHelpers.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Managed/UnityEngine.XRModule.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Plugins/x86_64/AudioPluginDissonance.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Plugins/x86_64/DebugPanel.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Plugins/x86_64/opus.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Plugins/x86_64/XRSimulationSubsystem.dll
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/resources.assets
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/resources.assets.resS
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Resources/unity default resources
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/Resources/unity_builtin_extra
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/RuntimeInitializeOnLoads.json
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/ScriptingAssemblies.json
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/sharedassets0.assets
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/sharedassets0.assets.resS
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/sharedassets0.resource
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/StreamingAssets/serverConfig.json
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/UnitySubsystems/MicrosoftOpenXRPlugin/UnitySubsystemsManifest.json
+FishNet MRTK 3 Base Template/Builds PC/FishNet MRTK 3 Base Template_Data/UnitySubsystems/UnityOpenXR/UnitySubsystemsManifest.json
+FishNet MRTK 3 Base Template/Builds PC/MonoBleedingEdge/EmbedRuntime/mono-2.0-bdwgc.dll
+FishNet MRTK 3 Base Template/Builds PC/MonoBleedingEdge/EmbedRuntime/MonoPosixHelper.dll
+FishNet MRTK 3 Base Template/Builds PC/MonoBleedingEdge/etc/mono/2.0/Browsers/Compat.browser
+FishNet MRTK 3 Base Template/Builds PC/MonoBleedingEdge/etc/mono/2.0/DefaultWsdlHelpGenerator.aspx
+FishNet MRTK 3 Base Template/Builds PC/MonoBleedingEdge/etc/mono/2.0/machine.config
+FishNet MRTK 3 Base Template/Builds PC/MonoBleedingEdge/etc/mono/2.0/settings.map
+FishNet MRTK 3 Base Template/Builds PC/MonoBleedingEdge/etc/mono/2.0/web.config
+FishNet MRTK 3 Base Template/Builds PC/MonoBleedingEdge/etc/mono/4.0/Browsers/Compat.browser
+FishNet MRTK 3 Base Template/Builds PC/MonoBleedingEdge/etc/mono/4.0/DefaultWsdlHelpGenerator.aspx
+FishNet MRTK 3 Base Template/Builds PC/MonoBleedingEdge/etc/mono/4.0/machine.config
+FishNet MRTK 3 Base Template/Builds PC/MonoBleedingEdge/etc/mono/4.0/settings.map
+FishNet MRTK 3 Base Template/Builds PC/MonoBleedingEdge/etc/mono/4.0/web.config
+FishNet MRTK 3 Base Template/Builds PC/MonoBleedingEdge/etc/mono/4.5/Browsers/Compat.browser
+FishNet MRTK 3 Base Template/Builds PC/MonoBleedingEdge/etc/mono/4.5/DefaultWsdlHelpGenerator.aspx
+FishNet MRTK 3 Base Template/Builds PC/MonoBleedingEdge/etc/mono/4.5/machine.config
+FishNet MRTK 3 Base Template/Builds PC/MonoBleedingEdge/etc/mono/4.5/settings.map
+FishNet MRTK 3 Base Template/Builds PC/MonoBleedingEdge/etc/mono/4.5/web.config
+FishNet MRTK 3 Base Template/Builds PC/MonoBleedingEdge/etc/mono/browscap.ini
+FishNet MRTK 3 Base Template/Builds PC/MonoBleedingEdge/etc/mono/config
+FishNet MRTK 3 Base Template/Builds PC/MonoBleedingEdge/etc/mono/mconfig/config.xml
+FishNet MRTK 3 Base Template/Builds PC/UnityCrashHandler64.exe
+FishNet MRTK 3 Base Template/Builds PC/UnityPlayer.dll

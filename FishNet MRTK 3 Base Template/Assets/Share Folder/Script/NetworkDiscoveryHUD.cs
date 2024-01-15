@@ -1,7 +1,7 @@
 using System;
-using TMPro;
 using System.Collections.Generic;
 using System.Net;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -95,12 +95,14 @@ namespace FishNet.Discovery
 
 		public void OnBtnClick()
 		{
+			//if(ipInputfield.text!="" && ipInputfield.text != null&& portInputfield.text != "" && portInputfield.text != null)
 			if(ipInputfield.text!="" && ipInputfield.text != null)
 			{
 				//ushort port;
 				//port = ushort.Parse(portInputfield.text.ToString());
+				//Debug.Log(TemperoryScript.instance.ValidateIPAddress(ipInputfield.text));
                 InstanceFinder.ClientManager.StartConnection(ipInputfield.text);
-            }
+			}
 		}
 	}
 }
