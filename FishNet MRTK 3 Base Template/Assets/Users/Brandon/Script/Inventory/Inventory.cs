@@ -28,6 +28,8 @@ public class Inventory : MonoBehaviour {
     private void Start() {
         splittedSpawnableItems = ListSplit(spawnableItemList);
         ServerBroadCasting.Instance.onClientReceiveCurData += ShowSplittedList;
+        ServerBroadCasting.Instance.onClientReceiveSpawnObjApproval += UpdateAllUsersSpawned;
+        ServerBroadCasting.Instance.onClientReceiveDeletedSpawnObjApproval += UpdateAllUsersDeleted;
     }
 
     #region Menu Panel
@@ -41,9 +43,19 @@ public class Inventory : MonoBehaviour {
         ShowSplittedList();
     }
 
-    public void ShowSplittedList() {
+    private void ShowSplittedList() {
         TurnOffAllItems();
         ShowItems(splittedSpawnableItems[listIndex]);
+    }
+
+    private void UpdateAllUsersDeleted(SpawnDeleteData_BC spawnData_BC) {
+        Debug.Log("Fan Current Amount: " + ServerBroadCasting.Instance.CurServerDataSetting.ceilingFanLimit);
+        ShowSplittedList();
+        Debug.Log("Fan Current Amount: " + ServerBroadCasting.Instance.CurServerDataSetting.ceilingFanLimit);
+    }
+
+    private void UpdateAllUsersSpawned(SpawnData_BC spawnData_BC) {
+        ShowSplittedList();
     }
 
     public void ActivationButtons(bool isActive) {

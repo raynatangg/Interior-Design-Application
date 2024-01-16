@@ -4,23 +4,33 @@ using FishNet.Object;
 public class PlayerCam : NetworkBehaviour
 {
     [SerializeField]
-    private Transform _cameraTransform;
+    private GameObject mainCamera_Rig;
+
+    GameObject mainCamera;
     public override void OnStartClient()
     {
         base.OnStartClient();
-        if (!base.IsOwner)
+        if (!IsOwner)
         {
             return;
         }
-        else
+        mainCamera_Rig = GameObject.FindWithTag("XR_Rig") ;
+        mainCamera = Camera.main.gameObject;
+
+        if (IsOwner)
         {
-            if (_cameraTransform == null)
-                _cameraTransform = Camera.main.transform;
+            mainCamera_Rig.transform.position = transform.position;
         }
     }
 
 
-    private void Update() {
-        transform.SetPositionAndRotation(_cameraTransform.position, _cameraTransform.rotation);
+    private void LateUpdate() {
+
+
+        if (IsOwner)
+        {
+            transform.position = mainCamera.transform.position;
+        }
+
     }
 }
