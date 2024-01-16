@@ -3098,7 +3098,7 @@ Transform:
   m_GameObject: {fileID: 1032301358278266572}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1, z: 0}
+  m_LocalPosition: {x: 0, y: 0.04, z: 0}
   m_LocalScale: {x: 0.78787, y: 0.78787, z: 0.78787}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3238,9 +3238,9 @@ MonoBehaviour:
   <ParentNetworkObject>k__BackingField: {fileID: 8171959207383885181}
   <ChildNetworkObjects>k__BackingField: []
   SerializedTransformProperties:
-    Position: {x: 0, y: 1, z: 0}
+    Position: {x: 0, y: 0.04, z: 0}
     Rotation: {x: 0, y: 0, z: 0, w: 1}
-    LocalScale: {x: 1, y: 1, z: 1}
+    LocalScale: {x: 0.78787, y: 0.78787, z: 0.78787}
   _isNetworked: 1
   _isGlobal: 0
   _initializeOrder: 0
@@ -30105,10 +30105,12 @@ MonoBehaviour:
   colorPalateHighlight: {fileID: 8797989905691767988}
   pinchTracker: {fileID: 1706972632114179232}
   rayTarget: {fileID: 0}
+  deleteObj: {fileID: 0}
   deleteLayer:
     serializedVersion: 2
     m_Bits: 1024
   deleteHighlight: {fileID: 4484947272527815204}
+  isDeleteSignalSent: 0
   DissonanceComms: {fileID: 0}
 --- !u!114 &1706972632114179232
 MonoBehaviour:
@@ -38369,6 +38371,18 @@ PrefabInstance:
       propertyPath: <ParentNetworkObject>k__BackingField
       value: 
       objectReference: {fileID: 8171959207383885181}
+    - target: {fileID: 7066879633558523165, guid: 3119cf1dd58ebbb44a2acaf4f50d9567, type: 3}
+      propertyPath: SerializedTransformProperties.LocalScale.x
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7066879633558523165, guid: 3119cf1dd58ebbb44a2acaf4f50d9567, type: 3}
+      propertyPath: SerializedTransformProperties.LocalScale.y
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7066879633558523165, guid: 3119cf1dd58ebbb44a2acaf4f50d9567, type: 3}
+      propertyPath: SerializedTransformProperties.LocalScale.z
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 7158925201670533862, guid: 3119cf1dd58ebbb44a2acaf4f50d9567, type: 3}
       propertyPath: <OnClicked>k__BackingField.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
