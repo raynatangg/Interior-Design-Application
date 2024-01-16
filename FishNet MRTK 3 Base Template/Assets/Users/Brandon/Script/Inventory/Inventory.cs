@@ -49,9 +49,7 @@ public class Inventory : MonoBehaviour {
     }
 
     private void UpdateAllUsersDeleted(SpawnDeleteData_BC spawnData_BC) {
-        Debug.Log("Fan Current Amount: " + ServerBroadCasting.Instance.CurServerDataSetting.ceilingFanLimit);
         ShowSplittedList();
-        Debug.Log("Fan Current Amount: " + ServerBroadCasting.Instance.CurServerDataSetting.ceilingFanLimit);
     }
 
     private void UpdateAllUsersSpawned(SpawnData_BC spawnData_BC) {
