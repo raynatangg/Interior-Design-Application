@@ -109,8 +109,8 @@ public class PlayerScript : NetworkBehaviour {
     void Update() {
         GetRayTarget();
         Delete();
-
-        if(deleteObj == null) {
+        StealOwner();
+        if (deleteObj == null) {
             isDeleteSignalSent = false;
         }
     }
