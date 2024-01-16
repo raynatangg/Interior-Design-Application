@@ -213,7 +213,7 @@ public class PlayerScript : NetworkBehaviour {
         inventoryPanel.ShowSplittedList();
     }
 
-    private GameObject GetRayTarget() {
+    public void GetRayTarget() {
            if (pinchTracker.leftHandGotPinchData) {
             if (leftHandFarPoint.activeSelf == false) {
                 rayTarget = leftHandClosePoint;
@@ -227,7 +227,6 @@ public class PlayerScript : NetworkBehaviour {
                 rayTarget = rightHandFarPoint;
             }
         }
-        return rayTarget;
     }
     #endregion
 }

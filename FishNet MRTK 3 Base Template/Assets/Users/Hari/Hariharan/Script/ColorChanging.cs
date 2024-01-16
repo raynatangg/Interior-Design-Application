@@ -32,7 +32,7 @@ public class ColorChanging : NetworkBehaviour
 
     private void Start()
     {
-        meshRenderers = GetComponent<AllRenderers>().meshRenderers;
+        //meshRenderers = GetComponent<AllRenderers>().meshRenderers;
     }
 
 

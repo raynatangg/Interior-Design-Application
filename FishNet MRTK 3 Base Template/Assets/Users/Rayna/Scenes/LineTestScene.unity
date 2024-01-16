@@ -11421,6 +11421,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   leftHandTriggerStatus: 0
   rightHandTriggerStatus: 0
+  leftHandGotPinchData: 0
+  rightHandGotPinchData: 0
 --- !u!114 &336772781
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11435,6 +11437,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   leftHandTriggerStatus: 0
   rightHandTriggerStatus: 0
+  leftHandGotPinchData: 0
+  rightHandGotPinchData: 0
 --- !u!1 &337204652
 GameObject:
   m_ObjectHideFlags: 0
@@ -46288,8 +46292,8 @@ GameObject:
   - component: {fileID: 1488514756}
   - component: {fileID: 1488514752}
   - component: {fileID: 1488514754}
-  - component: {fileID: 1488514755}
   - component: {fileID: 1488514757}
+  - component: {fileID: 1488514758}
   m_Layer: 0
   m_Name: LineTest
   m_TagString: Untagged
@@ -46309,11 +46313,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55bda67dce17b7e47a25d14be7573049, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  currentHandMode: 0
   lineMaterial: {fileID: 2100000, guid: 2661bda93fc92e2418e3b29f34b52901, type: 2}
   lineWidth: 0.01
   lineDrawPrefab: {fileID: 271970193880666263, guid: 062f59ada0393144ba8fa666a85eff56, type: 3}
   colorChangingScript: {fileID: 610790166665618971, guid: 062f59ada0393144ba8fa666a85eff56, type: 3}
+  pinching: {fileID: 0}
+  player: {fileID: 0}
 --- !u!4 &1488514753
 Transform:
   m_ObjectHideFlags: 0
@@ -46344,7 +46349,55 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   leftHandTriggerStatus: 0
   rightHandTriggerStatus: 0
---- !u!114 &1488514755
+  leftHandGotPinchData: 0
+  rightHandGotPinchData: 0
+--- !u!114 &1488514756
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1488514751}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64234f3a0db8b9a4faaccc1eef41a857, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _componentIndexCache: 0
+  _addedNetworkObject: {fileID: 1488514758}
+  _networkObjectCache: {fileID: 1488514758}
+  currentHandMode: 1
+  lineMaterial: {fileID: 2100000, guid: 2661bda93fc92e2418e3b29f34b52901, type: 2}
+  lineWidth: 0.01
+  lineDrawPrefab: {fileID: 271970193880666263, guid: 062f59ada0393144ba8fa666a85eff56, type: 3}
+  colorChangingScript: {fileID: 610790166665618971, guid: 062f59ada0393144ba8fa666a85eff56, type: 3}
+  deleteLayer:
+    serializedVersion: 2
+    m_Bits: 1024
+  playerScript: {fileID: 711722579150803555, guid: ed08f071d2ea8654b95a2eb354026fef, type: 3}
+  curline: {fileID: 271970193880666263, guid: 062f59ada0393144ba8fa666a85eff56, type: 3}
+--- !u!114 &1488514757
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1488514751}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39d048b1f7b83524a95d69f0bcc64bce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _componentIndexCache: 1
+  _addedNetworkObject: {fileID: 1488514758}
+  _networkObjectCache: {fileID: 1488514758}
+  currentHandMode: 0
+  lineMaterial: {fileID: 2100000, guid: 2661bda93fc92e2418e3b29f34b52901, type: 2}
+  lineWidth: 0.01
+  lineDrawPrefab: {fileID: 271970193880666263, guid: 062f59ada0393144ba8fa666a85eff56, type: 3}
+  colorChangingScript: {fileID: 610790166665618971, guid: 062f59ada0393144ba8fa666a85eff56, type: 3}
+  curline: {fileID: 271970193880666263, guid: 062f59ada0393144ba8fa666a85eff56, type: 3}
+--- !u!114 &1488514758
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -46376,50 +46429,8 @@ MonoBehaviour:
   <PrefabId>k__BackingField: 0
   <SpawnableCollectionId>k__BackingField: 0
   _scenePathHash: 2402817973
-  <SceneId>k__BackingField: 10320024614370456122
+  <SceneId>k__BackingField: 10320024613428504009
   <AssetPathHash>k__BackingField: 0
---- !u!114 &1488514756
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1488514751}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64234f3a0db8b9a4faaccc1eef41a857, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _componentIndexCache: 0
-  _addedNetworkObject: {fileID: 1488514755}
-  _networkObjectCache: {fileID: 1488514755}
-  currentHandMode: 1
-  lineMaterial: {fileID: 2100000, guid: 2661bda93fc92e2418e3b29f34b52901, type: 2}
-  lineWidth: 0.01
-  lineDrawPrefab: {fileID: 271970193880666263, guid: 062f59ada0393144ba8fa666a85eff56, type: 3}
-  colorChangingScript: {fileID: 610790166665618971, guid: 062f59ada0393144ba8fa666a85eff56, type: 3}
-  curline: {fileID: 271970193880666263, guid: 062f59ada0393144ba8fa666a85eff56, type: 3}
---- !u!114 &1488514757
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1488514751}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 39d048b1f7b83524a95d69f0bcc64bce, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _componentIndexCache: 1
-  _addedNetworkObject: {fileID: 1488514755}
-  _networkObjectCache: {fileID: 1488514755}
-  currentHandMode: 0
-  lineMaterial: {fileID: 2100000, guid: 2661bda93fc92e2418e3b29f34b52901, type: 2}
-  lineWidth: 0.01
-  lineDrawPrefab: {fileID: 271970193880666263, guid: 062f59ada0393144ba8fa666a85eff56, type: 3}
-  colorChangingScript: {fileID: 610790166665618971, guid: 062f59ada0393144ba8fa666a85eff56, type: 3}
-  curline: {fileID: 271970193880666263, guid: 062f59ada0393144ba8fa666a85eff56, type: 3}
 --- !u!1 &1494077527
 GameObject:
   m_ObjectHideFlags: 0
@@ -68381,7 +68392,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 211a9f6ec51ddc14f908f5acc0cd0423, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _playerPrefab: {fileID: 5976620928406841192, guid: 32f45b6459547814bbe3d1abf086806f, type: 3}
+  _playerPrefab: {fileID: 8171959207383885181, guid: ed08f071d2ea8654b95a2eb354026fef, type: 3}
   _addToDefaultScene: 1
   Spawns: []
 --- !u!1 &25027665838059596

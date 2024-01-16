@@ -27,7 +27,7 @@ public class DrawTest : NetworkBehaviour
     [SerializeField] private ColorChanging colorChangingScript;
 
     private ObjectManipulator manipulationScript;
-    private PinchTest pinching;
+    private PinchTracker pinching;
     [SyncVar] private GameObject curline;
     private Transform indexFinger;
     private LineRenderer lineRenderer;
@@ -61,7 +61,7 @@ public class DrawTest : NetworkBehaviour
 
     private void Start()
     {
-        pinching = GetComponent<PinchTest>();
+        pinching = GetComponent<PinchTracker>();
         if (pinching == null)
         {
             Debug.LogError("PinchTest component is not found on the GameObject.");
