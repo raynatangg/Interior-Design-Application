@@ -207,6 +207,7 @@ public class PlayerScript : NetworkBehaviour {
                         deleteObj = collider.gameObject.GetComponent<SpawnedObjectScript>();
                         if (deleteObj) {
                             deleteObj.isReceivedDeleteOrder = true;
+                            deleteObj.GetComponent<ObjectManipulator>().enabled = false;
                             //ServerBroadCasting.Instance.OnClientSpawnObjectDelete_Request(deleteObj.objData.obj, deleteObj.objData.name);
                             isDeleteSignalSent = true;
                         }
