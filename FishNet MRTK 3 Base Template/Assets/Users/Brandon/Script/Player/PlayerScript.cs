@@ -262,8 +262,6 @@ public class PlayerScript : NetworkBehaviour {
                     {
                         ServerRequestOwnership(nob);
                     }
-                    // deleteObj = collider.gameObject.GetComponent<SpawnedObjectScript>();
-                    //ServerBroadCasting.Instance.OnClientSpawnObjectDelete_Request(deleteObj.objData.obj, deleteObj.objData.name);
                 }
             }
         }

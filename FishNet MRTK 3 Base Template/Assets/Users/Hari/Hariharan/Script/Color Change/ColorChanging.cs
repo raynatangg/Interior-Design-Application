@@ -1,10 +1,7 @@
 using FishNet.Broadcast;
-using System.Collections;
 using System.Collections.Generic;
-using UnityEditor;
 using UnityEngine;
 using FishNet;
-using FishNet.Broadcast;
 using FishNet.Connection;
 using FishNet.Object;
 
@@ -124,6 +121,9 @@ public class ColorChanging : NetworkBehaviour
 
             case "cyan":
                 return Color.cyan;
+            case "random":
+                Color newColor = new Color(Random.value, Random.value, Random.value);
+                return newColor;
 
             // Add more color cases as needed
 

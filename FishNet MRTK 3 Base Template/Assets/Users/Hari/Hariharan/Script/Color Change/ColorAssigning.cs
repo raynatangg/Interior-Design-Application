@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class ColorAssigning : Singleton<ColorAssigning>
+public class ColorAssigning : Singleton<ColorAssigning> // assigning starting colors only 
 {
     public Material targetMaterial;
     public Color newColor = Color.red;

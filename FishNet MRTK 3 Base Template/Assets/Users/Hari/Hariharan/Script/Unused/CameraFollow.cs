@@ -8,7 +8,7 @@ public class CameraFollow : NetworkBehaviour
     [SerializeField]
     private GameObject mainCamera;
 
-    public override void OnStartClient() // so dont override other cameras
+    public override void OnStartClient() 
     {
         base.OnStartClient();
 
@@ -17,7 +17,6 @@ public class CameraFollow : NetworkBehaviour
         mainCamera = GameObject.FindWithTag("MainCamera");
 
         mainCamera.transform.position = transform.position;
-        //transform.position = mainCamera.transform.position;
     }
 
     private void LateUpdate()
