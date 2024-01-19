@@ -70,7 +70,7 @@ public class PlayerScript : NetworkBehaviour {
             GetComponent<PlayerScript>().enabled = false;
             return;
         }
-        DissonanceComms = GameObject.Find("DissonanceSetup").GetComponent<DissonanceComms>();
+        //DissonanceComms = GameObject.Find("DissonanceSetup").GetComponent<DissonanceComms>();
 
         ServerBroadCasting.Instance.onClientReceiveSpawnObjApproval += TurnOffLoadingPanel;
         ServerBroadCasting.Instance.onClientReceiveDeletedSpawnObjApproval += DeleteSpawnedObj;
@@ -107,7 +107,7 @@ public class PlayerScript : NetworkBehaviour {
     void Update() {
         GetRayTarget();
         Delete();
-        StealOwner();
+        //StealOwner();
     }
 
     #region Mic Control AKA Dissonance
@@ -217,7 +217,7 @@ public class PlayerScript : NetworkBehaviour {
         ServerManager.Despawn(_itemToDespawn);
     }
 
-    private GameObject GetRayTarget() {
+    public GameObject GetRayTarget() {
            if (pinchTracker.leftHandGotPinchData) {
             if (leftHandFarPoint.activeSelf == false) {
                 rayTarget = leftHandClosePoint;
@@ -236,7 +236,7 @@ public class PlayerScript : NetworkBehaviour {
     #endregion
 
     #region StealOwnership
-    private void StealOwner()
+    public void StealOwner()
     {
         if (!base.IsOwner)
             return;

@@ -26,35 +26,55 @@ public class DrawModule : NetworkBehaviour
     [SerializeField] private GameObject lineDrawPrefab;
     [SerializeField] private ColorChanging colorChangingScript;
     [SerializeField] private LayerMask deleteLayer;
-    [SerializeField]private PlayerScript playerScript;
+    [SerializeField] private PlayerScript playerScript;
 
     private ObjectManipulator manipulationScript;
     private PinchTracker pinching;
     [SyncVar] private GameObject curline;
     private Transform indexFinger;
-    private LineRenderer lineRenderer; 
+    private Transform leftHandClosePoint;
+    private Transform rightHandClosePoint;
+    private LineRenderer lineRenderer;
     private List<Vector3> pos = new List<Vector3>();
     private bool isColorChosen = false;
     private bool wasPinchingLastFrame = false;
 
     private List<LineRenderer> colorlineRenderers = new List<LineRenderer>();
     private List<Color> lineColors = new List<Color>();
-    private Color previousColor;
+    [SerializeField] private Color previousColor;
     private Vector3 previousPosition;
+    //[SerializeField] GameObject TestConnection;
 
     [SyncObject]
     private readonly SyncList<Vector3> syncLinePoints = new SyncList<Vector3>();
 
+    private Dictionary<LineRenderer, NetworkConnection> lineOwners = new Dictionary<LineRenderer, NetworkConnection>();
+
     // Start is called before the first frame update
     private void Start()
     {
+
+    }
+
+    public override void OnStartClient()
+    {
+        if (!IsOwner)
+        {
+            GetComponent<DrawModule>().enabled = false;
+            return;
+        }
+
+        base.OnStartClient();
+
         pinching = GetComponent<PinchTracker>();
         playerScript = GetComponent<PlayerScript>();
         SyncList<Vector3>.SyncListChanged onSyncLinePointsChanged = OnSyncLinePointsChanged;
         syncLinePoints.OnChange += onSyncLinePointsChanged;
         if (curline != null)
             previousPosition = curline.transform.position;
+        CacheHandPoints();
 
+        //TestConnection.SetActive(true);
     }
 
     private void OnSyncLinePointsChanged(SyncListOperation op, int index, Vector3 oldItem, Vector3 newItem, bool asServer)
@@ -62,63 +82,72 @@ public class DrawModule : NetworkBehaviour
         if (op == SyncListOperation.Add)
         {
             //Handle the addition of newItem at index.
-           UpdateLineRenderer();
+            UpdateLineRenderer();
         }
     }
 
-     private void Update()
-     {
-        Vector3 handPosition = GetIndexTipPosition(pinching.leftHandTriggerStatus ? pinching.LeftHand : pinching.RightHand);
+    private void Update()
+    {
+        if (!IsOwner) return;
+
+        //Vector3 handPosition = GetIndexTipPosition(pinching.leftHandTriggerStatus ? pinching.LeftHand : pinching.RightHand);
+        Vector3 handPosition = GetHandPosition();
         bool currentlyPinching = IsPinching();
 
-        if (IsClient && !IsOwner) 
-        {
-            TransferOwnershipToClient(InstanceFinder.ClientManager.Connection);
-        }
-        
-        if (currentHandMode == handModes.drawing)
-        {
-            if (currentlyPinching && !wasPinchingLastFrame)
-            {
-                // Start drawing
-                RequestDrawServerRpc(handPosition, true, false);
-            }
-            else if (!currentlyPinching && wasPinchingLastFrame)
-            {
-                // End drawing
-                RequestDrawServerRpc(handPosition, false, true);
-            }
-            else if (currentlyPinching)
-            {
-                // Continue drawing
-                RequestDrawServerRpc(handPosition, false, false);
-            }
+        //if (IsClient && !IsOwner) 
+        //{
+        //    TransferOwnershipToClient(InstanceFinder.ClientManager.Connection);
+        //}
 
-        }
-
-        if (IsOwner)
+        TypeOfState playerState = playerScript.currentState;
+        switch (playerState)
         {
-            if (currentHandMode == handModes.interact)
-            {
-                if (HasLineMoved())
+            case TypeOfState.Drawing:
+                currentHandMode = handModes.drawing;
+                //if (curline != null)
+                //{
+                //    // Ensure the object manipulator on the current line is disabled
+                var manipulator = curline.GetComponent<ObjectManipulator>();
+                /*if (manipulator != null)*/manipulator.enabled = false;
+                //}
+                DisableObjectManipulators();
+                if (currentlyPinching && !wasPinchingLastFrame)
                 {
-                    Vector3 newPosition = curline.transform.position;
-                    // Send the new position to the server
-                    SendLineMovementServerRpc(newPosition);
+                    Debug.LogError("Start");
+                    // Start drawing
+                    RequestDrawServerRpc(handPosition, true, false);
                 }
-                if (currentlyPinching)
+                else if (!currentlyPinching && wasPinchingLastFrame)
                 {
-
-                    Interact();
+                    Debug.LogError("End");
+                    // End drawing
+                    RequestDrawServerRpc(handPosition, false, true);
                 }
-            }
-            if (currentHandMode == handModes.erasing)
-            {
-                Delete(handPosition);
-            }
-            wasPinchingLastFrame = currentlyPinching; // Track pinching status across frames
-
+                else if (currentlyPinching)
+                {
+                    Debug.LogError("Continue");
+                    // Continue drawing
+                    RequestDrawServerRpc(handPosition, false, false);
+                }
+                break;
+            case TypeOfState.Deleting:
+                currentHandMode = handModes.erasing;
+                DisableObjectManipulators();
+                break;
+            // Handle other states as needed
+            default:
+                currentHandMode = handModes.interact;
+                EnableObjectManipulators();
+                //if (HasLineMoved())
+                //{
+                //    Vector3 newPosition = curline.transform.position;
+                //    // Send the new position to the server
+                //    SendLineMovementServerRpc(newPosition);
+                //}
+                break;
         }
+        wasPinchingLastFrame = currentlyPinching; // Track pinching status across frames
+
     }
 
     private void UpdateLineRenderer()
@@ -147,79 +176,51 @@ public class DrawModule : NetworkBehaviour
     [ServerRpc(RequireOwnership = false)]
     private void RequestDrawServerRpc(Vector3 position, bool isStarting, bool isEnding)
     {
-        DisableOtherObjectManipulators();
         if (isStarting)
         {
             StartDrawClientRpc(position, Owner);
         }
         else if (isEnding)
         {
-
-            Debug.LogError($"In Requestserver for End Draw curline: " + curline == null);
             UpdateDrawEndClientRpc(position);
-
         }
-        else 
+        else
         {
-
-            Debug.LogError($"In Requestserver for Update Draw curline: " + curline == null);
             UpdateDrawClientRpc(position);
-
         }
     }
 
     private bool IsLocalPlayer(NetworkConnection playerConn)
     {
-        return playerConn == InstanceFinder.ClientManager.Connection;
+        bool isLocal = playerConn == InstanceFinder.ClientManager.Connection;
+        Debug.LogError($"IsLocalPlayer check: {isLocal} (PlayerConn: {playerConn}, LocalConn: {InstanceFinder.ClientManager.Connection})");
+        return isLocal;
     }
+    
 
     [ObserversRpc]
     private void StartDrawClientRpc(Vector3 position, NetworkConnection playerConn)
     {
-        // Initialize and start a new drawing
         curline = Instantiate(lineDrawPrefab);
-        InstanceFinder.ServerManager.Spawn(curline);
+        //InstanceFinder.ServerManager.Spawn(curline);
+        ServerManager.Spawn(curline);
 
         lineRenderer = curline.GetComponent<LineRenderer>();
+        lineRenderer.material.color = previousColor; // Set the color for the new line (added)
         manipulationScript = curline.GetComponent<ObjectManipulator>();
         manipulationScript.enabled = false;
+
+        // Set the initial color of the line when it starts drawing
+        ApplyCurrentDrawingColor(lineRenderer, playerConn);
+
+
         curline.SetActive(true);
         Vector3 localPosition = curline.transform.InverseTransformPoint(position);
-
-        // Set the initial position
-        lineRenderer.positionCount = +1;
+        lineRenderer.positionCount = 1;
         lineRenderer.SetPosition(0, localPosition);
 
-        if (isColorChosen)
-        {
-            if (lineColors.Count > 0)
-            {
-                lineRenderer.material.color = lineColors[lineColors.Count - 1];
-                previousColor = lineRenderer.material.color;
-            }
-            else
-            {
-                lineRenderer.material.color = previousColor;
-            }
-        }
-        colorlineRenderers.Add(lineRenderer); // Keep track of line renderers if needed
-
-        if (IsLocalPlayer(playerConn))
-        {
-            // Disable manipulator for the drawing player
-            if (manipulationScript != null)
-            {
-                manipulationScript.enabled = false;
-            }
-        }
-        else
-        {
-            // Enable manipulator for other players
-            if (manipulationScript != null)
-            {
-                manipulationScript.enabled = true;
-            }
-        }
+        //colorlineRenderers.Add(lineRenderer);
+        lineOwners[lineRenderer] = playerConn;
     }
 
     [ObserversRpc]
@@ -228,14 +229,14 @@ public class DrawModule : NetworkBehaviour
         if (curline != null /*&& lineRenderer != null*/)
         {
             Vector3 localPosition = curline.transform.InverseTransformPoint(position);
+            // Update the color for each segment drawn
+            ApplyCurrentDrawingColor(lineRenderer, lineOwners[lineRenderer]);
 
             lineRenderer.positionCount += 1;
             lineRenderer.SetPosition(lineRenderer.positionCount - 1, localPosition);
             curline.SetActive(true);
         }
     }
-
-
 
     [ObserversRpc]
     private void UpdateDrawEndClientRpc(Vector3 position)
@@ -263,33 +264,33 @@ public class DrawModule : NetworkBehaviour
 
     private void Interact()
     {
-        EnableManipulationServerRpc(); 
+        EnableObjectManipulators();
+        //playerScript.StealOwner();
     }
 
-    private void Delete(Vector3 handPosition) 
-{
-    // Check if the current state is set to deleting.
-    if (currentHandMode == handModes.erasing) 
+    private void Delete(Vector3 handPosition)
     {
-        // Check if a pinch gesture is detected.
-        if (IsPinching()) 
+        // Check if the current state is set to deleting.
+        if (currentHandMode == handModes.erasing)
         {
-            // Perform a sphere overlap check at the hand position.
-            Collider[] colliders = Physics.OverlapSphere(handPosition, 0.01f, deleteLayer);
-            foreach (Collider collider in colliders) 
+            // Check if a pinch gesture is detected.
+            if (IsPinching())
             {
-                // Check if the collided object is part of the line objects.
-                LineRenderer lineRenderer = collider.GetComponent<LineRenderer>();
-                if (lineRenderer != null) 
+                // Perform a sphere overlap check at the hand position.
+                Collider[] colliders = Physics.OverlapSphere(handPosition, 0.01f, deleteLayer);
+                foreach (Collider collider in colliders)
                 {
-                    // Request to delete the line object from the server.
-                    RequestDeleteServerRpc(collider.gameObject);
+                    // Check if the collided object is part of the line objects.
+                    LineRenderer lineRenderer = collider.GetComponent<LineRenderer>();
+                    if (lineRenderer != null)
+                    {
+                        // Request to delete the line object from the server.
+                        RequestDeleteServerRpc(collider.gameObject);
+                    }
                 }
             }
         }
     }
-}
-
 
 
     private bool IsPinching()
@@ -312,43 +313,6 @@ public class DrawModule : NetworkBehaviour
         }
     }
 
-    [ObserversRpc]
-    private void EnableManipulationServerRpc()
-    {
-        Debug.LogError(curline);
-        foreach (LineRenderer lineRenderer in colorlineRenderers)
-        {
-            ObjectManipulator manipulationScript = lineRenderer.GetComponent<ObjectManipulator>();
-            if (manipulationScript != null)
-            {
-                manipulationScript.enabled = true;
-            }
-        }
-
-        // Notify all clients to enable other object manipulators
-        EnableOtherObjectManipulatorsClientRpc();
-    }
-
-    [ObserversRpc]
-    private void DisableOtherObjectManipulators()
-    {
-        foreach (var otherObject in GameObject.FindObjectsOfType<ObjectManipulator>())
-        {
-            if (otherObject.gameObject != curline)
-            {
-                otherObject.enabled = false;
-            }
-        }
-    }
-
-    [ObserversRpc]
-    private void EnableOtherObjectManipulatorsClientRpc()
-    {
-        foreach (var otherObject in GameObject.FindObjectsOfType<ObjectManipulator>())
-        {
-            otherObject.enabled = true;
-        }
-    }
 
     private bool HasLineMoved()
     {
@@ -380,7 +344,22 @@ public class DrawModule : NetworkBehaviour
         }
     }
 
+    private void DisableObjectManipulators()
+    {
+        foreach (var manipulator in FindObjectsOfType<ObjectManipulator>())
+        {
+            if (manipulator.gameObject != curline) // Avoid disabling manipulator on the current line
+                manipulator.enabled = false;
+        }
+    }
 
+    private void EnableObjectManipulators()
+    {
+        foreach (var manipulator in FindObjectsOfType<ObjectManipulator>())
+        {
+            manipulator.enabled = true;
+        }
+    }
 
     private Vector3 GetIndexTipPosition(ArticulatedHandController handController)
     {
@@ -394,24 +373,71 @@ public class DrawModule : NetworkBehaviour
         return handController.transform.position;
     }
 
+    private void CacheHandPoints()
+    {
+        GameObject leftHand = GameObject.Find("MRTK LeftHand Controller");
+        if (leftHand != null)
+        {
+            leftHandClosePoint = leftHand.transform.Find("IndexTip PokeInteractor/PokeReticle/RingVisual");
+        }
+
+        GameObject rightHand = GameObject.Find("MRTK RightHand Controller");
+        if (rightHand != null)
+        {
+            rightHandClosePoint = rightHand.transform.Find("IndexTip PokeInteractor/PokeReticle/RingVisual");
+        }
+    }
+
+    private Vector3 GetHandPosition()
+    {
+        if (pinching.leftHandTriggerStatus && leftHandClosePoint != null)
+        {
+            return leftHandClosePoint.position;
+        }
+        else if (pinching.rightHandTriggerStatus && rightHandClosePoint != null)
+        {
+            return rightHandClosePoint.position;
+        }
+        return Vector3.zero;
+    }
+
+    #region Changing Color
+    public void ChangeCurrentDrawingColor(string colorName) //call this is the color palette
+    {
+
+        Color newColor = colorChangingScript.GetColorFromString(colorName);
+        RequestColorChangeServerRpc(newColor);
+        isColorChosen = true;
+    }
+
+    private void ApplyCurrentDrawingColor(LineRenderer renderer, NetworkConnection playerConn)
+    {
+        if (IsLocalPlayer(playerConn))
+        {
+            if (lineColors.Count > 0)
+            {
+                renderer.material.color = lineColors[lineColors.Count - 1];
+                previousColor = renderer.material.color;
+            }
+            else
+            {
+                renderer.material.color = previousColor;
+            }
+        }
+        colorlineRenderers.Add(renderer); 
+        renderer.material.color = previousColor;
+    }
 
     [ServerRpc(RequireOwnership = false)]
-    public void RequestChangeColorServerRpc(string colorName)
+    private void RequestColorChangeServerRpc(Color newColor)
     {
-        // Notify all clients about the color change
-        UpdateColorClientRpc(colorName);
+        BroadcastColorChangeClientRpc(newColor);
     }
 
     [ObserversRpc]
-    public void UpdateColorClientRpc(string colorName)
+    private void BroadcastColorChangeClientRpc(Color newColor)
     {
-        // Perform the color change on each client
-        Color newColor = colorChangingScript.GetColorFromString(colorName);
-        lineColors.Add(newColor);
         previousColor = newColor;
-        isColorChosen = true;
-
-        // Update any UI or other elements that depend on the color here
-        // For example, if you have a current drawing line or tool, update its color
     }
+    #endregion
 }
