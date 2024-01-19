@@ -11,6 +11,17 @@ public class SpawnedObjectScript : NetworkBehaviour
     [SyncVar(OnChange = nameof(OnReceiveDeleteOrder))] public bool isReceivedDeleteOrder = false;
 
     private void OnReceiveDeleteOrder(bool prev, bool next, bool asServer) {
-        ServerBroadCasting.Instance.OnClientSpawnObjectDelete_Request(objData.obj, objData.name);
+        if (objData) {
+            ServerBroadCasting.Instance.OnClientSpawnObjectDelete_Request(objData.obj, objData.name);
+        } else {
+            ServerRPC_DespawnItem(this.gameObject);
+        };
+    }
+
+    [ServerRpc(RequireOwnership = false)]
+    private void ServerRPC_DespawnItem(GameObject _itemToDespawn) {
+        //isDeleteSignalSent = false;
+        //deleteObj = null;
+        ServerManager.Despawn(_itemToDespawn);
     }
 }
