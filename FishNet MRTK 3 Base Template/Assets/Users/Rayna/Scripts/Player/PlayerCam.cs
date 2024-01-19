@@ -3,10 +3,10 @@ using FishNet.Object;
 
 public class PlayerCam : NetworkBehaviour
 {
-    [SerializeField]
+   
     private GameObject mainCamera_Rig;
 
-    GameObject mainCamera;
+   private GameObject mainCamera;
     public override void OnStartClient()
     {
         base.OnStartClient();

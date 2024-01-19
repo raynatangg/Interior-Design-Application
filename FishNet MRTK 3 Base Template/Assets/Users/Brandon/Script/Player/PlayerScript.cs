@@ -59,9 +59,11 @@ public class PlayerScript : NetworkBehaviour {
     [Header("Delete")]
     [SerializeField] PinchTracker pinchTracker;
     [SerializeField] GameObject rayTarget;
-    SpawnedObjectScript deleteObj;
+    [SerializeField]SpawnedObjectScript deleteObj;
     [SerializeField] LayerMask deleteLayer;
     [SerializeField] GameObject deleteHighlight;
+
+    [SerializeField] bool isDeleteSignalSent = false;
     #endregion
 
     public override void OnStartClient() {
@@ -70,7 +72,7 @@ public class PlayerScript : NetworkBehaviour {
             GetComponent<PlayerScript>().enabled = false;
             return;
         }
-        //DissonanceComms = GameObject.Find("DissonanceSetup").GetComponent<DissonanceComms>();
+        DissonanceComms = GameObject.Find("DissonanceSetup").GetComponent<DissonanceComms>();
 
         ServerBroadCasting.Instance.onClientReceiveSpawnObjApproval += TurnOffLoadingPanel;
         ServerBroadCasting.Instance.onClientReceiveDeletedSpawnObjApproval += DeleteSpawnedObj;
@@ -107,7 +109,10 @@ public class PlayerScript : NetworkBehaviour {
     void Update() {
         GetRayTarget();
         Delete();
-        //StealOwner();
+        StealOwner();
+        if (deleteObj == null) {
+            isDeleteSignalSent = false;
+        }
     }
 
     #region Mic Control AKA Dissonance
@@ -148,7 +153,7 @@ public class PlayerScript : NetworkBehaviour {
     public void OnOffPanel(GameObject panel, bool? wantFixPosition = false, bool? needRotate = false) {
         panel.SetActive(!panel.activeSelf);
         if (wantFixPosition == true) {
-            Vector3 desiredPosition = Camera.main.transform.position + Camera.main.transform.forward * 1;
+            Vector3 desiredPosition = Camera.main.transform.position + Camera.main.transform.forward * 0.5f;
             panel.transform.position = desiredPosition;
             if (needRotate == true) {
                 Vector3 directionToCamera = Camera.main.transform.position - panel.transform.position;
@@ -194,14 +199,18 @@ public class PlayerScript : NetworkBehaviour {
 
     #region Delete Object
     private void Delete() {
-        if (currentState == TypeOfState.Deleting) {
-            
+        if (currentState == TypeOfState.Deleting && !isDeleteSignalSent) {
             if (pinchTracker != null && (pinchTracker.leftHandTriggerStatus || pinchTracker.rightHandTriggerStatus)) {
                 if (rayTarget != null) {
                     Collider[] item = Physics.OverlapSphere(rayTarget.transform.position, 0.01f, deleteLayer);
                     foreach(Collider collider in item) {
                         deleteObj = collider.gameObject.GetComponent<SpawnedObjectScript>();
-                        ServerBroadCasting.Instance.OnClientSpawnObjectDelete_Request(deleteObj.objData.obj, deleteObj.objData.name);
+                        if (deleteObj) {
+                            deleteObj.isReceivedDeleteOrder = true;
+                            deleteObj.GetComponent<ObjectManipulator>().enabled = false;
+                            //ServerBroadCasting.Instance.OnClientSpawnObjectDelete_Request(deleteObj.objData.obj, deleteObj.objData.name);
+                            isDeleteSignalSent = true;
+                        }
                     }
                 }
             }
@@ -209,16 +218,20 @@ public class PlayerScript : NetworkBehaviour {
     }
 
     private void DeleteSpawnedObj(SpawnDeleteData_BC spawnData_BC) {
-        if(deleteObj) ServerRPC_DespawnItem(deleteObj.gameObject);
+        if (deleteObj) { 
+            ServerRPC_DespawnItem(deleteObj.gameObject); 
+        };
     }
 
     [ServerRpc(RequireOwnership = false)]
     private void ServerRPC_DespawnItem(GameObject _itemToDespawn) {
+        //isDeleteSignalSent = false;
+        //deleteObj = null;
         ServerManager.Despawn(_itemToDespawn);
     }
 
-    public GameObject GetRayTarget() {
-           if (pinchTracker.leftHandGotPinchData) {
+    private void GetRayTarget() {
+        if (pinchTracker.leftHandGotPinchData) {
             if (leftHandFarPoint.activeSelf == false) {
                 rayTarget = leftHandClosePoint;
             } else {
@@ -231,12 +244,11 @@ public class PlayerScript : NetworkBehaviour {
                 rayTarget = rightHandFarPoint;
             }
         }
-        return rayTarget;
     }
     #endregion
 
     #region StealOwnership
-    public void StealOwner()
+    private void StealOwner()
     {
         if (!base.IsOwner)
             return;
@@ -244,7 +256,6 @@ public class PlayerScript : NetworkBehaviour {
         {
             if (rayTarget != null)
             {
-                Debug.Log("I hitted something");
                 Collider[] item = Physics.OverlapSphere(rayTarget.transform.position, 0.01f, deleteLayer);
                 foreach (Collider collider in item)
                 {
@@ -253,8 +264,6 @@ public class PlayerScript : NetworkBehaviour {
                     {
                         ServerRequestOwnership(nob);
                     }
-                    // deleteObj = collider.gameObject.GetComponent<SpawnedObjectScript>();
-                    //ServerBroadCasting.Instance.OnClientSpawnObjectDelete_Request(deleteObj.objData.obj, deleteObj.objData.name);
                 }
             }
         }
@@ -263,7 +272,6 @@ public class PlayerScript : NetworkBehaviour {
     [ServerRpc]
     private void ServerRequestOwnership(NetworkObject nob)
     {
-        Debug.Log("Received req for ownership[ " + nob.gameObject.name);
         nob.GiveOwnership(base.Owner);
     }
     #endregion

@@ -1,29 +1,28 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class snapCollider : MonoBehaviour
 {
     [SerializeField]
-    private Rigidbody rb;
-
-    public ObjectType obj;
-
+    private Rigidbody rb;//to freeze the rotations
+    public ObjectType obj;//which of the 3 type
     [SerializeField]
-    //private Outline outline;
     private Material outline;
-
-
-
-
-    private bool offCol = false;
-
-
     public AllRenderers allRenderers;
 
 
-    //[SerializeField]
-    //private Object obj;
+    public bool offCol = false;
+    public bool notTouched = true;
+
+    bool isCollided = false;
+
+    bool isPinned = true;
+
+    public GameObject UnpinBtn;
+    public GameObject ColorPanel;
+
 
     private void Awake()
     {
@@ -33,7 +32,18 @@ public class snapCollider : MonoBehaviour
     }
     private void Start()
     {
-        outline.SetFloat("_Scale", 0.0f);
+        Color outlineColor = outline.GetColor("_OutlineColor");
+        outlineColor = Color.red;
+        outlineColor.a = 0.4f;
+        outline.SetColor("_OutlineColor", outlineColor);
+       // outline.SetColor("_OutlineColor", Color.red);
+        //outline.SetFloat("_Scale", 0.0f);
+        //Color tempColor =
+        //  outline.SetFloat("_Alpha", 0.0f);
+        //  outline.SetFloat("_OutlineColor", );
+
+        //tempColor.a = .4f;
+        //outline.color = tempColor;
     }
 
     void OnTriggerEnter(Collider other)
@@ -46,9 +56,53 @@ public class snapCollider : MonoBehaviour
                 if (obj == ObjectType.Ceiling)
                 {
                     
+                   if(!isCollided)
+                    {
+                        if(isPinned)
+                        {
+                            Color outlineColor = outline.GetColor("_OutlineColor");
+                            outlineColor = Color.green;
+                            outlineColor.a = 0.4f;
+                            outline.SetColor("_OutlineColor", outlineColor);
+                            isCollided = true;
+
+                            
+                        }
+                        
+                    }
+                        
+
+                    //Color outlineColor = outline.GetColor("_OutlineColor");
+                    //outlineColor.a = 0.4f;
+                    //outline.SetColor("_OutlineColor", outlineColor);
+                    //outline.SetColor("_OutlineColor", Color.green);
+
+
+
+                    
+
+                   if(isPinned)
                     rb.constraints = RigidbodyConstraints.FreezePositionY | RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
-                   outline.color = Color.green;
-                    offCol = true;
+
+
+                    UnpinBtn.SetActive(true);
+
+                    //change text to pinned
+
+
+
+                    //when unpin - unfreeze them back + isCollided = true
+
+
+                    //outline.SetColor("_OutlineColor", Color.green);
+                    //outline.color = Color.green;
+                    //              offCol = true;
+                    //             notTouched = false;
+
+                    //Color outlineColor = outline.GetColor("_OutlineColor");
+                    //outlineColor.a = 0.4f;
+                    //outline.SetColor("_OutlineColor", outlineColor);
+
                 }
                 break;
             case "Floor":
@@ -57,8 +111,14 @@ public class snapCollider : MonoBehaviour
                 {
                     
                     rb.constraints = RigidbodyConstraints.FreezePositionY | RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
-                    outline.color = Color.green;
+                    //outline.color = Color.green;
+                    outline.SetColor("_OutlineColor", Color.green);
                     offCol = true;
+                    notTouched = false;
+
+                    Color outlineColor = outline.GetColor("_OutlineColor");
+                    outlineColor.a = 0.4f;
+                    outline.SetColor("_OutlineColor", outlineColor);
                 }
 
                 break;
@@ -68,8 +128,14 @@ public class snapCollider : MonoBehaviour
                 {
                     
                     rb.constraints = RigidbodyConstraints.FreezePositionZ | RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
-                    outline.color = Color.green;
+                    outline.SetColor("_OutlineColor", Color.green);
+                    //outline.color = Color.green;
                     offCol = true;
+                    notTouched = false;
+
+                    Color outlineColor = outline.GetColor("_OutlineColor");
+                    outlineColor.a = 0.4f;
+                    outline.SetColor("_OutlineColor", outlineColor);
                 }
 
                 break;
@@ -79,8 +145,14 @@ public class snapCollider : MonoBehaviour
                 {
                     
                     rb.constraints = RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
-                    outline.color = Color.green;
+                    outline.SetColor("_OutlineColor", Color.green);
+                //    outline.color = Color.green;
                     offCol = true;
+                    notTouched = false;
+
+                    Color outlineColor = outline.GetColor("_OutlineColor");
+                    outlineColor.a = 0.4f;
+                    outline.SetColor("_OutlineColor", outlineColor);
                 }
 
                 break;
@@ -102,31 +174,141 @@ public class snapCollider : MonoBehaviour
 
 
     void OnTriggerExit(Collider other)
-        {
-        
-        outline.color = Color.red;
-        //outline.SetFloat("_Scale", 1.01f);
-        offCol = false;
+        {//unpin
+
+        //////    //check need condition checking
+        //////    Color outlineColor = outline.GetColor("_OutlineColor");
+        //////    outlineColor.a = 0.4f;
+        //////    outline.SetColor("_OutlineColor", outlineColor);
+        //////    outline.SetColor("_OutlineColor", Color.red);
+
+        //////    offCol = false;
+
+        //////notTouched = true;
+
+        ////outline.color = Color.red;
+        //outline.SetColor("_OutlineColor", Color.red);
+        //    //outline.SetFloat("_Scale", 1.01f);
+        //    offCol = false;
+
+
+        UnpinBtn.SetActive(false);
+
     }
 
     public void ManipulationEnded()
     {
-        if(offCol)
+        ////////if(offCol)
+        ////////{
+        ////////    Debug.Log("worked");
+        ////////     Color outlineColor = outline.GetColor("_OutlineColor");
+        ////////    outlineColor.a = 0f;
+        ////////    outline.SetColor("_OutlineColor", outlineColor);
+        ////////    //Color currentColor = outline.color; 
+        ////////    //currentColor.a = 0;
+        ////////    //outline.color = currentColor;
+        ////////    ////outline.color.a = 0f;
+        ////////    //outline.SetFloat("_Scale", 0.0f);
+
+        ////////              offCol=false;
+        ////////}
+        ////////if (notTouched)
+        ////////{
+        ////////    Color outlineColor = outline.GetColor("_OutlineColor");
+        ////////    outlineColor.a = 0.4f;
+        ////////    outline.SetColor("_OutlineColor", outlineColor);
+        ////////    outline.SetColor("_OutlineColor", Color.red);
+        ////////}
+
+        //Color outlineColor = outline.GetColor("_OutlineColor");
+        //outlineColor.a = 0.4f;
+        //outline.SetColor("_OutlineColor", outlineColor);
+
+        //outline.SetFloat("_Scale", 0f);
+        if (isCollided)
         {
-            //Color currentColor = outline.color; 
-            //currentColor.a = 0;
-            //outline.color = currentColor;
-            ////outline.color.a = 0f;
-            //outline.SetFloat("_Scale", 0.0f);
+            Color outlineColor = outline.GetColor("_OutlineColor");
+            outlineColor.a = 0.0f;
+            outline.SetColor("_OutlineColor", outlineColor);
         }
-        outline.SetFloat("_Scale", 0f);
+        else
+        {
+            Color outlineColor = outline.GetColor("_OutlineColor");
+            outlineColor = Color.red;
+            outlineColor.a = 0.4f;
+            outline.SetColor("_OutlineColor", outlineColor);
+        }
 
+        //outline.SetColor("_OutlineColor", Color.red);
 
+        if(!isPinned)
+        isPinned = true;
     }
 
     public void OnManipulationStarted()
     {
-        outline.SetFloat("_Scale", 1.005f);
+        bool clicked = false;
+        if (isCollided)
+        {
+            if (isPinned)
+            {
+                //clicked = true;
+                if (!clicked)
+                {
+                    ColorPanel.SetActive(true);
+                    clicked = true;
+                }
+                else
+                {
+                    ColorPanel.SetActive(false);
+                    clicked = false;
+                }
+            }
+        }
+        
+
+        //if (isPinned)
+        //{
+        //    ColorPanel.SetActive(false);
+        //}
+            
+        //////if(notTouched)
+        //////{
+        //////    Color outlineColor = outline.GetColor("_OutlineColor");
+        //////    outlineColor.a = 0.4f;
+        //////    outline.SetColor("_OutlineColor", outlineColor);
+        //////    outline.SetColor("_OutlineColor", Color.red);
+        //////}
+        //////if (offCol)
+        //////{
+        //////    outline.SetColor("_OutlineColor", Color.green);
+        //////    Color outlineColor = outline.GetColor("_OutlineColor");
+        //////    outlineColor.a = 0.4f;
+        //////    outline.SetColor("_OutlineColor", outlineColor);
+        //////}
+        //    Color outlineColor = outline.GetColor("_OutlineColor");
+        //    outlineColor.a = 1f;
+        //    outline.SetColor("_OutlineColor", outlineColor);
+
+        //Color outlineColor = outline.GetColor("_OutlineColor");
+        //outlineColor.a = 0.4f;
+        //outline.SetColor("_OutlineColor", outlineColor);
+        //outline.SetColor("_OutlineColor", Color.red);
+        Color outlineColor = outline.GetColor("_OutlineColor");
+        if (isCollided)
+        {
+           // Color outlineColor = outline.GetColor("_OutlineColor");
+            outlineColor = Color.green;
+            outlineColor.a = 0.4f;
+            outline.SetColor("_OutlineColor", outlineColor);
+            return;
+        }
+
+       // Color outlineColor = outline.GetColor("_OutlineColor");
+        outlineColor = Color.red;
+        outlineColor.a = 0.4f;
+        outline.SetColor("_OutlineColor", outlineColor);
+
     }
 
 
@@ -148,5 +330,20 @@ public class snapCollider : MonoBehaviour
         // Optionally, adjust the rotation as needed
         // For example, you might want to align the object's forward vector with the ceiling normal
         transform.forward = ceilingNormal;
+    }
+
+
+    public void UnPin()
+    {
+        isCollided = false;
+        isPinned = false;
+        rb.constraints = RigidbodyConstraints.None;
+        rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
+        //rb.constraints = RigidbodyConstraints.FreezePositionY | RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
+
+        ColorPanel.SetActive(false);
+
+
+        //when unpin - unfreeze them back + isCollided = true
     }
 }
