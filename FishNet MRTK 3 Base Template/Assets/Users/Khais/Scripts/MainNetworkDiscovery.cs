@@ -5,12 +5,14 @@ using System.Net;
 using UnityEngine;
 using System.Collections.Generic;
 using FishNet;
+using FishNet.Managing;
 
 public class MainNetworkDiscovery : Singleton<MainNetworkDiscovery>
 {
     public bool isServer;
     [SerializeField]
     public NetworkDiscovery networkDiscovery;
+    public NetworkManager networkManager;
 
     private Vector2 _serversListScrollVector;
     private readonly List<IPEndPoint> _endPoints = new List<IPEndPoint>();
@@ -85,22 +87,22 @@ public class MainNetworkDiscovery : Singleton<MainNetworkDiscovery>
             //Server joins its own session as client
             // InstanceFinder.ClientManager.StartConnection();
 
-            StartAdvertisingServer();
+           // StartAdvertisingServer();
         }
         else if (args.ConnectionState == LocalConnectionState.Stopping)
         {
-            StopAdvertisingServer();
+           // StopAdvertisingServer();
         }
     }
 
     private void StartServer()
     {
-        InstanceFinder.ServerManager.StartConnection();
+        networkManager.ServerManager.StartConnection();
     }
 
     private void StopServer()
     {
-        InstanceFinder.ServerManager.StopConnection(true);
+        networkManager.ServerManager.StopConnection(true);
     }
 
     private void OnApplicationQuit()

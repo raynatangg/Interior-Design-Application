@@ -9,6 +9,7 @@ using TMPro;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
+using FishNet.Managing;
 
 public class LoginMenuController : MonoBehaviour
 {
@@ -24,7 +25,7 @@ public class LoginMenuController : MonoBehaviour
     [SerializeField] private PressableButton _submitUsername;
 
     public Action<string> OnNameChanged;
-
+    public NetworkManager networkManager;
     private void Start()
     {
         _submitIPAddress.OnClicked.AddListener(ConnectToServer);
@@ -59,7 +60,7 @@ public class LoginMenuController : MonoBehaviour
             Debug.Log("Correct pattern ip address");
             //APIConnection.Instance.OnLogin(_inputFieldIPAddress.text);
             ushort port = ushort.Parse("30000");
-            InstanceFinder.ClientManager.StartConnection(_inputFieldIPAddress.text, port);
+            networkManager.ClientManager.StartConnection(_inputFieldIPAddress.text, port);
             _IPAddressCanvas.gameObject.SetActive(false);
             _UsernameCanvas.gameObject.SetActive(true);
                 
