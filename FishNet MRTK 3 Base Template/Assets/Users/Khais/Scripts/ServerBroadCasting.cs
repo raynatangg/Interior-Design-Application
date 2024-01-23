@@ -18,10 +18,12 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting> 
     public delegate void OnClientReceiveSpawnObjApproval(SpawnData_BC spawnData_BC);
     public delegate void OnClientReceiveDeletedSpawnObjApproval(SpawnDeleteData_BC spawnData_BC);
     public delegate void OnClientReceiveCurData();
+    public delegate void OnReceiveDefaultData();
 
     public OnClientReceiveDeletedSpawnObjApproval onClientReceiveDeletedSpawnObjApproval;
     public OnClientReceiveSpawnObjApproval onClientReceiveSpawnObjApproval;
     public OnClientReceiveCurData onClientReceiveCurData;
+    public OnReceiveDefaultData onReceiveDefaultData;
     private void OnEnable() {
         InstanceFinder.ClientManager.RegisterBroadcast<ServerDefaultDataSetting_BC>(OnReceiveServerSettingBroadcast);
         InstanceFinder.ServerManager.RegisterBroadcast<ServerDefaultDataSetting_BC>(OnReceiveClientServerSetting);
@@ -91,6 +93,7 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting> 
             result = System.IO.File.ReadAllText(filePath);
         }
         DefaultServerDataSetting = JsonHelper.Instance.ServerDataSettingFromJSon(result);
+        //onReceiveDefaultData();
         //CurServerDataSetting = DefaultServerDataSetting;
         SetDefaultValue();
         InstanceFinder.TransportManager.Transport.SetMaximumClients(CurServerDataSetting.playerJoinLimit);
@@ -109,6 +112,7 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting> 
             wallPhotoFrameLimit = DefaultServerDataSetting.wallPhotoFrameLimit,
             coachJoinLimit = DefaultServerDataSetting.coachJoinLimit
         };
+        onReceiveDefaultData();
     }
     /// <summary>
     /// On BroadCast
@@ -228,7 +232,7 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting> 
         setting.wallPhotoFrameLimit = setting_BC.wallPhotoFrameLimit;
         setting.coachJoinLimit = setting_BC.coachJoinLimit;
         CurServerDataSetting = setting;
-        //onClientReceiveCurData();
+        onClientReceiveCurData();
         // Inventory.instance.ShowSplittedList();
     }
 

@@ -1,5 +1,6 @@
 using FishNet.Broadcast;
 using FishNet.Connection;
+using System;
 using UnityEngine;
 
 /// <summary>
@@ -80,3 +81,19 @@ public enum SpawnObjIndex
     ceilingLamp,
     wallPhotoFrame
 }
+
+[Serializable]
+public class PlayerInfoClass
+{
+    public int playerID;
+    public PlayerType playerType;
+    public int playerPos;
+}
+[Serializable]
+public enum PlayerType
+{
+    empty,
+    player,
+    coach
+}
+

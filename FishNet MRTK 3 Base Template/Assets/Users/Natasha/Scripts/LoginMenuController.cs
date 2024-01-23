@@ -35,7 +35,7 @@ public class LoginMenuController : MonoBehaviour
     /// <summary>
     /// Submit IP Address
     /// </summary>
-    private void ConnectToServer()
+    public void ConnectToServer()
     {
         NullChecker nullChecker = new NullChecker();
         if (nullChecker.CheckEmptyText(_inputFieldIPAddress))
@@ -58,7 +58,8 @@ public class LoginMenuController : MonoBehaviour
         {
             Debug.Log("Correct pattern ip address");
             //APIConnection.Instance.OnLogin(_inputFieldIPAddress.text);
-            InstanceFinder.ClientManager.StartConnection(_inputFieldIPAddress.text);
+            ushort port = ushort.Parse("30000");
+            InstanceFinder.ClientManager.StartConnection(_inputFieldIPAddress.text, port);
             _IPAddressCanvas.gameObject.SetActive(false);
             _UsernameCanvas.gameObject.SetActive(true);
                 

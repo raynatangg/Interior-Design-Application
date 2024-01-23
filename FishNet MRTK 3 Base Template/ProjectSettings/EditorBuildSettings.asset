@@ -11,6 +11,9 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Users/Hari/Hariharan/Scene/test.unity
     guid: 6a84c9b09f6a6e140b9855b09211ead1
+  - enabled: 0
+    path: Assets/Scenes/Main Game Scene 1.unity
+    guid: 9c3f52d09c66aed4bba88bdfa5f5fb96
   m_configObjects:
     com.unity.xr.arfoundation.simulation_settings: {fileID: 11400000, guid: fe6f4c576e9dac84ba53b591cb04977e, type: 2}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 5087f78993dbd00479228672a9330d6d, type: 2}

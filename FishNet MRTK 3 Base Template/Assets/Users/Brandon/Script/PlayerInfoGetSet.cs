@@ -1,0 +1,62 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using FishNet.Component.Spawning;
+using FishNet.Object;
+using FishNet.Connection;
+using FishNet.Transporting;
+using FishNet.Managing;
+using Unity.VisualScripting;
+using FishNet.CustomFishNet;
+
+public class PlayerInfoGetSet : MonoBehaviour
+{
+    public List<PlayerInfoClass> playerList = new List<PlayerInfoClass>();
+    public List<PlayerInfoClass> coachList = new List<PlayerInfoClass>();
+
+    [SerializeField] PlayerSpawner playerSpawner;
+    [SerializeField] NetworkManager networkManager;
+
+    private void Start() {
+        ServerBroadCasting.Instance.onReceiveDefaultData += DefineListLength;
+
+        playerSpawner.OnSpawned += UpdatePlayerList;
+
+        // networkManager.TransportManager.Transport.OnRemoteConnectionState += WhenPlayerDisconnected;
+        FishnetInfoGetter.Instance.onConnected += WhenPlayerDisconnected;
+    }
+
+    private void UpdatePlayerList(NetworkObject obj) {
+        PlayerScript playerScript = obj.GetComponent<PlayerScript>();
+        foreach (PlayerInfoClass player in playerList) {
+            if(player.playerType == PlayerType.empty) {
+                player.playerID = obj.OwnerId;
+#if UNITY_WEBGL
+                player.playerType = PlayerType.coach;
+#elif UNITY_EDITOR || UNITY_WSA
+                player.playerType = PlayerType.player;
+#endif
+                playerScript.SetPlayerInfo(player);
+                break;
+            }
+        }
+    }
+
+    private void DefineListLength() {
+        for(int i = 0; i < ServerBroadCasting.Instance.DefaultServerDataSetting.playerJoinLimit; i++) {
+            playerList.Add(new PlayerInfoClass() {
+                playerID = -1,
+                playerType = PlayerType.empty,
+                playerPos = i
+            });
+        }
+    }
+
+    private void WhenPlayerDisconnected(RemoteConnectionStateArgs args) {
+        if (args.ConnectionState == RemoteConnectionState.Stopped) {
+            PlayerInfoClass playerInfo = playerList.Find(x => x.playerID == args.ConnectionId);
+            playerInfo.playerID = -1;
+            playerInfo.playerType = PlayerType.empty;
+        }
+    }
+}
