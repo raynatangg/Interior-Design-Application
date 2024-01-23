@@ -38982,6 +38982,11 @@ MonoBehaviour:
     m_Bits: 1024
   deleteHighlight: {fileID: 4484947272527815204}
   isDeleteSignalSent: 0
+  quitButton: {fileID: 3664763187751685311}
+  myPlayerInfoClass:
+    playerID: 0
+    playerType: 0
+    playerPos: 0
   DissonanceComms: {fileID: 0}
 --- !u!114 &1706972632114179232
 MonoBehaviour:
@@ -39014,7 +39019,6 @@ MonoBehaviour:
   _componentIndexCache: 4
   _addedNetworkObject: {fileID: 8171959207383885181}
   _networkObjectCache: {fileID: 8171959207383885181}
-  mainCamera_Rig: {fileID: 0}
 --- !u!1 &7550008681973387811
 GameObject:
   m_ObjectHideFlags: 0

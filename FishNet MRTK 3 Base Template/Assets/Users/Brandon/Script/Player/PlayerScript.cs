@@ -66,12 +66,40 @@ public class PlayerScript : NetworkBehaviour {
     [SerializeField] bool isDeleteSignalSent = false;
     #endregion
 
+    [SerializeField] PressableButton quitButton;
+
+    #region Khais Function
+    public PlayerInfoClass myPlayerInfoClass;
+
+    public void InitPlayerInfo()
+    {
+        myPlayerInfoClass.playerID = -1;
+        myPlayerInfoClass.playerType = PlayerType.empty;
+        myPlayerInfoClass.playerPos = -1;
+    }
+    public void SetPlayerInfo(PlayerInfoClass playerInfoClass)
+    {
+        myPlayerInfoClass.playerID = playerInfoClass.playerID;
+        myPlayerInfoClass.playerType = playerInfoClass.playerType;
+        myPlayerInfoClass.playerPos = playerInfoClass.playerPos;
+    }
+    public PlayerInfoClass GetPlayerInfo()
+    {
+        return myPlayerInfoClass;
+    }
+    public int GetPlayerID()
+    {
+        return base.Owner.ClientId;
+    }
+    #endregion
+
     public override void OnStartClient() {
         base.OnStartClient();
         if (!IsOwner) {
             GetComponent<PlayerScript>().enabled = false;
             return;
         }
+        InitPlayerInfo();
         DissonanceComms = GameObject.Find("DissonanceSetup").GetComponent<DissonanceComms>();
 
         ServerBroadCasting.Instance.onClientReceiveSpawnObjApproval += TurnOffLoadingPanel;
@@ -86,6 +114,7 @@ public class PlayerScript : NetworkBehaviour {
         handMenu.OnLastHandLost.AddListener(delegate { OnOffPanel(handMenuContent); });
         inventoryButtonOnHandMenu.OnClicked.AddListener(delegate { OnOffPanel(inventoryPanel.inventoryContent, true, true); });
         colorPalateButtonOnHandMenu.OnClicked.AddListener(delegate { OnOffPanel(colorPalateContentPanel, true, true); });
+        quitButton.OnClicked.AddListener(delegate { NetworkManager.ClientManager.StopConnection(); });
 
         GameObject rightHand = GameObject.Find("MRTK RightHand Controller");
         GameObject rightHandIndexTipPokeInteractor = rightHand.transform.Find("IndexTip PokeInteractor").gameObject;
@@ -264,6 +293,8 @@ public class PlayerScript : NetworkBehaviour {
                     {
                         ServerRequestOwnership(nob);
                     }
+                    // deleteObj = collider.gameObject.GetComponent<SpawnedObjectScript>();
+                    //ServerBroadCasting.Instance.OnClientSpawnObjectDelete_Request(deleteObj.objData.obj, deleteObj.objData.name);
                 }
             }
         }
