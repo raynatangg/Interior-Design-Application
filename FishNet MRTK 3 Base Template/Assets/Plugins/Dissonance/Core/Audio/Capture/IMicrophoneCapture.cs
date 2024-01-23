@@ -31,10 +31,12 @@ namespace Dissonance.Audio.Capture
         /// <returns>Format of captured data, null if capture did not start</returns>
         [CanBeNull] WaveFormat StartCapture([CanBeNull] string name);
 
+#if !UNITY_WEBGL
         /// <summary>
         /// Stop capturing microphone samples, discard any buffered data
         /// </summary>
         void StopCapture();
+#endif
 
         /// <summary>
         /// Subscribe a handler to raw PCM data from the microphone

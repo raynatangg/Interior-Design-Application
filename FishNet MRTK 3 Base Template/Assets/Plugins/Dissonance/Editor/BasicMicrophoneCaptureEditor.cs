@@ -11,8 +11,10 @@ namespace Dissonance.Editor
         {
             base.OnInspectorGUI();
 
+#if !UNITY_WEBGL
             var capture = (BasicMicrophoneCapture)target;
             DrawMicSelectorGui(capture);
+#endif
         }
     }
 }

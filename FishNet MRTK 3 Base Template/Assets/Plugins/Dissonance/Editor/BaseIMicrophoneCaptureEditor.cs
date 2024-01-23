@@ -52,9 +52,11 @@ namespace Dissonance.Editor
             GUILayout.Label(_logo);
 
             var capture = (T)target;
+#if !UNITY_WEBGL
             DrawAmplitudeGui();
+#endif
         }
-
+#if !UNITY_WEBGL
         private void DrawAmplitudeGui()
         {
             var comms = FindComms();
@@ -64,7 +66,7 @@ namespace Dissonance.Editor
                 _micMeter.DrawInspectorGui(player == null ? 0 : player.Amplitude, player == null);
             }
         }
-
+        
         protected void DrawMicSelectorGui([NotNull] T capture)
         {
             var comms = FindComms();
@@ -123,5 +125,6 @@ namespace Dissonance.Editor
                 );
             }
         }
+#endif
     }
 }
