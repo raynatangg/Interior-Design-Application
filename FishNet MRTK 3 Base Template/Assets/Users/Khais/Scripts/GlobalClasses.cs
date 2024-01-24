@@ -1,6 +1,7 @@
 using FishNet.Broadcast;
 using FishNet.Connection;
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -43,6 +44,11 @@ public struct SpawnDeleteData_BC : IBroadcast
     public SpawnObjIndex spawnObjIndex;
     public bool isDeleteable;
     public string objName;
+}
+
+public struct PlayerList_BC : IBroadcast
+{
+    public List<PlayerInfoClass> playerList;
 }
 /// <summary>
 /// Classes

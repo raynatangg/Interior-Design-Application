@@ -9,7 +9,7 @@ using FishNet.Managing;
 using Unity.VisualScripting;
 using FishNet.CustomFishNet;
 
-public class PlayerInfoGetSet : MonoBehaviour
+public class PlayerInfoGetSet : Singleton<PlayerInfoGetSet>
 {
     public List<PlayerInfoClass> playerList = new List<PlayerInfoClass>();
     public List<PlayerInfoClass> coachList = new List<PlayerInfoClass>();
@@ -37,6 +37,7 @@ public class PlayerInfoGetSet : MonoBehaviour
                 player.playerType = PlayerType.player;
 #endif
                 playerScript.SetPlayerInfo(player);
+                ServerBroadCasting.Instance.ServerBroadCastPlayerList(playerList);
                 break;
             }
         }
@@ -55,8 +56,13 @@ public class PlayerInfoGetSet : MonoBehaviour
     private void WhenPlayerDisconnected(RemoteConnectionStateArgs args) {
         if (args.ConnectionState == RemoteConnectionState.Stopped) {
             PlayerInfoClass playerInfo = playerList.Find(x => x.playerID == args.ConnectionId);
-            playerInfo.playerID = -1;
-            playerInfo.playerType = PlayerType.empty;
+            if (playerInfo != null) 
+            {
+                playerInfo.playerID = -1;
+                playerInfo.playerType = PlayerType.empty;
+                ServerBroadCasting.Instance.ServerBroadCastPlayerList(playerList);
+            }
+            
         }
     }
 }

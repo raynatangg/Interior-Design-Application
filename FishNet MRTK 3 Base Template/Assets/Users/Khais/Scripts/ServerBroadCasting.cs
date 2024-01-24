@@ -19,11 +19,13 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting> 
     public delegate void OnClientReceiveDeletedSpawnObjApproval(SpawnDeleteData_BC spawnData_BC);
     public delegate void OnClientReceiveCurData();
     public delegate void OnReceiveDefaultData();
+    public delegate void OnUpdatePlayerList(List<PlayerInfoClass> playerList);
 
     public OnClientReceiveDeletedSpawnObjApproval onClientReceiveDeletedSpawnObjApproval;
     public OnClientReceiveSpawnObjApproval onClientReceiveSpawnObjApproval;
     public OnClientReceiveCurData onClientReceiveCurData;
     public OnReceiveDefaultData onReceiveDefaultData;
+    public OnUpdatePlayerList onUpdatePlayerList;
     private void OnEnable() {
         InstanceFinder.ClientManager.RegisterBroadcast<ServerDefaultDataSetting_BC>(OnReceiveServerSettingBroadcast);
         InstanceFinder.ServerManager.RegisterBroadcast<ServerDefaultDataSetting_BC>(OnReceiveClientServerSetting);
@@ -37,6 +39,9 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting> 
         InstanceFinder.ServerManager.RegisterBroadcast<SpawnDeleteData_BC>(OnReceiveClientSpawnObjectDeleteRequest);
         InstanceFinder.ClientManager.RegisterBroadcast<SpawnDeleteData_BC>(OnReceiveServerSpawnDeleteResponse);
 
+       // InstanceFinder.ServerManager.RegisterBroadcast<PlayerList_BC>();
+        InstanceFinder.ClientManager.RegisterBroadcast<PlayerList_BC>(OnReceivePlayerListBroadCast);
+
     }
 
     private void OnDisable() {
@@ -48,6 +53,9 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting> 
 
         InstanceFinder.ServerManager.UnregisterBroadcast<SpawnDeleteData_BC>(OnReceiveClientSpawnObjectDeleteRequest);
         InstanceFinder.ClientManager.UnregisterBroadcast<SpawnDeleteData_BC>(OnReceiveServerSpawnDeleteResponse);
+
+       // InstanceFinder.ServerManager.UnregisterBroadcast<PlayerList_BC>();
+        InstanceFinder.ClientManager.UnregisterBroadcast<PlayerList_BC>(OnReceivePlayerListBroadCast);
 
     }
 
@@ -146,6 +154,13 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting> 
         });
     }
 
+    public void ServerBroadCastPlayerList(List<PlayerInfoClass> _playerList)  // server BroadCast the player list
+    {
+        InstanceFinder.ServerManager.Broadcast(new PlayerList_BC() { 
+            playerList = _playerList
+        });
+    }
+
     private void OnClientDefaultSetting_Request()// client request Default Setting
     {
         InstanceFinder.ClientManager.Broadcast(new ServerDefaultDataSetting_BC());
@@ -234,6 +249,11 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting> 
         CurServerDataSetting = setting;
         onClientReceiveCurData();
         // Inventory.instance.ShowSplittedList();
+    }
+
+    private void OnReceivePlayerListBroadCast(PlayerList_BC playerList)
+    {
+        onUpdatePlayerList(playerList.playerList);
     }
 
     private void OnReceiveClientServerSetting(NetworkConnection networkConnection, ServerDefaultDataSetting_BC setting_BC)//Receive Client BroadCast for Setting
