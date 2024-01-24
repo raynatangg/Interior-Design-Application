@@ -62,13 +62,18 @@ public class LoginMenuController : MonoBehaviour
             ushort port = ushort.Parse("30000");
             networkManager.ClientManager.StartConnection(_inputFieldIPAddress.text, port);
             _IPAddressCanvas.gameObject.SetActive(false);
-            _UsernameCanvas.gameObject.SetActive(true);
+
+            if (Application.platform == RuntimePlatform.WSAPlayerARM)
+            {
+                _UsernameCanvas.gameObject.SetActive(true);
+            }
+            
                 
 
         }
         else
         {
-            //check if subnetmask
+            // Check if subnetmask
             Debug.Log("please enter the correct ip address");
             OnErrorMessage();
             return;

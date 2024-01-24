@@ -27,7 +27,6 @@ public enum TypeOfState {
 
 public class PlayerScript : NetworkBehaviour {
     public TypeOfState currentState;
-
     #region Hands
     GameObject leftHandClosePoint, leftHandFarPoint, rightHandClosePoint, rightHandFarPoint;
     #region Hand Menu Variables
@@ -37,7 +36,6 @@ public class PlayerScript : NetworkBehaviour {
     [Space(0.5f)]
     #endregion
     #endregion
-
     #region Inventory Variables
     [Header("Inventory")]
     [SerializeField] PressableButton inventoryButtonOnHandMenu;
@@ -46,7 +44,6 @@ public class PlayerScript : NetworkBehaviour {
     [SerializeField] Inventory inventoryPanel;
     [Space(0.5f)]
     #endregion
-
     #region Color Palate Variables
     [Header("Color Palate")]
     [SerializeField] PressableButton colorPalateButtonOnHandMenu;
@@ -54,7 +51,6 @@ public class PlayerScript : NetworkBehaviour {
     [SerializeField] GameObject colorPalateHighlight;
     [Space(0.5f)]
     #endregion
-
     #region Delete Variables
     [Header("Delete")]
     [SerializeField] PinchTracker pinchTracker;
@@ -65,9 +61,7 @@ public class PlayerScript : NetworkBehaviour {
 
     [SerializeField] bool isDeleteSignalSent = false;
     #endregion
-
     [SerializeField] PressableButton quitButton;
-
     #region Khais Function
     public PlayerInfoClass myPlayerInfoClass;
 
@@ -143,7 +137,6 @@ public class PlayerScript : NetworkBehaviour {
             isDeleteSignalSent = false;
         }
     }
-
     #region Mic Control AKA Dissonance
     [SerializeField] DissonanceComms DissonanceComms;
 
@@ -151,7 +144,6 @@ public class PlayerScript : NetworkBehaviour {
         DissonanceComms.IsMuted = isMuted;
     }
     #endregion
-
     #region Panel Activation
     public void SwitchMode(int state) {
         if ((int)currentState == state) {
@@ -194,7 +186,6 @@ public class PlayerScript : NetworkBehaviour {
     }
 
     #endregion
-
     #region Spawn
     private void SpawnObject() {
         inventoryPanel.ActivationButtons(false);
@@ -225,7 +216,6 @@ public class PlayerScript : NetworkBehaviour {
         }
     }
     #endregion
-
     #region Delete Object
     private void Delete() {
         if (currentState == TypeOfState.Deleting && !isDeleteSignalSent) {
@@ -237,7 +227,6 @@ public class PlayerScript : NetworkBehaviour {
                         if (deleteObj) {
                             deleteObj.isReceivedDeleteOrder = true;
                             deleteObj.GetComponent<ObjectManipulator>().enabled = false;
-                            //ServerBroadCasting.Instance.OnClientSpawnObjectDelete_Request(deleteObj.objData.obj, deleteObj.objData.name);
                             isDeleteSignalSent = true;
                         }
                     }
@@ -254,8 +243,6 @@ public class PlayerScript : NetworkBehaviour {
 
     [ServerRpc(RequireOwnership = false)]
     private void ServerRPC_DespawnItem(GameObject _itemToDespawn) {
-        //isDeleteSignalSent = false;
-        //deleteObj = null;
         ServerManager.Despawn(_itemToDespawn);
     }
 
@@ -275,7 +262,6 @@ public class PlayerScript : NetworkBehaviour {
         }
     }
     #endregion
-
     #region StealOwnership
     private void StealOwner()
     {
@@ -293,8 +279,6 @@ public class PlayerScript : NetworkBehaviour {
                     {
                         ServerRequestOwnership(nob);
                     }
-                    // deleteObj = collider.gameObject.GetComponent<SpawnedObjectScript>();
-                    //ServerBroadCasting.Instance.OnClientSpawnObjectDelete_Request(deleteObj.objData.obj, deleteObj.objData.name);
                 }
             }
         }
