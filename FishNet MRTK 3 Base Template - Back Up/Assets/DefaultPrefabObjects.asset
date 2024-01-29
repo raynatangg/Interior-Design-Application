@@ -13,16 +13,15 @@ MonoBehaviour:
   m_Name: DefaultPrefabObjects
   m_EditorClassIdentifier: 
   _prefabs:
-  - {fileID: 7737562828243347195, guid: a37d5bf2487a38646842b3b9cf6cbc9d, type: 3}
   - {fileID: 8171959207383885181, guid: ed08f071d2ea8654b95a2eb354026fef, type: 3}
   - {fileID: 7226517497643220927, guid: 7a7815bbefbb2f142bb54e0d0b1b0352, type: 3}
   - {fileID: 7066879633558523165, guid: 3119cf1dd58ebbb44a2acaf4f50d9567, type: 3}
   - {fileID: -4818217689606082798, guid: 062f59ada0393144ba8fa666a85eff56, type: 3}
   - {fileID: 983118811452939331, guid: d6a1dd3dc16a69c49adc40567df7012c, type: 3}
   - {fileID: 957712697147922433, guid: 1bfb4263a0fda8941b5877308690a44a, type: 3}
-  - {fileID: -962839657176576745, guid: cbbfee88349e4a547b204c8fcfd9655d, type: 3}
-  - {fileID: -6253899991867005132, guid: d59c0e8ee4b553f4ca8817a928d0a84f, type: 3}
-  - {fileID: -1587052684676286789, guid: 64e52fb7bc6e71b49888266fc1ea2c7b, type: 3}
-  - {fileID: 8390023685714281602, guid: 1e8e33bf03d3ab6428df6769b5991d2c, type: 3}
-  - {fileID: 6394094404531840124, guid: e2145f14d92e27b47854c89b888979ba, type: 3}
-  - {fileID: -1640416287993870065, guid: 78a74b0fac49e5e40b251ec5a3b4979f, type: 3}
+  - {fileID: 7971398491396050715, guid: cbbfee88349e4a547b204c8fcfd9655d, type: 3}
+  - {fileID: 7971398491396050715, guid: d59c0e8ee4b553f4ca8817a928d0a84f, type: 3}
+  - {fileID: 7971398491396050715, guid: 64e52fb7bc6e71b49888266fc1ea2c7b, type: 3}
+  - {fileID: 7971398491396050715, guid: 1e8e33bf03d3ab6428df6769b5991d2c, type: 3}
+  - {fileID: 7971398491396050715, guid: e2145f14d92e27b47854c89b888979ba, type: 3}
+  - {fileID: 7971398491396050715, guid: 78a74b0fac49e5e40b251ec5a3b4979f, type: 3}
