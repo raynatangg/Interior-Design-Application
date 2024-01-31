@@ -1276,6 +1276,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1554853451844222770, guid: dfd81a89f19e1d242bd5660cc5c4d75c, type: 3}
+      propertyPath: maxDistance
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1554853451844222770, guid: dfd81a89f19e1d242bd5660cc5c4d75c, type: 3}
+      propertyPath: defaultDistance
+      value: 0.35
+      objectReference: {fileID: 0}
     - target: {fileID: 1946305501071251876, guid: dfd81a89f19e1d242bd5660cc5c4d75c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
