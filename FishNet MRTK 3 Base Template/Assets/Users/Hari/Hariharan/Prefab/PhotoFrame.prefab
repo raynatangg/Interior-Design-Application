@@ -22620,8 +22620,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5038104258917309793}
-  - component: {fileID: -1587052684676286789}
-  - component: {fileID: -3724056617856204256}
   - component: {fileID: 8678587876032339659}
   - component: {fileID: 4726275328912199225}
   - component: {fileID: 6293767981789206711}
@@ -22637,6 +22635,7 @@ GameObject:
   - component: {fileID: -4959841622134212615}
   - component: {fileID: -949654115042983217}
   - component: {fileID: -6871225692812128710}
+  - component: {fileID: -2326937437154491517}
   m_Layer: 10
   m_Name: PhotoFrame
   m_TagString: Untagged
@@ -22661,87 +22660,6 @@ Transform:
   - {fileID: 6758945200116051821}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &-1587052684676286789
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5403665782514254324}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26b716c41e9b56b4baafaf13a523ba2e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  <IsNested>k__BackingField: 0
-  <ComponentIndex>k__BackingField: 0
-  <PredictedSpawn>k__BackingField: {fileID: 0}
-  _networkBehaviours:
-  - {fileID: 1027084821319912742}
-  - {fileID: -3724056617856204256}
-  - {fileID: -949654115042983217}
-  - {fileID: -6871225692812128710}
-  <ParentNetworkObject>k__BackingField: {fileID: 0}
-  <ChildNetworkObjects>k__BackingField: []
-  SerializedTransformProperties:
-    Position: {x: 0, y: 0, z: 0}
-    Rotation: {x: 0, y: 0, z: 0, w: 0}
-    LocalScale: {x: 0, y: 0, z: 0}
-  _isNetworked: 1
-  _isGlobal: 0
-  _initializeOrder: 0
-  _defaultDespawnType: 0
-  NetworkObserver: {fileID: 0}
-  <PrefabId>k__BackingField: 1
-  <SpawnableCollectionId>k__BackingField: 0
-  _scenePathHash: 0
-  <SceneId>k__BackingField: 0
-  <AssetPathHash>k__BackingField: 3670535470074106847
---- !u!114 &-3724056617856204256
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5403665782514254324}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a2836e36774ca1c4bbbee976e17b649c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _componentIndexCache: 1
-  _addedNetworkObject: {fileID: -1587052684676286789}
-  _networkObjectCache: {fileID: -1587052684676286789}
-  _componentConfiguration: 0
-  _synchronizeParent: 0
-  _packing:
-    Position: 1
-    Rotation: 1
-    Scale: 0
-  _interpolation: 2
-  _extrapolation: 2
-  _enableTeleport: 0
-  _teleportThreshold: 1
-  _scaleThreshold: 1
-  _clientAuthoritative: 1
-  _sendToOwner: 1
-  _enableNetworkLod: 1
-  _interval: 1
-  _synchronizePosition: 1
-  _positionSnapping:
-    X: 0
-    Y: 0
-    Z: 0
-  _synchronizeRotation: 1
-  _rotationSnapping:
-    X: 0
-    Y: 0
-    Z: 0
-  _synchronizeScale: 1
-  _scaleSnapping:
-    X: 0
-    Y: 0
-    Z: 0
 --- !u!114 &8678587876032339659
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23224,8 +23142,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _componentIndexCache: 0
-  _addedNetworkObject: {fileID: -1587052684676286789}
-  _networkObjectCache: {fileID: -1587052684676286789}
+  _addedNetworkObject: {fileID: 0}
+  _networkObjectCache: {fileID: 0}
   ntObj: {fileID: 0}
   meshRenderers: []
   newColor: {r: 0, g: 0, b: 0, a: 0}
@@ -23254,10 +23172,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76e597667e403f54aa16ed5592affc32, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _componentIndexCache: 1
+  _addedNetworkObject: {fileID: 0}
+  _networkObjectCache: {fileID: 0}
   rb: {fileID: 2759670920986083391}
   obj: 2
   outline: {fileID: 2100000, guid: 0b45cb60978465242bc9a45dee5392c4, type: 2}
   allRenderers: {fileID: 0}
+  offCol: 0
+  notTouched: 1
+  UnpinBtn: {fileID: 0}
+  ColorPanel: {fileID: 0}
 --- !u!114 &-4959841622134212615
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23270,7 +23195,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 202c7a8ba080c3448ab1e42bd72f0428, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _componentIndexCache: 2
+  _addedNetworkObject: {fileID: 0}
+  _networkObjectCache: {fileID: 0}
   objData: {fileID: 11400000, guid: eca1d64ea141f0046bc183489be6bbae, type: 2}
+  isReceivedDeleteOrder: 0
 --- !u!114 &-949654115042983217
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23283,9 +23212,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 363ead5b8687b3c479e1d871ec50031b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _componentIndexCache: 2
-  _addedNetworkObject: {fileID: -1587052684676286789}
-  _networkObjectCache: {fileID: -1587052684676286789}
+  _componentIndexCache: 3
+  _addedNetworkObject: {fileID: 0}
+  _networkObjectCache: {fileID: 0}
   nameInput: {fileID: 2842376404364299310}
 --- !u!114 &-6871225692812128710
 MonoBehaviour:
@@ -23299,10 +23228,55 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c897d0750d4baf34cabd3218f067ec85, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _componentIndexCache: 3
-  _addedNetworkObject: {fileID: -1587052684676286789}
-  _networkObjectCache: {fileID: -1587052684676286789}
+  _componentIndexCache: 4
+  _addedNetworkObject: {fileID: 0}
+  _networkObjectCache: {fileID: 0}
   tagText: {fileID: 2842376404364299310}
+--- !u!114 &-2326937437154491517
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5403665782514254324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2836e36774ca1c4bbbee976e17b649c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _componentIndexCache: 5
+  _addedNetworkObject: {fileID: 0}
+  _networkObjectCache: {fileID: 0}
+  _componentConfiguration: 0
+  _synchronizeParent: 0
+  _packing:
+    Position: 1
+    Rotation: 1
+    Scale: 0
+  _interpolation: 2
+  _extrapolation: 2
+  _enableTeleport: 0
+  _teleportThreshold: 1
+  _scaleThreshold: 1
+  _clientAuthoritative: 1
+  _sendToOwner: 1
+  _enableNetworkLod: 1
+  _interval: 1
+  _synchronizePosition: 1
+  _positionSnapping:
+    X: 0
+    Y: 0
+    Z: 0
+  _synchronizeRotation: 1
+  _rotationSnapping:
+    X: 0
+    Y: 0
+    Z: 0
+  _synchronizeScale: 1
+  _scaleSnapping:
+    X: 0
+    Y: 0
+    Z: 0
 --- !u!1 &5426663637929390304
 GameObject:
   m_ObjectHideFlags: 0

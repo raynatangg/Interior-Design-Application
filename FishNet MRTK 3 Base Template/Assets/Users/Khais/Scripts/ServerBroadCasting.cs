@@ -253,7 +253,7 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting> 
 
     private void OnReceivePlayerListBroadCast(PlayerList_BC playerList)
     {
-        onUpdatePlayerList(playerList.playerList);
+        //onUpdatePlayerList(playerList.playerList);
     }
 
     private void OnReceiveClientServerSetting(NetworkConnection networkConnection, ServerDefaultDataSetting_BC setting_BC)//Receive Client BroadCast for Setting
