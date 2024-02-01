@@ -4,6 +4,7 @@ using UnityEngine;
 using FishNet.Connection;
 using System.IO;
 using FishNet;
+using System;
 
 public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting> {
     //[SyncVar]
@@ -20,6 +21,7 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting> 
     public delegate void OnClientReceiveCurData();
     public delegate void OnReceiveDefaultData();
     public delegate void OnUpdatePlayerList(List<PlayerInfoClass> playerList);
+
 
     public OnClientReceiveDeletedSpawnObjApproval onClientReceiveDeletedSpawnObjApproval;
     public OnClientReceiveSpawnObjApproval onClientReceiveSpawnObjApproval;
@@ -39,7 +41,7 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting> 
         InstanceFinder.ServerManager.RegisterBroadcast<SpawnDeleteData_BC>(OnReceiveClientSpawnObjectDeleteRequest);
         InstanceFinder.ClientManager.RegisterBroadcast<SpawnDeleteData_BC>(OnReceiveServerSpawnDeleteResponse);
 
-       // InstanceFinder.ServerManager.RegisterBroadcast<PlayerList_BC>();
+        InstanceFinder.ServerManager.RegisterBroadcast<PlayerList_BC>(OnClientReceivePlayerListBroadCastRequest);
         InstanceFinder.ClientManager.RegisterBroadcast<PlayerList_BC>(OnReceivePlayerListBroadCast);
 
     }
@@ -54,7 +56,7 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting> 
         InstanceFinder.ServerManager.UnregisterBroadcast<SpawnDeleteData_BC>(OnReceiveClientSpawnObjectDeleteRequest);
         InstanceFinder.ClientManager.UnregisterBroadcast<SpawnDeleteData_BC>(OnReceiveServerSpawnDeleteResponse);
 
-       // InstanceFinder.ServerManager.UnregisterBroadcast<PlayerList_BC>();
+        InstanceFinder.ServerManager.UnregisterBroadcast<PlayerList_BC>(OnClientReceivePlayerListBroadCastRequest);
         InstanceFinder.ClientManager.UnregisterBroadcast<PlayerList_BC>(OnReceivePlayerListBroadCast);
 
     }
@@ -216,6 +218,14 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting> 
 
         });
     }
+
+    public void ClientBroadCastPlayerListRequest()  // client BroadCast the player list rquest
+    {
+        InstanceFinder.ClientManager.Broadcast(new PlayerList_BC()
+        {
+            playerList = new List<PlayerInfoClass>()
+        }) ;
+    }
     //---------------------------------------------------------------------------------------------------------------------------//
     /// <summary>
     /// On Receive BroadCast
@@ -268,6 +278,11 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting> 
     /// <summary>
     /// spawn and delete object , on receive
     /// </summary>
+    /// 
+    private void OnClientReceivePlayerListBroadCastRequest(NetworkConnection networkConnection, PlayerList_BC playerList)
+    {
+        ServerBroadCastPlayerList(PlayerInfoGetSet.Instance.playerList);
+    }
     private void OnReceiveClientSpawnRequest(NetworkConnection networkConnection, SpawnData_BC spawnData_BC)//Receive Client spawn request
     {
         OnClientSpawnRequest_CallBack(networkConnection, spawnData_BC);

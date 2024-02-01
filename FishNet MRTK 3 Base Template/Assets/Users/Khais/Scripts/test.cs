@@ -6,10 +6,12 @@ using UnityEngine;
 
 public class test : MonoBehaviour
 {
+
     // Start is called before the first frame update
     public List<PlayerInfoClass> playerList = new List<PlayerInfoClass>();
     void Start()
     {
+
         ServerBroadCasting.Instance.onUpdatePlayerList += Myfunction;
     }
 
