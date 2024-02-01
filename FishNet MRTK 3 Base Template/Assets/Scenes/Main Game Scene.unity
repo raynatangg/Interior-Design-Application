@@ -1255,11 +1255,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1554853451844222770, guid: dfd81a89f19e1d242bd5660cc5c4d75c, type: 3}
       propertyPath: maxDistance
-      value: 0.4
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 1554853451844222770, guid: dfd81a89f19e1d242bd5660cc5c4d75c, type: 3}
       propertyPath: defaultDistance
-      value: 0.35
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 1946305501071251876, guid: dfd81a89f19e1d242bd5660cc5c4d75c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1812,7 +1812,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6303673609710902381, guid: 001093d35cfb579458a8e59ee118790e, type: 3}
       propertyPath: isServer
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6303673609710902381, guid: 001093d35cfb579458a8e59ee118790e, type: 3}
       propertyPath: networkManager
