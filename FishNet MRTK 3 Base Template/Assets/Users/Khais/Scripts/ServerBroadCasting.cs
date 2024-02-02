@@ -21,6 +21,7 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting> 
     public delegate void OnClientReceiveCurData();
     public delegate void OnReceiveDefaultData();
     public delegate void OnUpdatePlayerList(List<PlayerInfoClass> playerList);
+    public delegate void OnReceiveCientSendPlayerListData(PlayerListSend_BC playerListSend_BC );
 
 
     public OnClientReceiveDeletedSpawnObjApproval onClientReceiveDeletedSpawnObjApproval;
@@ -28,6 +29,7 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting> 
     public OnClientReceiveCurData onClientReceiveCurData;
     public OnReceiveDefaultData onReceiveDefaultData;
     public OnUpdatePlayerList onUpdatePlayerList;
+    public OnReceiveCientSendPlayerListData onReceiveCientSendPlayerListData;
     private void OnEnable() {
         InstanceFinder.ClientManager.RegisterBroadcast<ServerDefaultDataSetting_BC>(OnReceiveServerSettingBroadcast);
         InstanceFinder.ServerManager.RegisterBroadcast<ServerDefaultDataSetting_BC>(OnReceiveClientServerSetting);
@@ -44,7 +46,11 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting> 
         InstanceFinder.ServerManager.RegisterBroadcast<PlayerList_BC>(OnClientReceivePlayerListBroadCastRequest);
         InstanceFinder.ClientManager.RegisterBroadcast<PlayerList_BC>(OnReceivePlayerListBroadCast);
 
+
+        InstanceFinder.ServerManager.RegisterBroadcast<PlayerListSend_BC>(OnClientSendPlayerListBroadCast);
     }
+
+    
 
     private void OnDisable() {
         InstanceFinder.ClientManager.UnregisterBroadcast<ServerDefaultDataSetting_BC>(OnReceiveServerSettingBroadcast);
@@ -168,6 +174,16 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting> 
         InstanceFinder.ClientManager.Broadcast(new ServerDefaultDataSetting_BC());
         InstanceFinder.ClientManager.Broadcast(new ServerCurDataSetting_BC());
     }
+    public void OnClientSendPlayerListData(int id , PlayerType playerType)// client send player list data
+    {
+        Debug.LogWarning("Testing1----------------------");
+        InstanceFinder.ClientManager.Broadcast(new PlayerListSend_BC()
+        {
+            playerID = id,
+            playerType = playerType
+
+        });
+    }
     //---------------------------------------------------------------------------------------------------------------------//
     /// <summary>
     /// Spawn Object and Delete object reuqest
@@ -263,7 +279,7 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting> 
 
     private void OnReceivePlayerListBroadCast(PlayerList_BC playerList)
     {
-        //onUpdatePlayerList(playerList.playerList);
+        onUpdatePlayerList(playerList.playerList);
     }
 
     private void OnReceiveClientServerSetting(NetworkConnection networkConnection, ServerDefaultDataSetting_BC setting_BC)//Receive Client BroadCast for Setting
@@ -309,6 +325,11 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting> 
         SpawnObjIndex objIndex = spawnData_BC.spawnObjIndex;
         onClientReceiveDeletedSpawnObjApproval(spawnData_BC);
 
+    }
+
+    private void OnClientSendPlayerListBroadCast(NetworkConnection arg1, PlayerListSend_BC playerListSend_BC)
+    {
+        onReceiveCientSendPlayerListData(playerListSend_BC);
     }
 
     //------------------------------------------------------------------------------------------------------------------------------------------------------------------//

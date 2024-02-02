@@ -18,7 +18,7 @@ public class CameraSpectateMode : MonoBehaviour
     private float rotX;
     private float rotY;
 
-    private bool isSpectator = true;
+    private bool isSpectator = false;
 
     public Camera mainCamera;
 

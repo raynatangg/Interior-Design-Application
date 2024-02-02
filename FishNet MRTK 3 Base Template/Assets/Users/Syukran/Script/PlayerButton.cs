@@ -21,6 +21,9 @@ public class PlayerButton : Singleton<PlayerButton>
     [SerializeField]
     List<PlayerScript> players = new List<PlayerScript>();
 
+    //[SerializeField]
+    //List<Camera> _cameras = new List<Camera>();
+
     void Start()
     {
         foreach(Button btn in plyerBtnList)
@@ -28,15 +31,18 @@ public class PlayerButton : Singleton<PlayerButton>
             btn.interactable = false;
         }
 
-        ServerBroadCasting.Instance.ClientBroadCastPlayerListRequest();
+       
 
         ServerBroadCasting.Instance.onUpdatePlayerList += AbleButton;
+        ServerBroadCasting.Instance.ClientBroadCastPlayerListRequest();
 
         //foreach (Button btn in plyerBtnList)
         //{
         //    btn.interactable = true;
         //    btn.onClick.AddListener(TestFunction);
         //}
+
+        StartCoroutine(DelayRequestList());
     }
 
     void TestFunction()
@@ -52,17 +58,32 @@ public class PlayerButton : Singleton<PlayerButton>
         }
     }
 
+    IEnumerator DelayRequestList()
+    {
+        yield return new WaitForSeconds(.5f);
+        ServerBroadCasting.Instance.ClientBroadCastPlayerListRequest();
+    }
+
     public void AbleButton(List<PlayerInfoClass> _playerList)
     {
         playerList = _playerList;
         players = GameObject.FindObjectsOfType<PlayerScript>().ToList();
+
+        //_cameras = GameObject.FindObjectsOfType<Camera>().ToList();
         for (int i = 0; i < playerList.Count; i++)
         {
             //plyerBtnList[i].onClick.AddListener(() => OnMyButtonClick(_playerList[i].playerID));
             //plyerBtnList[i].onClick.AddListener(TestFunction);
-            if (playerList[i].playerID != -1)
+            if (playerList[i].playerID != -1&& playerList[i].playerType == PlayerType.player)
             {
                 plyerBtnList[i].interactable = true;
+                foreach(PlayerScript player in players)
+                {
+                    if(playerList[i].playerID == player.GetPlayerID())
+                    {
+                        player.SetPlayerInfo(playerList[i]);
+                    }
+                }
             }
             else
             {
@@ -94,6 +115,30 @@ public class PlayerButton : Singleton<PlayerButton>
         else
         {
             Debug.LogError("Child GameObject not found!");
+        }
+
+        //for (int i = 0; i < playerList.Count; i++)
+        //{
+        //    if (playerList[i].playerID == curID)
+        //    {
+        //        playerList[i].thirdPeronCamera
+        //    }
+        //    else
+        //    {
+        //        plyerBtnList[i].interactable = false;
+        //    }
+        //}
+        for (int i = 0; i < players.Count; i++)
+        {
+            if (players[i].NetworkObject.OwnerId == curID)
+            {
+                players[i].thirdPeronCamera.enabled = true;
+                Debug.Log("No id : " + players[i].myPlayerInfoClass.playerID);
+            }
+            else
+            {
+                players[i].thirdPeronCamera.enabled = false;
+            }
         }
     }
 }

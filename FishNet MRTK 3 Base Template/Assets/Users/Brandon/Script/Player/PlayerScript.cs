@@ -62,6 +62,7 @@ public class PlayerScript : NetworkBehaviour {
     [SerializeField] bool isDeleteSignalSent = false;
     #endregion
     [SerializeField] PressableButton quitButton;
+    public Camera thirdPeronCamera;
     #region Khais Function
     public PlayerInfoClass myPlayerInfoClass;
 
@@ -75,13 +76,35 @@ public class PlayerScript : NetworkBehaviour {
         myPlayerInfoClass.playerType = playerInfoClass.playerType;
         myPlayerInfoClass.playerPos = playerInfoClass.playerPos;
     }
+
+    [SerializeField] bool isSpectator;
+
+    public void LocalSetPlayerInfo()
+    {
+        myPlayerInfoClass.playerID = GetPlayerID();
+        //#if UNITY_EDITOR || UNITY_WSA
+        if (isSpectator)
+        {
+            myPlayerInfoClass.playerType = PlayerType.coach;
+        }
+        else
+        {
+            myPlayerInfoClass.playerType = PlayerType.player;
+        }
+        Debug.LogWarning("Testing----------------------");
+        ServerBroadCasting.Instance.OnClientSendPlayerListData(myPlayerInfoClass.playerID, myPlayerInfoClass.playerType);
+//#elif UNITY_STANDALONE_WIN
+        
+//#endif
+        //myPlayerInfoClass.playerPos = playerInfoClass.playerPos;
+    }
     public PlayerInfoClass GetPlayerInfo() {
         return myPlayerInfoClass;
     }
     public int GetPlayerID() {
         return base.Owner.ClientId;
     }
-    #endregion
+#endregion
 
     public override void OnStartClient() {
         base.OnStartClient();
@@ -89,7 +112,9 @@ public class PlayerScript : NetworkBehaviour {
             GetComponent<PlayerScript>().enabled = false;
             return;
         }
-        InitPlayerInfo();
+        //InitPlayerInfo();
+        LocalSetPlayerInfo();
+
         DissonanceComms = GameObject.Find("DissonanceSetup").GetComponent<DissonanceComms>();
 
         ServerBroadCasting.Instance.onClientReceiveSpawnObjApproval += TurnOffLoadingPanel;
@@ -133,14 +158,14 @@ public class PlayerScript : NetworkBehaviour {
         //    isDeleteSignalSent = false;
         //}
     }
-    #region Mic Control AKA Dissonance
+#region Mic Control AKA Dissonance
     [SerializeField] DissonanceComms DissonanceComms;
 
     public void ToggleMuted(bool isMuted) {
         DissonanceComms.IsMuted = isMuted;
     }
-    #endregion
-    #region Panel Activation
+#endregion
+#region Panel Activation
     public void SwitchMode(int state) {
         if ((int)currentState == state) {
             currentState = TypeOfState.Default;
@@ -181,8 +206,8 @@ public class PlayerScript : NetworkBehaviour {
         }
     }
 
-    #endregion
-    #region Spawn
+#endregion
+#region Spawn
     private void SpawnObject() {
         inventoryPanel.ActivationButtons(false);
         inventoryPanel.ActiveLoadingPanel(true);
@@ -211,8 +236,8 @@ public class PlayerScript : NetworkBehaviour {
             inventoryPanel.errorPanel.SetActive(true);
         }
     }
-    #endregion
-    #region Delete Object
+#endregion
+#region Delete Object
     private void Delete() {
         if (currentState == TypeOfState.Deleting && !isDeleteSignalSent) {
             if (pinchTracker != null && (pinchTracker.leftHandTriggerStatus || pinchTracker.rightHandTriggerStatus)) {
@@ -267,8 +292,8 @@ public class PlayerScript : NetworkBehaviour {
             }
         }
     }
-    #endregion
-    #region StealOwnership
+#endregion
+#region StealOwnership
     private void StealOwner() {
         if (!base.IsOwner)
             return;
@@ -289,5 +314,5 @@ public class PlayerScript : NetworkBehaviour {
     private void ServerRequestOwnership(NetworkObject nob) {
         nob.GiveOwnership(base.Owner);
     }
-    #endregion
+#endregion
 }
