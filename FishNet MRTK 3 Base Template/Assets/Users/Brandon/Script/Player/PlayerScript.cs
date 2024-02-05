@@ -170,7 +170,7 @@ public class PlayerScript : NetworkBehaviour {
     public void OnOffPanel(GameObject panel, bool? wantFixPosition = false, bool? needRotate = false) {
         panel.SetActive(!panel.activeSelf);
         if (wantFixPosition == true) {
-            Vector3 desiredPosition = Camera.main.transform.position + Camera.main.transform.forward * 0.5f;
+            Vector3 desiredPosition = Camera.main.transform.position + Camera.main.transform.forward * 0.75f;
             panel.transform.position = desiredPosition;
             if (needRotate == true) {
                 Vector3 directionToCamera = Camera.main.transform.position - panel.transform.position;
@@ -241,7 +241,7 @@ public class PlayerScript : NetworkBehaviour {
     }
 
     private void DeleteSpawnedObj(SpawnDeleteData_BC spawnData_BC) {
-        if (deleteObj) {
+        if (spawnData_BC.networkConnection.ClientId == OwnerId && deleteObj) {
             ServerRPC_DespawnItem(deleteObj.gameObject);
         };
         StartCoroutine(StartDeleteCountdown());

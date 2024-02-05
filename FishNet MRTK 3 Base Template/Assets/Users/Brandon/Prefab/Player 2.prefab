@@ -2115,7 +2115,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <IsNested>k__BackingField: 1
-  <ComponentIndex>k__BackingField: 3
+  <ComponentIndex>k__BackingField: 4
   <PredictedSpawn>k__BackingField: {fileID: 0}
   _networkBehaviours: []
   <ParentNetworkObject>k__BackingField: {fileID: 8171959207383885181}
@@ -4594,7 +4594,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <IsNested>k__BackingField: 1
-  <ComponentIndex>k__BackingField: 1
+  <ComponentIndex>k__BackingField: 2
   <PredictedSpawn>k__BackingField: {fileID: 0}
   _networkBehaviours:
   - {fileID: 7045608947812395485}
@@ -20403,7 +20403,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <IsNested>k__BackingField: 1
-  <ComponentIndex>k__BackingField: 2
+  <ComponentIndex>k__BackingField: 3
   <PredictedSpawn>k__BackingField: {fileID: 0}
   _networkBehaviours: []
   <ParentNetworkObject>k__BackingField: {fileID: 8171959207383885181}
@@ -38839,9 +38839,9 @@ MonoBehaviour:
   - {fileID: 2175599536576307860}
   - {fileID: 711722579150803555}
   - {fileID: 2194607092729813053}
-  - {fileID: 7904935332804416296}
   <ParentNetworkObject>k__BackingField: {fileID: 0}
   <ChildNetworkObjects>k__BackingField:
+  - {fileID: 2654313237794906910}
   - {fileID: 811482419587169215}
   - {fileID: 7747753825012852650}
   - {fileID: 4969474841736532545}
@@ -48397,9 +48397,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e143a92648da69c42a9afc9168f4814f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _componentIndexCache: 5
+  _componentIndexCache: 0
   _addedNetworkObject: {fileID: 8171959207383885181}
-  _networkObjectCache: {fileID: 8171959207383885181}
+  _networkObjectCache: {fileID: 2654313237794906910}
   cameraTransform: {fileID: 0}
 --- !u!114 &4741965063554198227
 MonoBehaviour:
@@ -48413,9 +48413,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2836e36774ca1c4bbbee976e17b649c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _componentIndexCache: 255
+  _componentIndexCache: 1
   _addedNetworkObject: {fileID: 8171959207383885181}
-  _networkObjectCache: {fileID: 0}
+  _networkObjectCache: {fileID: 2654313237794906910}
   _componentConfiguration: 0
   _synchronizeParent: 1
   _packing:
@@ -48459,10 +48459,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <IsNested>k__BackingField: 1
-  <ComponentIndex>k__BackingField: 0
+  <ComponentIndex>k__BackingField: 1
   <PredictedSpawn>k__BackingField: {fileID: 0}
-  _networkBehaviours: []
-  <ParentNetworkObject>k__BackingField: {fileID: 0}
+  _networkBehaviours:
+  - {fileID: 7904935332804416296}
+  - {fileID: 4741965063554198227}
+  <ParentNetworkObject>k__BackingField: {fileID: 8171959207383885181}
   <ChildNetworkObjects>k__BackingField: []
   SerializedTransformProperties:
     Position: {x: -0, y: -0.368, z: 0}
@@ -48552,7 +48554,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7066879633558523165, guid: 3119cf1dd58ebbb44a2acaf4f50d9567, type: 3}
       propertyPath: <ComponentIndex>k__BackingField
-      value: 4
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 7066879633558523165, guid: 3119cf1dd58ebbb44a2acaf4f50d9567, type: 3}
       propertyPath: <ParentNetworkObject>k__BackingField

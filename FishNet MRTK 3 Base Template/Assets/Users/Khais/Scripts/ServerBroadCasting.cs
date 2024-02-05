@@ -187,16 +187,17 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting> 
         InstanceFinder.ClientManager.Broadcast(new SpawnDeleteData_BC() {
             spawnObjIndex = spawnObjIndex,
             isDeleteable = false,
-            objName = objName
+            objName = objName,
+            networkConnection = null
         });
     }
     private void OnClientSpawnRequest_CallBack(NetworkConnection networkConnection, SpawnData_BC spawnData_BC) //client requested spawn , server Broadcast 
     {
         SwitchSpawnRequestResponse(networkConnection, spawnData_BC);
     }
-    private void OnClientSpawnObjDeleteRequest_CallBack(SpawnDeleteData_BC spawnObjIndex) //client requested spawn obj delete, server Broadcast 
+    private void OnClientSpawnObjDeleteRequest_CallBack(NetworkConnection networkConnection, SpawnDeleteData_BC spawnDeleteData_BC) //client requested spawn obj delete, server Broadcast 
     {
-        SwitchSpawnObjDeleteRequestResponse(spawnObjIndex);
+        SwitchSpawnObjDeleteRequestResponse(networkConnection,spawnDeleteData_BC);
     }
 
     private void OnServerBroadcastSpawnRequest(SpawnData_BC spawnData_BC)//server braodcast spawnable
@@ -290,7 +291,7 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting> 
 
     private void OnReceiveClientSpawnObjectDeleteRequest(NetworkConnection connection, SpawnDeleteData_BC spawnDeleteData_BC)//Receive Client spawn object delete request
     {
-        OnClientSpawnObjDeleteRequest_CallBack(spawnDeleteData_BC);
+        OnClientSpawnObjDeleteRequest_CallBack(connection,spawnDeleteData_BC);
     }
     private void OnReceiveServerSpawnApproval(SpawnData_BC spawnData_BC)//Receive Server Spawn Approval
     {
@@ -369,7 +370,7 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting> 
         OnServerBroadcastSpawnRequest(spawnData_BC);
     }
 
-    private void SwitchSpawnObjDeleteRequestResponse(SpawnDeleteData_BC SpawnDeleteData_BC) {
+    private void SwitchSpawnObjDeleteRequestResponse(NetworkConnection networkConnection, SpawnDeleteData_BC SpawnDeleteData_BC) {
         switch (SpawnDeleteData_BC.spawnObjIndex) {
             case SpawnObjIndex.chair:
             if (CurServerDataSetting.chairLimit < DefaultServerDataSetting.chairLimit) {
@@ -404,6 +405,7 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting> 
             break;
         }
         SpawnDeleteData_BC.isDeleteable = true;
+        SpawnDeleteData_BC.networkConnection = networkConnection;
         ServerBroadCastCurSetting();
         OnServerBroadcastSpawnObjDeleteRequest(SpawnDeleteData_BC);
     }

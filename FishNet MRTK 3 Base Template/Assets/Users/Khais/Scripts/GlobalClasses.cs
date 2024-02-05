@@ -44,6 +44,7 @@ public struct SpawnDeleteData_BC : IBroadcast
     public SpawnObjIndex spawnObjIndex;
     public bool isDeleteable;
     public string objName;
+    public NetworkConnection networkConnection;
 }
 
 public struct PlayerList_BC : IBroadcast
