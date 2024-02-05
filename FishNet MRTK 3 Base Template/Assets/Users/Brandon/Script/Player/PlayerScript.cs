@@ -129,9 +129,6 @@ public class PlayerScript : NetworkBehaviour {
         GetRayTarget();
         Delete();
         StealOwner();
-        //if (deleteObj == null) {
-        //    isDeleteSignalSent = false;
-        //}
     }
     #region Mic Control AKA Dissonance
     [SerializeField] DissonanceComms DissonanceComms;
@@ -170,7 +167,7 @@ public class PlayerScript : NetworkBehaviour {
     public void OnOffPanel(GameObject panel, bool? wantFixPosition = false, bool? needRotate = false) {
         panel.SetActive(!panel.activeSelf);
         if (wantFixPosition == true) {
-            Vector3 desiredPosition = Camera.main.transform.position + Camera.main.transform.forward * 0.75f;
+            Vector3 desiredPosition = Camera.main.transform.position + Camera.main.transform.forward * 0.5f;
             panel.transform.position = desiredPosition;
             if (needRotate == true) {
                 Vector3 directionToCamera = Camera.main.transform.position - panel.transform.position;
@@ -220,11 +217,13 @@ public class PlayerScript : NetworkBehaviour {
                     Collider[] item = Physics.OverlapSphere(rayTarget.transform.position, 0.0001f, deleteLayer);
                     foreach (Collider collider in item) {
                         deleteObj = collider.gameObject.GetComponent<SpawnedObjectScript>();
-                        if (deleteObj && deleteObj.isReceivedDeleteOrder == false) {
-                            deleteObj.isReceivedDeleteOrder = true;
+                        //if (deleteObj && deleteObj.isReceivedDeleteOrder == false) {
+                        if (deleteObj) {
+                            //deleteObj.isReceivedDeleteOrder = true;
+                            deleteObj.ObjectBeingDelete();
                             isDeleteSignalSent = true;
                             //ObjectReceivedDeleteSignal();
-                            ServerBroadCasting.Instance.OnClientSpawnObjectDelete_Request(deleteObj.objData.obj, deleteObj.objData.name);
+                            //ServerBroadCasting.Instance.OnClientSpawnObjectDelete_Request(deleteObj.objData.obj, deleteObj.objData.name);
                             deleteObj.GetComponent<ObjectManipulator>().enabled = false;
                             //StartCoroutine(StartDeleteCountdown());
                             break;
@@ -241,7 +240,7 @@ public class PlayerScript : NetworkBehaviour {
     }
 
     private void DeleteSpawnedObj(SpawnDeleteData_BC spawnData_BC) {
-        if (spawnData_BC.networkConnection.ClientId == OwnerId && deleteObj) {
+        if (deleteObj) {
             ServerRPC_DespawnItem(deleteObj.gameObject);
         };
         StartCoroutine(StartDeleteCountdown());

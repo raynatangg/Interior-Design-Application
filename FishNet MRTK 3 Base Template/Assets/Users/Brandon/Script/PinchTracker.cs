@@ -85,7 +85,8 @@ public class PinchTracker : MonoBehaviour {
                                                         out bool isPinching,
                                                         out float pinchAmount);
 
-        return progressDetectable && isPinching && pinchAmount > PinchTreshold;
+        //return progressDetectable && isPinching && pinchAmount > PinchTreshold;
+        return progressDetectable && isPinching;
     }
 
     private void GetHandPinchData() {
