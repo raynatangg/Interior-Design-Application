@@ -28,24 +28,44 @@ public class PlayerInfoGetSet : Singleton<PlayerInfoGetSet>
 
     private void UpdatePlayerList(NetworkObject obj) {
         PlayerScript playerScript = obj.GetComponent<PlayerScript>();
+#if UNITY_WEBGL
+        foreach (PlayerInfoClass player in coachList)
+        {
+            if (player.playerType == PlayerType.empty)
+            {
+                player.playerID = obj.OwnerId;
+                player.playerType = PlayerType.coach;
+                playerScript.SetPlayerInfo(player);
+                //ServerBroadCasting.Instance.ServerBroadCastPlayerList(coachList);
+                break;
+            }
+        }
+#elif UNITY_EDITOR || UNITY_WSA || UNITY_STANDALONE_WIN
         foreach (PlayerInfoClass player in playerList) {
             if(player.playerType == PlayerType.empty) {
                 player.playerID = obj.OwnerId;
-#if UNITY_WEBGL
-                player.playerType = PlayerType.coach;
-#elif UNITY_EDITOR || UNITY_WSA
                 player.playerType = PlayerType.player;
-#endif
                 playerScript.SetPlayerInfo(player);
                 ServerBroadCasting.Instance.ServerBroadCastPlayerList(playerList);
                 break;
             }
         }
+#endif
     }
 
     private void DefineListLength() {
         for(int i = 0; i < ServerBroadCasting.Instance.DefaultServerDataSetting.playerJoinLimit; i++) {
             playerList.Add(new PlayerInfoClass() {
+                playerID = -1,
+                playerType = PlayerType.empty,
+                playerPos = i
+            });
+        }
+
+        for (int i = 0; i < ServerBroadCasting.Instance.DefaultServerDataSetting.coachJoinLimit; i++)
+        {
+            coachList.Add(new PlayerInfoClass()
+            {
                 playerID = -1,
                 playerType = PlayerType.empty,
                 playerPos = i
@@ -62,7 +82,16 @@ public class PlayerInfoGetSet : Singleton<PlayerInfoGetSet>
                 playerInfo.playerType = PlayerType.empty;
                 ServerBroadCasting.Instance.ServerBroadCastPlayerList(playerList);
             }
-            
+
+            PlayerInfoClass coachInfo = coachList.Find(x => x.playerID == args.ConnectionId);
+            if (coachInfo != null)
+            {
+                coachInfo.playerID = -1;
+                coachInfo.playerType = PlayerType.empty;
+                //ServerBroadCasting.Instance.ServerBroadCastPlayerList(coachList);
+            }
         }
+
+
     }
 }

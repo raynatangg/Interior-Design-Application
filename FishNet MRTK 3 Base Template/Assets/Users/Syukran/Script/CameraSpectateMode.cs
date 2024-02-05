@@ -20,12 +20,19 @@ public class CameraSpectateMode : MonoBehaviour
 
     private bool isSpectator = true;
 
-    public void Start()
+    public Camera mainCamera;
+
+    public void SpectateStart()
     {
         //lock the cursor to the middle of the screen
-        Cursor.lockState = CursorLockMode.Locked;
+#if UNITY_EDITOR
+        mainCamera.gameObject.SetActive(true);
+#endif
+        //Cursor.lockState = CursorLockMode.Locked;
         Debug.Log("We here!");
     }
+
+
 
     void LateUpdate()
     {

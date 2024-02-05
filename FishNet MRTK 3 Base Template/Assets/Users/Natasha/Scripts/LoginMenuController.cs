@@ -19,17 +19,22 @@ public class LoginMenuController : MonoBehaviour
     [SerializeField] private Canvas _wrongIPAddressErrorMessage;
     [SerializeField] private Canvas _IPAddressCanvas;
     [SerializeField] private Canvas _UsernameCanvas;
-        
+
+    [SerializeField] private Canvas _playerButtonPanel;
 
     [SerializeField] private PressableButton _submitIPAddress;
     [SerializeField] private PressableButton _submitUsername;
 
     public Action<string> OnNameChanged;
     public NetworkManager networkManager;
+
+    //[SerializeField] private PlayerButton plButton;
     private void Start()
     {
         _submitIPAddress.OnClicked.AddListener(ConnectToServer);
         _submitUsername.OnClicked.AddListener(SubmitUsername);
+
+        //plButton = new PlayerButton();
             
     }
 
@@ -67,8 +72,13 @@ public class LoginMenuController : MonoBehaviour
             {
                 _UsernameCanvas.gameObject.SetActive(true);
             }
+
+#if UNITY_WEBGL || UNITY_EDITOR
+               //_playerButtonPanel.gameObject.SetActive(true);
+                //plButton.Myfunction();
             
-                
+#endif
+
 
         }
         else
