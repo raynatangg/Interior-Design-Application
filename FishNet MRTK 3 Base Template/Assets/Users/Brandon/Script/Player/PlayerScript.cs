@@ -218,25 +218,25 @@ public class PlayerScript : NetworkBehaviour {
             if (pinchTracker != null && (pinchTracker.leftHandTriggerStatus || pinchTracker.rightHandTriggerStatus)) {
                 if (rayTarget != null) {
                     Collider[] item = Physics.OverlapSphere(rayTarget.transform.position, 0.0001f, deleteLayer);
-                    //foreach(Collider collider in item) {
-                    deleteObj = item[0].gameObject.GetComponent<SpawnedObjectScript>();
-                    if (deleteObj && deleteObj.isReceivedDeleteOrder == false) {
-                        deleteObj.isReceivedDeleteOrder = true;
-                        isDeleteSignalSent = true;
-                        //ObjectReceivedDeleteSignal();
-                        ServerBroadCasting.Instance.OnClientSpawnObjectDelete_Request(deleteObj.objData.obj, deleteObj.objData.name);
-                        deleteObj.GetComponent<ObjectManipulator>().enabled = false;
-                        //StartCoroutine(StartDeleteCountdown());
-                        //break;
+                    foreach (Collider collider in item) {
+                        deleteObj = collider.gameObject.GetComponent<SpawnedObjectScript>();
+                        if (deleteObj && deleteObj.isReceivedDeleteOrder == false) {
+                            deleteObj.isReceivedDeleteOrder = true;
+                            isDeleteSignalSent = true;
+                            //ObjectReceivedDeleteSignal();
+                            ServerBroadCasting.Instance.OnClientSpawnObjectDelete_Request(deleteObj.objData.obj, deleteObj.objData.name);
+                            deleteObj.GetComponent<ObjectManipulator>().enabled = false;
+                            //StartCoroutine(StartDeleteCountdown());
+                            break;
+                        }
                     }
-                    //}
                 }
             }
         }
     }
 
     IEnumerator StartDeleteCountdown() {
-        yield return new WaitForSeconds(5);
+        yield return new WaitForSeconds(1);
         isDeleteSignalSent = false;
     }
 
@@ -244,7 +244,7 @@ public class PlayerScript : NetworkBehaviour {
         if (deleteObj) {
             ServerRPC_DespawnItem(deleteObj.gameObject);
         };
-        isDeleteSignalSent = false;
+        StartCoroutine(StartDeleteCountdown());
     }
 
     [ServerRpc(RequireOwnership = false)]
