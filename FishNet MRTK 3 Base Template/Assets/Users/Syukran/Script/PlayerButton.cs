@@ -34,15 +34,7 @@ public class PlayerButton : Singleton<PlayerButton>
        
 
         ServerBroadCasting.Instance.onUpdatePlayerList += AbleButton;
-        ServerBroadCasting.Instance.ClientBroadCastPlayerListRequest();
-
-        //foreach (Button btn in plyerBtnList)
-        //{
-        //    btn.interactable = true;
-        //    btn.onClick.AddListener(TestFunction);
-        //}
-
-        StartCoroutine(DelayRequestList());
+       
     }
 
     void TestFunction()
@@ -58,9 +50,8 @@ public class PlayerButton : Singleton<PlayerButton>
         }
     }
 
-    IEnumerator DelayRequestList()
+    public void OnCallPlayerListRequest()
     {
-        yield return new WaitForSeconds(.5f);
         ServerBroadCasting.Instance.ClientBroadCastPlayerListRequest();
     }
 
@@ -74,18 +65,27 @@ public class PlayerButton : Singleton<PlayerButton>
         {
             //plyerBtnList[i].onClick.AddListener(() => OnMyButtonClick(_playerList[i].playerID));
             //plyerBtnList[i].onClick.AddListener(TestFunction);
-            if (playerList[i].playerID != -1&& playerList[i].playerType == PlayerType.player)
+            if (playerList[i].playerType == PlayerType.player)
             {
-                plyerBtnList[i].interactable = true;
-                foreach(PlayerScript player in players)
+                if (playerList[i].playerID != -1)
                 {
-                    if(playerList[i].playerID == player.GetPlayerID())
+                    //Debug.Log("Index:" + i + " Active");
+                    plyerBtnList[i].interactable = true;
+                    foreach (PlayerScript player in players)
                     {
-                        player.SetPlayerInfo(playerList[i]);
+                        if (playerList[i].playerID == player.GetPlayerID())
+                        {
+                            player.SetPlayerInfo(playerList[i]);
+                        }
                     }
                 }
+                else
+                {
+                    //Debug.Log("Index:" + i + " DeActive");
+                    plyerBtnList[i].interactable = false;
+                }
             }
-            else
+            else if (playerList[i].playerType == PlayerType.empty)
             {
                 plyerBtnList[i].interactable = false;
             }
