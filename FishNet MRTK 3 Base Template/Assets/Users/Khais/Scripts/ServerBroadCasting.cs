@@ -184,6 +184,7 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting> 
     }
     public void OnClientSpawnObjectDelete_Request(SpawnObjIndex spawnObjIndex, string objName)// client request spawn object delete
     {
+        Debug.LogError("Received Signal From Client");
         InstanceFinder.ClientManager.Broadcast(new SpawnDeleteData_BC() {
             spawnObjIndex = spawnObjIndex,
             isDeleteable = false,
@@ -308,6 +309,7 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting> 
     {
         //current spawn object index from server to delete
         SpawnObjIndex objIndex = spawnData_BC.spawnObjIndex;
+        Debug.LogError("Received Approval Broadcasting To All Client");
         onClientReceiveDeletedSpawnObjApproval(spawnData_BC);
 
     }

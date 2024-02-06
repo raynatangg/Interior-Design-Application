@@ -214,7 +214,7 @@ public class PlayerScript : NetworkBehaviour {
         if (currentState == TypeOfState.Deleting && !isDeleteSignalSent) {
             if (pinchTracker != null && (pinchTracker.leftHandTriggerStatus || pinchTracker.rightHandTriggerStatus)) {
                 if (rayTarget != null) {
-                    Collider[] item = Physics.OverlapSphere(rayTarget.transform.position, 0.0001f, deleteLayer);
+                    Collider[] item = Physics.OverlapSphere(rayTarget.transform.position, 0.01f, deleteLayer);
                     foreach (Collider collider in item) {
                         deleteObj = collider.gameObject.GetComponent<SpawnedObjectScript>();
                         //if (deleteObj && deleteObj.isReceivedDeleteOrder == false) {
@@ -224,7 +224,7 @@ public class PlayerScript : NetworkBehaviour {
                             isDeleteSignalSent = true;
                             //ObjectReceivedDeleteSignal();
                             //ServerBroadCasting.Instance.OnClientSpawnObjectDelete_Request(deleteObj.objData.obj, deleteObj.objData.name);
-                            deleteObj.GetComponent<ObjectManipulator>().enabled = false;
+                            //deleteObj.GetComponent<ObjectManipulator>().enabled = false;
                             //StartCoroutine(StartDeleteCountdown());
                             break;
                         }
@@ -241,6 +241,7 @@ public class PlayerScript : NetworkBehaviour {
 
     private void DeleteSpawnedObj(SpawnDeleteData_BC spawnData_BC) {
         if (deleteObj) {
+            Debug.LogError("Receive Delete Approval");
             ServerRPC_DespawnItem(deleteObj.gameObject);
         };
         StartCoroutine(StartDeleteCountdown());
@@ -248,6 +249,7 @@ public class PlayerScript : NetworkBehaviour {
 
     [ServerRpc(RequireOwnership = false)]
     private void ServerRPC_DespawnItem(GameObject _itemToDespawn) {
+        if (_itemToDespawn == null) return;
         ServerManager.Despawn(_itemToDespawn);
     }
 

@@ -570,6 +570,11 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.05297947, y: 2.9668941, z: 9.968653}
   m_Center: {x: 0.035273075, y: 1.5148432, z: 1.0075049}
+--- !u!1 &544711979 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2558874341882171849, guid: dfd81a89f19e1d242bd5660cc5c4d75c, type: 3}
+  m_PrefabInstance: {fileID: 1568352256}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &688341476
 GameObject:
   m_ObjectHideFlags: 0
@@ -818,8 +823,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f9eb3d299cea044a83b2500c0757c0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _textMeshPro: {fileID: 0}
-  _popupPanel: {fileID: 0}
+  _textMeshPro: {fileID: 1312729698}
+  _popupPanel: {fileID: 544711979}
 --- !u!114 &1094254539
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -850,6 +855,7 @@ MonoBehaviour:
   _wrongIPAddressErrorMessage: {fileID: 1568352257}
   _IPAddressCanvas: {fileID: 1568352264}
   _UsernameCanvas: {fileID: 1568352261}
+  _playerButtonPanel: {fileID: 0}
   _submitIPAddress: {fileID: 1568352262}
   _submitUsername: {fileID: 1568352259}
   networkManager: {fileID: 1732952845}
@@ -1095,6 +1101,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4d7e2f87fefe0ba468719b15288b46e7, type: 3}
+--- !u!114 &1312729698 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6279067773253320866, guid: dfd81a89f19e1d242bd5660cc5c4d75c, type: 3}
+  m_PrefabInstance: {fileID: 1568352256}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1368479544
 GameObject:
   m_ObjectHideFlags: 0
@@ -1544,7 +1561,7 @@ MonoBehaviour:
   _ipv6BindAddress: 
   _port: 30000
   _maximumClients: 4095
-  _clientAddress: 52.139.217.83
+  _clientAddress: 
   _timeout: 15
 --- !u!1 &1743048081
 GameObject:

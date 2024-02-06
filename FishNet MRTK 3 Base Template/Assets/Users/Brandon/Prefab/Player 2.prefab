@@ -868,9 +868,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   messageText: {fileID: 6294574577425820089}
   messages:
-  - Juz A Sec Honey
-  - Hold Up Tight Baby
-  - Damn Son Be Patience
+  - Spawning
+  - Spawning
+  - Spawning
 --- !u!1 &224174607481484438
 GameObject:
   m_ObjectHideFlags: 0
@@ -31147,9 +31147,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   messageText: {fileID: 5057977464726841876}
   messages:
-  - You Dont Have Enuf Mana
-  - You Have No Right To Do That
-  - What U Want
+  - Error
+  - 'Error '
+  - Error
 --- !u!1 &5584272395507366125
 GameObject:
   m_ObjectHideFlags: 0
