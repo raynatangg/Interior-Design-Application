@@ -22731,6 +22731,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 9064501174601059486}
+        m_TargetAssemblyTypeName: SpawnedObjectScript, Assembly-CSharp
+        m_MethodName: ObjectBeingDelete
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_LastSelectExited:
     m_PersistentCalls:
       m_Calls:
@@ -23181,7 +23193,6 @@ MonoBehaviour:
   _addedNetworkObject: {fileID: 6957337029301307342}
   _networkObjectCache: {fileID: 6957337029301307342}
   objData: {fileID: 11400000, guid: fe6606950a97a6f439e1ebab371951fc, type: 2}
-  isReceivedDeleteOrder: 0
 --- !u!114 &1818051310192120682
 MonoBehaviour:
   m_ObjectHideFlags: 0

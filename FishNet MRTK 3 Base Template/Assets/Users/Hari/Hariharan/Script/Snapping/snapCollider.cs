@@ -423,6 +423,7 @@ public class snapCollider : NetworkBehaviour
 
     public void ManipulationEnded()
     {
+        if (PlayerInstance.instance.playerScript.currentState == TypeOfState.Deleting) return;
         if (isCollided)
         {
             //send rpc here of that specific object to hide color
@@ -477,6 +478,8 @@ public class snapCollider : NetworkBehaviour
 
     public void OnManipulationStarted()
     {
+
+        if (PlayerInstance.instance.playerScript.currentState == TypeOfState.Deleting) return;
         bool clicked = false;
         if (isCollided)
         {
