@@ -217,26 +217,11 @@ public class PlayerScript : NetworkBehaviour {
             if (pinchTracker != null && (pinchTracker.leftHandTriggerStatus || pinchTracker.rightHandTriggerStatus)) {
                 if (rayTarget != null) {
                     Collider[] item = Physics.OverlapSphere(rayTarget.transform.position, 0.01f, deleteLayer);
-                    //foreach (Collider collider in item) {
-                    if (item[0] && item[0].gameObject.GetComponent<SpawnedObjectScript>()) {
+                    if (item.Length > 0 && item[0] && item[0].gameObject.GetComponent<SpawnedObjectScript>()) {
                         deleteObj = item[0].gameObject.GetComponent<SpawnedObjectScript>();
-                        //deleteObj.ObjectBeingDelete();
-                        ServerBroadCasting.Instance.OnClientSpawnObjectDelete_Request(deleteObj.objData.obj, deleteObj.objData.name);
-
+                        deleteObj.ObjectBeingDelete();
                         isDeleteSignalSent = true;
                     }
-                    //if (deleteObj && deleteObj.isReceivedDeleteOrder == false) {
-                    //if (deleteObj) {
-                        //deleteObj.isReceivedDeleteOrder = true;
-                        //deleteObj.ObjectBeingDelete();
-                        //isDeleteSignalSent = true;
-                        //ObjectReceivedDeleteSignal();
-                        //ServerBroadCasting.Instance.OnClientSpawnObjectDelete_Request(deleteObj.objData.obj, deleteObj.objData.name);
-                        //deleteObj.GetComponent<ObjectManipulator>().enabled = false;
-                        //StartCoroutine(StartDeleteCountdown());
-                        //break;
-                    //}
-                    //}
                 }
             }
         }

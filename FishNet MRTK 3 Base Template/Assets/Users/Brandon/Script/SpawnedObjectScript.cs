@@ -8,7 +8,7 @@ using UnityEngine;
 public class SpawnedObjectScript : NetworkBehaviour
 {
     public Model_SO objData;
-    //ObjectManipulator objManipulator;
+    ObjectManipulator objManipulator;
 
     //[SyncVar(OnChange = nameof(OnReceiveDeleteOrder))] public bool isReceivedDeleteOrder = false;
 
@@ -17,9 +17,9 @@ public class SpawnedObjectScript : NetworkBehaviour
     //    ServerBroadCasting.Instance.OnClientSpawnObjectDelete_Request(objData.obj, objData.name);
     //}
 
-    //private void Start() {
-    //    objManipulator = gameObject.GetComponent<ObjectManipulator>();
-    //}
+    private void Start() {
+        objManipulator = gameObject.GetComponent<ObjectManipulator>();
+    }
 
     //public void ObjectBeingDelete() {
     //    if(PlayerInstance.instance.playerScript.currentState == TypeOfState.Deleting) {
@@ -30,10 +30,10 @@ public class SpawnedObjectScript : NetworkBehaviour
     //    }
     //}
 
-    //public void ObjectBeingDelete() {
-        //Debug.LogError("Signal Sent");
-        //objManipulator.enabled = false;
+    public void ObjectBeingDelete() {
+        Debug.LogError("Signal Sent");
+        objManipulator.enabled = false;
         //PlayerInstance.instance.deleteObj = this;
-        //ServerBroadCasting.Instance.OnClientSpawnObjectDelete_Request(objData.obj, objData.name);
-    //}
+        ServerBroadCasting.Instance.OnClientSpawnObjectDelete_Request(objData.obj, objData.name);
+    }
 }
