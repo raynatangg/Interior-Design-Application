@@ -3,13 +3,13 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PlayerInstance : NetworkBehaviour
+public class PlayerInstance : MonoBehaviour
 {
     public static PlayerInstance instance;
 
     public PlayerScript playerScript;
 
-    public GameObject deleteObj;
+    //public SpawnedObjectScript deleteObj;
 
     private void Awake() {
         if (instance == null) {
@@ -18,21 +18,21 @@ public class PlayerInstance : NetworkBehaviour
     }
 
     private void Start() {
-        ServerBroadCasting.Instance.onClientReceiveDeletedSpawnObjApproval += DeleteSpawnedObj;
+        //ServerBroadCasting.Instance.onClientReceiveDeletedSpawnObjApproval += DeleteSpawnedObj;
     }
 
-    private void DeleteSpawnedObj(SpawnDeleteData_BC spawnData_BC) {
-        if (deleteObj) {
-            Debug.LogError("Receive Delete Approval");
-            ServerRPC_DespawnItem();
-        };
-    }
+    //private void DeleteSpawnedObj(SpawnDeleteData_BC spawnData_BC) {
+    //    if (deleteObj) {
+    //        Debug.LogError("Receive Delete Approval");
+    //        ServerRPC_DespawnItem();
+    //    };
+    //}
 
-    [ServerRpc(RequireOwnership = false)]
-    private void ServerRPC_DespawnItem() {
+    //[ServerRpc(RequireOwnership = false)]
+    //private void ServerRPC_DespawnItem() {
 
-        Debug.LogError("Deleting");
-        //if (deleteObj == null) return;
-        ServerManager.Despawn(deleteObj);
-    }
+    //    Debug.LogError("Deleting");
+    //    //if (deleteObj == null) return;
+    //    ServerManager.Despawn(deleteObj);
+    //}
 }
