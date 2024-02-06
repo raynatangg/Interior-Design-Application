@@ -231,13 +231,13 @@ public class PlayerScript : NetworkBehaviour {
         isDeleteSignalSent = false;
         if (deleteObj) {
             Debug.LogError("Receive Delete Approval");
-            ServerRPC_DespawnItem(deleteObj.gameObject);
+            DespawnItem(deleteObj.gameObject);
         };
         //    StartCoroutine(StartDeleteCountdown());
     }
 
-    [ServerRpc(RequireOwnership = false)]
-    private void ServerRPC_DespawnItem(GameObject _itemToDespawn) {
+    [ServerRpc]
+    private void DespawnItem(GameObject _itemToDespawn) {
         if (_itemToDespawn == null) return;
         ServerManager.Despawn(_itemToDespawn);
     }
