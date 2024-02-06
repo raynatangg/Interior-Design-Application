@@ -23310,14 +23310,14 @@ MonoBehaviour:
   <ChildNetworkObjects>k__BackingField: []
   SerializedTransformProperties:
     Position: {x: 0, y: 1, z: 0}
-    Rotation: {x: 0, y: 0, z: 0, w: 1}
+    Rotation: {x: 0, y: -0.59881395, z: 0, w: 0.80088824}
     LocalScale: {x: 1, y: 1, z: 1}
   _isNetworked: 1
   _isGlobal: 0
   _initializeOrder: 0
   _defaultDespawnType: 0
   NetworkObserver: {fileID: 0}
-  <PrefabId>k__BackingField: 2
+  <PrefabId>k__BackingField: 3
   <SpawnableCollectionId>k__BackingField: 0
   _scenePathHash: 0
   <SceneId>k__BackingField: 0
@@ -36747,7 +36747,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 64380a01c4944fa41a6cf9ef4d1d51a3, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.045999993
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 64380a01c4944fa41a6cf9ef4d1d51a3, type: 3}
       propertyPath: m_LocalPosition.y
@@ -36755,7 +36755,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 64380a01c4944fa41a6cf9ef4d1d51a3, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.04699999
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 64380a01c4944fa41a6cf9ef4d1d51a3, type: 3}
       propertyPath: m_LocalRotation.w

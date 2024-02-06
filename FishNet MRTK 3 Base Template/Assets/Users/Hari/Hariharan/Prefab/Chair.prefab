@@ -22942,8 +22942,8 @@ MonoBehaviour:
   moveLerpTime: 0.001
   rotateLerpTime: 0.001
   scaleLerpTime: 0.001
-  enableConstraints: 1
-  constraintsManager: {fileID: 4726275328912199225}
+  enableConstraints: 0
+  constraintsManager: {fileID: 4726275328912199225, guid: d59c0e8ee4b553f4ca8817a928d0a84f, type: 3}
   manipulationLogicTypes:
     moveLogicType:
       reference: MixedReality.Toolkit.SpatialManipulation.MoveLogic, MixedReality.Toolkit.SpatialManipulation

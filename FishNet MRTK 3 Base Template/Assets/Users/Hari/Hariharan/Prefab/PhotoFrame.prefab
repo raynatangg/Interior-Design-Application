@@ -22942,8 +22942,8 @@ MonoBehaviour:
   moveLerpTime: 0.001
   rotateLerpTime: 0.001
   scaleLerpTime: 0.001
-  enableConstraints: 1
-  constraintsManager: {fileID: 0}
+  enableConstraints: 0
+  constraintsManager: {fileID: 4726275328912199225, guid: d59c0e8ee4b553f4ca8817a928d0a84f, type: 3}
   manipulationLogicTypes:
     moveLogicType:
       reference: MixedReality.Toolkit.SpatialManipulation.MoveLogic, MixedReality.Toolkit.SpatialManipulation
@@ -23297,7 +23297,7 @@ MonoBehaviour:
   <ChildNetworkObjects>k__BackingField: []
   SerializedTransformProperties:
     Position: {x: 0, y: 1, z: 0}
-    Rotation: {x: 0, y: 0, z: 0, w: 1}
+    Rotation: {x: -0, y: -0.98078537, z: 0, w: -0.19509031}
     LocalScale: {x: 3, y: 3, z: 3}
   _isNetworked: 1
   _isGlobal: 0
@@ -35808,19 +35808,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1514869081122248971, guid: 739a4e7ce04286a4e9e8c9b2de1d6dca, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -1
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1514869081122248971, guid: 739a4e7ce04286a4e9e8c9b2de1d6dca, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1514869081122248971, guid: 739a4e7ce04286a4e9e8c9b2de1d6dca, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.0000032037492
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1514869081122248971, guid: 739a4e7ce04286a4e9e8c9b2de1d6dca, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1514869081122248971, guid: 739a4e7ce04286a4e9e8c9b2de1d6dca, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -35828,7 +35828,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1514869081122248971, guid: 739a4e7ce04286a4e9e8c9b2de1d6dca, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 360
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1514869081122248971, guid: 739a4e7ce04286a4e9e8c9b2de1d6dca, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
