@@ -22637,7 +22637,6 @@ GameObject:
   - component: {fileID: 6590718198294911297}
   - component: {fileID: -4187565834628052152}
   - component: {fileID: 6957337029301307342}
-  - component: {fileID: -6599895945078188160}
   m_Layer: 10
   m_Name: Sofa
   m_TagString: Untagged
@@ -23039,9 +23038,9 @@ Rigidbody:
   m_ImplicitTensor: 1
   m_UseGravity: 0
   m_IsKinematic: 1
-  m_Interpolate: 1
+  m_Interpolate: 0
   m_Constraints: 80
-  m_CollisionDetection: 2
+  m_CollisionDetection: 0
 --- !u!65 &2890242390347731143
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -23057,12 +23056,12 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.9632048, y: 0.36460042, z: 0.3295439}
-  m_Center: {x: -0.003261447, y: 0.20189647, z: 0.009852266}
+  m_Size: {x: 0.9632048, y: 0.4312273, z: 0.3295439}
+  m_Center: {x: -0.003261447, y: 0.16858312, z: 0.009852266}
 --- !u!114 &6675413081568190490
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23293,51 +23292,11 @@ MonoBehaviour:
   _initializeOrder: 0
   _defaultDespawnType: 0
   NetworkObserver: {fileID: 0}
-  <PrefabId>k__BackingField: 7
+  <PrefabId>k__BackingField: 8
   <SpawnableCollectionId>k__BackingField: 0
   _scenePathHash: 0
   <SceneId>k__BackingField: 0
   <AssetPathHash>k__BackingField: 12775415508017238659
---- !u!114 &-6599895945078188160
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5403665782514254324}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f3f2652d4ff14543be4d1ece28036a0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  boundsVisualsPrefab: {fileID: 5671351296789090341, guid: 7b542306e34a62f4c9a822fcb19b7d99, type: 3}
-  boundsCalculationMethod: 0
-  includeInactiveObjects: 0
-  overrideBounds: 0
-  boundsOverride: {fileID: 0}
-  flattenMode: 1
-  boundsPadding: 0.01
-  interactable: {fileID: 0}
-  toggleHandlesOnClick: 1
-  dragToggleThreshold: 0.02
-  target: {fileID: 0}
-  handlesActive: 0
-  enabledHandles: 0
-  rotateAnchor: 0
-  scaleAnchor: 0
-  scaleBehavior: 0
-  smoothingActive: 1
-  rotateLerpTime: 0.00001
-  scaleLerpTime: 0.00001
-  translateLerpTime: 0.00001
-  enableConstraints: 1
-  constraintsManager: {fileID: 0}
-  manipulationStarted:
-    m_PersistentCalls:
-      m_Calls: []
-  manipulationEnded:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1 &5426663637929390304
 GameObject:
   m_ObjectHideFlags: 0
