@@ -306,13 +306,16 @@ public class snapCollider : NetworkBehaviour
 
     private void Awake()
     {
-        allRenderers = GetComponent<AllRenderers>();
-        outline = allRenderers.newOutline;
-        networkObject = GetComponent<NetworkObject>();
+        
 
     }
     private void Start()
     {
+        allRenderers = GetComponent<AllRenderers>();
+        outline = allRenderers.newOutline;
+        networkObject = GetComponent<NetworkObject>();
+
+
         Color outlineColor = outline.GetColor("_OutlineColor");
         outlineColor = Color.red;
         outlineColor.a = 0.4f;
@@ -335,7 +338,7 @@ public class snapCollider : NetworkBehaviour
                         }
                         else
                         {
-                            rb.constraints = RigidbodyConstraints.FreezePositionY | RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationY | RigidbodyConstraints.FreezeRotationZ;
+                            rb.constraints = RigidbodyConstraints.FreezePositionY | RigidbodyConstraints.FreezeRotationX   | RigidbodyConstraints.FreezeRotationZ;
                         }
                     }
                     UnpinBtn.SetActive(true);
@@ -353,7 +356,7 @@ public class snapCollider : NetworkBehaviour
                         }
                         else
                         {
-                            rb.constraints = RigidbodyConstraints.FreezePositionY | RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationY | RigidbodyConstraints.FreezeRotationZ;
+                            rb.constraints = RigidbodyConstraints.FreezePositionY | RigidbodyConstraints.FreezeRotationX  | RigidbodyConstraints.FreezeRotationZ;
                         }
                     }
                     UnpinBtn.SetActive(true);
@@ -372,7 +375,7 @@ public class snapCollider : NetworkBehaviour
                         }
                         else
                         {
-                            rb.constraints = RigidbodyConstraints.FreezePositionZ | RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationY | RigidbodyConstraints.FreezeRotationZ;
+                            rb.constraints = RigidbodyConstraints.FreezePositionZ | RigidbodyConstraints.FreezeRotationX  | RigidbodyConstraints.FreezeRotationZ;
                         }
                     }
                     UnpinBtn.SetActive(true);
@@ -391,7 +394,7 @@ public class snapCollider : NetworkBehaviour
                         }
                         else
                         {
-                            rb.constraints = RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationY | RigidbodyConstraints.FreezeRotationZ;
+                            rb.constraints = RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezeRotationX  | RigidbodyConstraints.FreezeRotationZ;
 
                         }
                     }
