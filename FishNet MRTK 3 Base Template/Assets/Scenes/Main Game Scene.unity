@@ -606,7 +606,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 324991603}
-  - {fileID: 1766244422}
   - {fileID: 1595350882}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1467,7 +1466,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1595350882
 Transform:
   m_ObjectHideFlags: 0
@@ -1773,12 +1772,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1766244421}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.6000001, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 688341477}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1766244423
 MonoBehaviour:
@@ -1947,7 +1946,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6303673609710902381, guid: 001093d35cfb579458a8e59ee118790e, type: 3}
       propertyPath: isServer
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6303673609710902381, guid: 001093d35cfb579458a8e59ee118790e, type: 3}
       propertyPath: networkManager
@@ -2314,7 +2313,16 @@ MonoBehaviour:
   _componentIndexCache: 3
   _addedNetworkObject: {fileID: 7226517497288448711}
   _networkObjectCache: {fileID: 7226517497288448711}
-  objs:
+  objsClient:
+  - obj: {fileID: 1368479544}
+    active: 1
+  - obj: {fileID: 1743048081}
+    active: 1
+  - obj: {fileID: 1595350880}
+    active: 1
+  objsServer:
+  - obj: {fileID: 1595350880}
+    active: 1
   - obj: {fileID: 1368479544}
     active: 1
   - obj: {fileID: 1743048081}
@@ -2404,6 +2412,7 @@ SceneRoots:
   - {fileID: 115482552}
   - {fileID: 339589391}
   - {fileID: 1853250591}
+  - {fileID: 1766244422}
   - {fileID: 1113482880043911639}
   - {fileID: 688341477}
   - {fileID: 1094254542}

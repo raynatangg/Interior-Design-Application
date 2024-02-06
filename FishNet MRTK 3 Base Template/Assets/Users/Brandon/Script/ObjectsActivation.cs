@@ -18,20 +18,21 @@ public class ObjClass {
 
 public class ObjectsActivation : NetworkBehaviour {
     [Header("Objects")]
-    [Tooltip("Objects to activate when server/client started")] public ObjClass[] objs;
+    [Tooltip("Objects to activate when client started")] public ObjClass[] objsClient;
+    [Tooltip("Objects to activate when server started")] public ObjClass[] objsServer;
 
     #region Activation when server start/client join
     public override void OnStartServer() {
         base.OnStartServer();
-        ActiveObjs();
+        ActiveObjs(objsServer);
     }
 
     public override void OnStartClient() {
         base.OnStartClient();
-        ActiveObjs();
+        ActiveObjs(objsClient);
     }
 
-    private void ActiveObjs() {
+    private void ActiveObjs(ObjClass[] objs) {
         foreach (ObjClass obj in objs) {
             obj.obj.SetActive(obj.active);
         }
