@@ -8,7 +8,7 @@ public class PlayerInstance : NetworkBehaviour
 {
     public static PlayerInstance instance;
 
-    public PlayerScript playerScript;
+    //public PlayerScript playerScript;
 
     [SyncVar(OnChange =nameof(DeleteObj))] public GameObject deleteObj;
 

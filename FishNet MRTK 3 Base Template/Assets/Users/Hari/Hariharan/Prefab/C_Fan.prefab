@@ -21158,6 +21158,7 @@ GameObject:
   - component: {fileID: 3282783698802679656}
   - component: {fileID: 8689891924444782223}
   - component: {fileID: 6239456420173102571}
+  - component: {fileID: -5454594706756679970}
   m_Layer: 10
   m_Name: C_Fan
   m_TagString: Untagged
@@ -21203,6 +21204,7 @@ MonoBehaviour:
   - {fileID: 3282783698802679656}
   - {fileID: 8689891924444782223}
   - {fileID: 6239456420173102571}
+  - {fileID: 5509058761083572991}
   <ParentNetworkObject>k__BackingField: {fileID: 0}
   <ChildNetworkObjects>k__BackingField: []
   SerializedTransformProperties:
@@ -21216,7 +21218,7 @@ MonoBehaviour:
   NetworkObserver: {fileID: 0}
   <PrefabId>k__BackingField: 3
   <SpawnableCollectionId>k__BackingField: 0
-  _scenePathHash: 3345436369
+  _scenePathHash: 0
   <SceneId>k__BackingField: 0
   <AssetPathHash>k__BackingField: 4107077378023997869
 --- !u!114 &3579412163017344588
@@ -21758,6 +21760,20 @@ MonoBehaviour:
   ntObj: {fileID: 0}
   meshRenderers: []
   newColor: {r: 0, g: 0, b: 0, a: 0}
+--- !u!114 &-5454594706756679970
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4112093541503700471}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58b674df0fde9b14d8b182c5c4402be7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  textMeshProField: {fileID: 315852200783275615}
+  newtext: 
 --- !u!1 &4161127662705732098
 GameObject:
   m_ObjectHideFlags: 0
@@ -25812,8 +25828,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1.6862327, z: 4.229947}
-  m_Center: {x: 0, y: 5.555589, z: -0.24311334}
+  m_Size: {x: 4.1952763, y: 1.6862327, z: 4.229947}
+  m_Center: {x: 0.040669005, y: 5.555589, z: -0.24311328}
 --- !u!54 &5918505175427403788
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -25853,6 +25869,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd43fc97a9d117e488c760600969b8ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _componentIndexCache: 4
+  _addedNetworkObject: {fileID: 6596561190441284032}
+  _networkObjectCache: {fileID: 6596561190441284032}
   rb: {fileID: 7888723134511110681}
   obj: 0
   outline: {fileID: 2100000, guid: e6d3f0f32bbd6f34981071ebd8f05c83, type: 2}

@@ -21934,6 +21934,7 @@ GameObject:
   - component: {fileID: 7122161143576859749}
   - component: {fileID: -3939221122412194101}
   - component: {fileID: 3628193169533414697}
+  - component: {fileID: -5778717712394957342}
   m_Layer: 10
   m_Name: Table
   m_TagString: Untagged
@@ -21991,9 +21992,9 @@ MonoBehaviour:
   _initializeOrder: 0
   _defaultDespawnType: 0
   NetworkObserver: {fileID: 0}
-  <PrefabId>k__BackingField: 11
+  <PrefabId>k__BackingField: 13
   <SpawnableCollectionId>k__BackingField: 0
-  _scenePathHash: 3345436369
+  _scenePathHash: 0
   <SceneId>k__BackingField: 0
   <AssetPathHash>k__BackingField: 17765060868983253793
 --- !u!114 &4111313490584980988
@@ -22521,6 +22522,20 @@ MonoBehaviour:
   _addedNetworkObject: {fileID: 3665813528554418651}
   _networkObjectCache: {fileID: 3665813528554418651}
   tagText: {fileID: 8574710955822113269}
+--- !u!114 &-5778717712394957342
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5403665782514254324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58b674df0fde9b14d8b182c5c4402be7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  textMeshProField: {fileID: 537279982536759607}
+  newtext: 
 --- !u!1 &5426663637929390304
 GameObject:
   m_ObjectHideFlags: 0
@@ -34676,6 +34691,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d4ba24552c5dc52438a24daebf18b488, type: 3}
+--- !u!114 &537279982536759607 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1810163920, guid: d4ba24552c5dc52438a24daebf18b488, type: 3}
+  m_PrefabInstance: {fileID: 537279983004742119}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &7081304788265715245 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7291631689291610058, guid: d4ba24552c5dc52438a24daebf18b488, type: 3}
@@ -34878,8 +34904,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1.6862327, z: 4.229947}
-  m_Center: {x: 0, y: 5.555589, z: -0.24311334}
+  m_Size: {x: 0.45380953, y: 0.32772624, z: 0.76540565}
+  m_Center: {x: -2.1570091, y: 0.0724855, z: -1.769731}
 --- !u!54 &4717834236802969309
 Rigidbody:
   m_ObjectHideFlags: 0

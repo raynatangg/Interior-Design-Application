@@ -21934,6 +21934,7 @@ GameObject:
   - component: {fileID: 7122161143576859749}
   - component: {fileID: 9064501174601059486}
   - component: {fileID: 6590718198294911297}
+  - component: {fileID: -5080433665902639902}
   m_Layer: 10
   m_Name: Sofa
   m_TagString: Untagged
@@ -21991,9 +21992,9 @@ MonoBehaviour:
   _initializeOrder: 0
   _defaultDespawnType: 0
   NetworkObserver: {fileID: 0}
-  <PrefabId>k__BackingField: 10
+  <PrefabId>k__BackingField: 8
   <SpawnableCollectionId>k__BackingField: 0
-  _scenePathHash: 3345436369
+  _scenePathHash: 0
   <SceneId>k__BackingField: 0
   <AssetPathHash>k__BackingField: 12775415508017238659
 --- !u!114 &-4187565834628052152
@@ -22521,6 +22522,20 @@ MonoBehaviour:
   _addedNetworkObject: {fileID: 6957337029301307342}
   _networkObjectCache: {fileID: 6957337029301307342}
   tagText: {fileID: 5033466432132241591}
+--- !u!114 &-5080433665902639902
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5403665782514254324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58b674df0fde9b14d8b182c5c4402be7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  textMeshProField: {fileID: 3770010347889303669}
+  newtext: 
 --- !u!1 &5426663637929390304
 GameObject:
   m_ObjectHideFlags: 0
@@ -35351,6 +35366,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d4ba24552c5dc52438a24daebf18b488, type: 3}
+--- !u!114 &3770010347889303669 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1810163920, guid: d4ba24552c5dc52438a24daebf18b488, type: 3}
+  m_PrefabInstance: {fileID: 3770010346431563941}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &5033466432132241591 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8181830384732966930, guid: d4ba24552c5dc52438a24daebf18b488, type: 3}
@@ -36042,8 +36068,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1.6862327, z: 4.229947}
-  m_Center: {x: 0, y: 5.555589, z: -0.24311334}
+  m_Size: {x: 0.47344398, y: 0.5819239, z: 1.1460251}
+  m_Center: {x: -2.5901535, y: 0.13617171, z: -1.7850769}
 --- !u!54 &2673631792126184797
 Rigidbody:
   m_ObjectHideFlags: 0

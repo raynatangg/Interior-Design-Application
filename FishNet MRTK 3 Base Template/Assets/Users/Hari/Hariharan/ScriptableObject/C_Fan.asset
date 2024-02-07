@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a12a18044ef09d4fb295e782f4aa0f7, type: 3}
   m_Name: C_Fan
   m_EditorClassIdentifier: 
-  prefabModel: {fileID: 5403665782514254324, guid: d59c0e8ee4b553f4ca8817a928d0a84f, type: 3}
+  prefabModel: {fileID: 4112093541503700471, guid: 1cfde8da994633b458dc5c4ea907eb0c, type: 3}
   objName: Fan 1
   obj: 3
   objType: 0

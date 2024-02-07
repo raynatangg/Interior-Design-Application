@@ -804,8 +804,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 9.8818655, y: 0.015704319, z: 7.9541025}
-  m_Center: {x: 0.957233, y: 0.024453694, z: 0.022985846}
+  m_Size: {x: 9.8818655, y: 0.026255185, z: 7.9541025}
+  m_Center: {x: 0.957233, y: 0.029729126, z: 0.022985846}
 --- !u!54 &581173760
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -963,7 +963,6 @@ MonoBehaviour:
   _componentIndexCache: 0
   _addedNetworkObject: {fileID: 688341479}
   _networkObjectCache: {fileID: 688341479}
-  playerScript: {fileID: 0}
   deleteObj: {fileID: 0}
 --- !u!114 &688341479
 MonoBehaviour:
@@ -1472,8 +1471,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 9.8818655, y: 0.04995671, z: 7.9541025}
-  m_Center: {x: 0.95723295, y: 0.041579887, z: 0.022985935}
+  m_Size: {x: 9.8818655, y: 0.06929995, z: 7.9541025}
+  m_Center: {x: 0.957233, y: 0.051251512, z: 0.022985846}
 --- !u!54 &1284775643
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2554,7 +2553,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6303673609710902381, guid: 001093d35cfb579458a8e59ee118790e, type: 3}
       propertyPath: isServer
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6303673609710902381, guid: 001093d35cfb579458a8e59ee118790e, type: 3}
       propertyPath: networkManager

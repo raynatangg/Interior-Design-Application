@@ -21934,6 +21934,7 @@ GameObject:
   - component: {fileID: 7122161143576859749}
   - component: {fileID: -3662120007050713338}
   - component: {fileID: -4048588331505430329}
+  - component: {fileID: 3733271678589891073}
   m_Layer: 10
   m_Name: Chair
   m_TagString: Untagged
@@ -21951,7 +21952,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 1, z: 0}
-  m_LocalScale: {x: 4, y: 4, z: 4}
+  m_LocalScale: {x: 1.24228, y: 1.24228, z: 1.24228}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 8918792801924881836}
@@ -21993,7 +21994,7 @@ MonoBehaviour:
   NetworkObserver: {fileID: 0}
   <PrefabId>k__BackingField: 7
   <SpawnableCollectionId>k__BackingField: 0
-  _scenePathHash: 3345436369
+  _scenePathHash: 0
   <SceneId>k__BackingField: 0
   <AssetPathHash>k__BackingField: 14323158298985238633
 --- !u!114 &5163430736343733756
@@ -22521,6 +22522,20 @@ MonoBehaviour:
   _addedNetworkObject: {fileID: 321111302357546655}
   _networkObjectCache: {fileID: 321111302357546655}
   tagText: {fileID: 8336515408035383528}
+--- !u!114 &3733271678589891073
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5403665782514254324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58b674df0fde9b14d8b182c5c4402be7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  textMeshProField: {fileID: 160708994441179178}
+  newtext: 
 --- !u!1 &5426663637929390304
 GameObject:
   m_ObjectHideFlags: 0
@@ -34676,6 +34691,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d4ba24552c5dc52438a24daebf18b488, type: 3}
+--- !u!114 &160708994441179178 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1810163920, guid: d4ba24552c5dc52438a24daebf18b488, type: 3}
+  m_PrefabInstance: {fileID: 160708995919943930}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &7425283056966151984 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7291631689291610058, guid: d4ba24552c5dc52438a24daebf18b488, type: 3}
@@ -35122,8 +35148,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1.6862327, z: 4.229947}
-  m_Center: {x: 0, y: 5.555589, z: -0.24311334}
+  m_Size: {x: 0.3756008, y: 0.45440787, z: 0.31302834}
+  m_Center: {x: -4.3815727, y: 0.1280674, z: -1.7356205}
 --- !u!54 &7642673262550648446
 Rigidbody:
   m_ObjectHideFlags: 0

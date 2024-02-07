@@ -10,7 +10,7 @@ public class SetActiveTag : MonoBehaviour
 
     public void SetOnTag()
     {
-        if (PlayerInstance.instance.playerScript.currentState == TypeOfState.Deleting) return;
+        //if (PlayerInstance.instance.playerScript.currentState == TypeOfState.Deleting) return;
         tagObj.SetActive(true);
     }
 }
