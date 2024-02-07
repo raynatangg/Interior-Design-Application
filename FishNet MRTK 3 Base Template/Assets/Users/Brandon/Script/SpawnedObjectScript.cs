@@ -19,6 +19,7 @@ public class SpawnedObjectScript : NetworkBehaviour
 
     private void Start() {
         objManipulator = gameObject.GetComponent<ObjectManipulator>();
+        //ServerBroadCasting.Instance.onClientReceiveDeletedSpawnObjApproval += SettingObjectToDelete;
     }
 
     //public void ObjectBeingDelete() {
@@ -33,7 +34,26 @@ public class SpawnedObjectScript : NetworkBehaviour
     public void ObjectBeingDelete() {
         Debug.LogError("Signal Sent");
         objManipulator.enabled = false;
-        //PlayerInstance.instance.deleteObj = this;
+        //PlayerInstance.instance.deleteObj = this.gameObject;
+        //SettingObjectToDelete();
         ServerBroadCasting.Instance.OnClientSpawnObjectDelete_Request(objData.obj, objData.name);
+        SettingObjectToDelete();
+    }
+
+    [ServerRpc(RequireOwnership = false)]
+    private void SettingObjectToDelete() {
+        Debug.LogError("Receive Delete Approval");
+        PlayerInstance.instance.deleteObj = this.gameObject;
+    }
+
+    private void DeleteSpawnedObj(SpawnDeleteData_BC spawnData_BC) {
+        Debug.LogError("Receive Delete Approval");
+        DespawnItem(PlayerInstance.instance.deleteObj);
+    }
+
+    [ServerRpc(RequireOwnership = false)]
+    private void DespawnItem(GameObject _itemToDespawn) {
+        if (_itemToDespawn == null) return;
+        ServerManager.Despawn(_itemToDespawn);
     }
 }
