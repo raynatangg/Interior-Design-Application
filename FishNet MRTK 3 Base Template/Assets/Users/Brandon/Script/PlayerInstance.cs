@@ -18,25 +18,6 @@ public class PlayerInstance : NetworkBehaviour
         }
     }
 
-    private void Start() {
-        //ServerBroadCasting.Instance.onClientReceiveDeletedSpawnObjApproval += DeleteSpawnedObj;
-    }
-
-    //private void DeleteSpawnedObj(SpawnDeleteData_BC spawnData_BC) {
-    //    if (deleteObj) {
-    //        Debug.LogError("Receive Delete Approval");
-    //        ServerRPC_DespawnItem();
-    //    };
-    //}
-
-    //[ServerRpc(RequireOwnership = false)]
-    //private void ServerRPC_DespawnItem() {
-
-    //    Debug.LogError("Deleting");
-    //    //if (deleteObj == null) return;
-    //    ServerManager.Despawn(deleteObj);
-    //}
-
     [ServerRpc(RequireOwnership = false)]
     private void DeleteObj(GameObject prev, GameObject next, bool asServer) {
         if (deleteObj == null) return;
