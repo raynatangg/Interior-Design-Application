@@ -44,7 +44,7 @@ public class ColorChanging : NetworkBehaviour
         InstanceFinder.ServerManager.UnregisterBroadcast<WhatColor>(OnClientColorReceived);
     }
 
-    public void SendColor()//for button
+    public void SendColor()//this btn click is after the local change color (same btn click also)
     {
         WhatColor clr = new WhatColor()
         {
@@ -83,7 +83,7 @@ public class ColorChanging : NetworkBehaviour
     }
 
 
-    public void ChangeColor(string colorName)
+    public void ChangeColor(string colorName) //first we can get the color here locally when click on red ball + changing locally
     {
         newColor = GetColorFromString(colorName);
         //objectRenderer = 

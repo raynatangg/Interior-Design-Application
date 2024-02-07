@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class SetOnOff : MonoBehaviour // when clicked
+public class SetOnOff : MonoBehaviour // to activate or deactivate when needed - works both way
 {
     [SerializeField]
     private GameObject onOff;

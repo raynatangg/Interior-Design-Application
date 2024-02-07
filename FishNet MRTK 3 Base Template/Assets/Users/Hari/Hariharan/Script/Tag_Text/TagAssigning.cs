@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
-public class TagAssigning : Singleton<TagAssigning>//For assigning at beginning only
+public class TagAssigning : Singleton<TagAssigning>//same as color assinging script - for startup tag text only
 {
     public TMP_Text textMeshProField;
     public string newtext;
