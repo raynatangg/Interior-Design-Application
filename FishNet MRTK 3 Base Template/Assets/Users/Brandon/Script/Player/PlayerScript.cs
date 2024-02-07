@@ -89,7 +89,7 @@ public class PlayerScript : NetworkBehaviour {
             GetComponent<PlayerScript>().enabled = false;
             return;
         }
-        PlayerInstance.instance.playerScript = this;
+        //PlayerInstance.instance.playerScript = this;
 
         InitPlayerInfo();
         DissonanceComms = GameObject.Find("DissonanceSetup").GetComponent<DissonanceComms>();
@@ -169,7 +169,7 @@ public class PlayerScript : NetworkBehaviour {
     public void OnOffPanel(GameObject panel, bool? wantFixPosition = false, bool? needRotate = false) {
         panel.SetActive(!panel.activeSelf);
         if (wantFixPosition == true) {
-            Vector3 desiredPosition = Camera.main.transform.position + Camera.main.transform.forward * 0.5f;
+            Vector3 desiredPosition = Camera.main.transform.position + Camera.main.transform.forward * 0.7f;
             panel.transform.position = desiredPosition;
             if (needRotate == true) {
                 Vector3 directionToCamera = Camera.main.transform.position - panel.transform.position;
