@@ -6304,7 +6304,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &4794046586370101035
 Transform:
   m_ObjectHideFlags: 0
@@ -10186,7 +10186,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &173204770344303318
 Transform:
   m_ObjectHideFlags: 0
@@ -16280,8 +16280,8 @@ Transform:
   m_GameObject: {fileID: 2723008572996414397}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.01657, z: 0}
-  m_LocalScale: {x: 0.032, y: 0.15357246, z: 0.02}
+  m_LocalPosition: {x: 0, y: 0.00434, z: 0}
+  m_LocalScale: {x: 0.032, y: 0.111751914, z: 0.02}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6551102456866140665}
@@ -40555,7 +40555,7 @@ Transform:
   m_GameObject: {fileID: 7838953350342739692}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.0168, z: 0}
+  m_LocalPosition: {x: 0, y: 0.007, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -45280,7 +45280,7 @@ Transform:
   m_GameObject: {fileID: 8498551960948755494}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.07752, z: 0}
+  m_LocalPosition: {x: 0, y: -0.0294, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
