@@ -1937,7 +1937,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8415984614506196134, guid: dfd81a89f19e1d242bd5660cc5c4d75c, type: 3}
       propertyPath: m_Text
-      value: 192.168.11.46
+      value: 192.168.11.42
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2260,7 +2260,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _unreliableMTU: 1023
-  _ipv4BindAddress: 192.168.11.46
+  _ipv4BindAddress: 192.168.11.42
   _ipv6BindAddress: 
   _port: 30000
   _maximumClients: 4095

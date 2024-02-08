@@ -32,8 +32,6 @@ public class SnapCollider_2 : NetworkBehaviour
         outline = allRenderers.newOutline;
 
         SetRed(networkObject.ObjectId);
-        ColorPanel.SetActive(false); // set the all panel active when touch green
-        UnpinBtn.SetActive(false);
     }
 
 
@@ -48,8 +46,6 @@ public class SnapCollider_2 : NetworkBehaviour
                 {
                     //if (currentColor == "red")
                         SetGreen(networkObject.ObjectId);
-                    ColorPanel.SetActive(true); // set the all panel active when touch green
-                    UnpinBtn.SetActive(true);
                 }
                 break;
             case "Floor":
@@ -57,8 +53,6 @@ public class SnapCollider_2 : NetworkBehaviour
                 if (obj == ObjectType.Floor)
                 {
                     SetGreen(networkObject.ObjectId);
-                    ColorPanel.SetActive(true); // set the all panel active when touch green
-                    UnpinBtn.SetActive(true);
                 }
 
                 break;
@@ -67,8 +61,6 @@ public class SnapCollider_2 : NetworkBehaviour
                 if (obj == ObjectType.Wall)
                 {
                     SetGreen(networkObject.ObjectId);
-                    ColorPanel.SetActive(true); // set the all panel active when touch green
-                    UnpinBtn.SetActive(true);
                 }
 
                 break;
@@ -77,8 +69,6 @@ public class SnapCollider_2 : NetworkBehaviour
                 if (obj == ObjectType.Wall)
                 {
                     SetGreen(networkObject.ObjectId);
-                    ColorPanel.SetActive(true); // set the all panel active when touch green
-                    UnpinBtn.SetActive(true);
                 }
 
                 break;
@@ -96,8 +86,6 @@ public class SnapCollider_2 : NetworkBehaviour
                 {
                     
                     SetRed(networkObject.ObjectId);
-                    ColorPanel.SetActive(false); // set the all panel active when touch green
-                    UnpinBtn.SetActive(false);
                 }
                 break;
             case "Floor":
@@ -105,8 +93,6 @@ public class SnapCollider_2 : NetworkBehaviour
                 if (obj == ObjectType.Floor)
                 {
                     SetRed(networkObject.ObjectId);
-                    ColorPanel.SetActive(false); // set the all panel active when touch green
-                    UnpinBtn.SetActive(false);
                 }
 
                 break;
@@ -115,8 +101,6 @@ public class SnapCollider_2 : NetworkBehaviour
                 if (obj == ObjectType.Wall)
                 {
                     SetRed(networkObject.ObjectId);
-                    ColorPanel.SetActive(false); // set the all panel active when touch green
-                    UnpinBtn.SetActive(false);
                 }
 
                 break;
@@ -125,8 +109,6 @@ public class SnapCollider_2 : NetworkBehaviour
                 if (obj == ObjectType.Wall)
                 {
                     SetRed(networkObject.ObjectId);
-                    ColorPanel.SetActive(false); // set the all panel active when touch green
-                    UnpinBtn.SetActive(false);
                 }
 
                 break;
@@ -155,7 +137,8 @@ public class SnapCollider_2 : NetworkBehaviour
 
             currentColor = "red";
 
-            
+            ColorPanel.SetActive(false); // set the all panel active when touch green
+            UnpinBtn.SetActive(false);
         }
         
     }
@@ -179,7 +162,8 @@ public class SnapCollider_2 : NetworkBehaviour
 
             currentColor = "green";
 
-          
+            ColorPanel.SetActive(true); // set the all panel active when touch green
+            UnpinBtn.SetActive(true);
         }
 
             
@@ -207,43 +191,88 @@ public class SnapCollider_2 : NetworkBehaviour
     }
 
 
-        public void OnManipulationEnded()
+    public void OnManipulationEnded() //give to local click
     {
-        if(currentColor == "green") 
+        OnManipulationEndedRPC(networkObject.ObjectId);
+    }
+
+    [ServerRpc(RequireOwnership = false)]
+        public void OnManipulationEndedRPC(int objID)
+    {
+        freezeContraints(objID);
+    }
+
+    [ObserversRpc]
+    private void freezeContraints(int objID)
+    {
+        if (networkObject.ObjectId == objID)
         {
-            if (obj == ObjectType.Ceiling)
+            if (currentColor == "green")
             {
-                 rb.constraints = RigidbodyConstraints.FreezePositionY | RigidbodyConstraints.FreezeRotationX   | RigidbodyConstraints.FreezeRotationZ;
-                
+                if (obj == ObjectType.Ceiling)
+                {
+                    rb.constraints = RigidbodyConstraints.FreezePositionY | RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
 
-            }
-            else if (obj == ObjectType.Floor)
-            {
-                rb.constraints = RigidbodyConstraints.FreezePositionY | RigidbodyConstraints.FreezeRotationX  | RigidbodyConstraints.FreezeRotationZ;
 
+                }
+                else if (obj == ObjectType.Floor)
+                {
+                    rb.constraints = RigidbodyConstraints.FreezePositionY | RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
+
+                }
+                else if (obj == ObjectType.Wall)
+                {
+                    rb.constraints = RigidbodyConstraints.FreezePositionZ | RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
+                }
+                SetRemoveColor(networkObject.ObjectId);
             }
-            else if (obj == ObjectType.Wall)
-            {
-                rb.constraints = RigidbodyConstraints.FreezePositionZ | RigidbodyConstraints.FreezeRotationX  | RigidbodyConstraints.FreezeRotationZ;
-            }
-            SetRemoveColor(networkObject.ObjectId);
         }
     }
 
+
+
+    
     public void OnClickedWhenGreen()
     {
-        if ((currentColor == "green") || (currentColor == "noColor"))
+        OnClickedWhenGreenRPC(networkObject.ObjectId);
+    }
+
+    [ServerRpc(RequireOwnership = false)]
+    public void OnClickedWhenGreenRPC(int objID)
+    {
+        OnClickedWhenGreenOB_RPC(objID);
+    }
+
+    [ObserversRpc]
+    private void OnClickedWhenGreenOB_RPC(int objID)
+    {
+        if (networkObject.ObjectId == objID)
         {
-            ColorPanel.SetActive(true);
-            UnpinBtn.SetActive(true);
+            if ((currentColor == "green") || (currentColor == "noColor"))
+            {
+                ColorPanel.SetActive(true);
+                UnpinBtn.SetActive(true);
+            }
         }
-        
     }
 
     public void Unpin()
     {
-        rb.constraints = RigidbodyConstraints.None;
-        ColorPanel.SetActive(false);
-        UnpinBtn.SetActive(false);
+        UnPinRPC(networkObject.ObjectId);
+    }
+    [ServerRpc(RequireOwnership = false)]
+    private void UnPinRPC(int objID)
+    {
+        UnpinOb_RPC(objID);
+    }
+    [ObserversRpc]
+    private void UnpinOb_RPC(int objID)
+    {
+        if (networkObject.ObjectId == objID)
+        {
+            rb.constraints = RigidbodyConstraints.None;
+            ColorPanel.SetActive(false);
+            UnpinBtn.SetActive(false);
+        }
     }
 }
