@@ -32,6 +32,8 @@ public class SnapCollider_2 : NetworkBehaviour
         outline = allRenderers.newOutline;
 
         SetRed(networkObject.ObjectId);
+        ColorPanel.SetActive(false); // set the all panel active when touch green
+        UnpinBtn.SetActive(false);
     }
 
 
@@ -46,6 +48,8 @@ public class SnapCollider_2 : NetworkBehaviour
                 {
                     //if (currentColor == "red")
                         SetGreen(networkObject.ObjectId);
+                    ColorPanel.SetActive(true); // set the all panel active when touch green
+                    UnpinBtn.SetActive(true);
                 }
                 break;
             case "Floor":
@@ -53,6 +57,8 @@ public class SnapCollider_2 : NetworkBehaviour
                 if (obj == ObjectType.Floor)
                 {
                     SetGreen(networkObject.ObjectId);
+                    ColorPanel.SetActive(true); // set the all panel active when touch green
+                    UnpinBtn.SetActive(true);
                 }
 
                 break;
@@ -61,6 +67,8 @@ public class SnapCollider_2 : NetworkBehaviour
                 if (obj == ObjectType.Wall)
                 {
                     SetGreen(networkObject.ObjectId);
+                    ColorPanel.SetActive(true); // set the all panel active when touch green
+                    UnpinBtn.SetActive(true);
                 }
 
                 break;
@@ -69,6 +77,8 @@ public class SnapCollider_2 : NetworkBehaviour
                 if (obj == ObjectType.Wall)
                 {
                     SetGreen(networkObject.ObjectId);
+                    ColorPanel.SetActive(true); // set the all panel active when touch green
+                    UnpinBtn.SetActive(true);
                 }
 
                 break;
@@ -86,6 +96,8 @@ public class SnapCollider_2 : NetworkBehaviour
                 {
                     
                     SetRed(networkObject.ObjectId);
+                    ColorPanel.SetActive(false); // set the all panel active when touch green
+                    UnpinBtn.SetActive(false);
                 }
                 break;
             case "Floor":
@@ -93,6 +105,8 @@ public class SnapCollider_2 : NetworkBehaviour
                 if (obj == ObjectType.Floor)
                 {
                     SetRed(networkObject.ObjectId);
+                    ColorPanel.SetActive(false); // set the all panel active when touch green
+                    UnpinBtn.SetActive(false);
                 }
 
                 break;
@@ -101,6 +115,8 @@ public class SnapCollider_2 : NetworkBehaviour
                 if (obj == ObjectType.Wall)
                 {
                     SetRed(networkObject.ObjectId);
+                    ColorPanel.SetActive(false); // set the all panel active when touch green
+                    UnpinBtn.SetActive(false);
                 }
 
                 break;
@@ -109,6 +125,8 @@ public class SnapCollider_2 : NetworkBehaviour
                 if (obj == ObjectType.Wall)
                 {
                     SetRed(networkObject.ObjectId);
+                    ColorPanel.SetActive(false); // set the all panel active when touch green
+                    UnpinBtn.SetActive(false);
                 }
 
                 break;
@@ -137,8 +155,7 @@ public class SnapCollider_2 : NetworkBehaviour
 
             currentColor = "red";
 
-            ColorPanel.SetActive(false); // set the all panel active when touch green
-            UnpinBtn.SetActive(false);
+            
         }
         
     }
@@ -162,8 +179,7 @@ public class SnapCollider_2 : NetworkBehaviour
 
             currentColor = "green";
 
-            ColorPanel.SetActive(true); // set the all panel active when touch green
-            UnpinBtn.SetActive(true);
+          
         }
 
             

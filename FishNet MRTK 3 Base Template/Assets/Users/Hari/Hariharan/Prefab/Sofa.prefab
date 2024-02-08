@@ -21935,6 +21935,7 @@ GameObject:
   - component: {fileID: 9064501174601059486}
   - component: {fileID: 6590718198294911297}
   - component: {fileID: -5080433665902639902}
+  - component: {fileID: -2551600594451933518}
   m_Layer: 10
   m_Name: Sofa
   m_TagString: Untagged
@@ -21952,7 +21953,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 1, z: 0}
-  m_LocalScale: {x: 3, y: 3, z: 3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 3183915797666805114}
@@ -22099,9 +22100,12 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  m_LastSelectExited:
+    m_PersistentCalls:
+      m_Calls:
       - m_Target: {fileID: 2877199995528367596}
         m_TargetAssemblyTypeName: SnapCollider_2, Assembly-CSharp
-        m_MethodName: OnClickedWhenGreen
+        m_MethodName: OnManipulationEnded
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -22111,12 +22115,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  m_LastSelectExited:
-    m_PersistentCalls:
-      m_Calls:
       - m_Target: {fileID: 2877199995528367596}
         m_TargetAssemblyTypeName: SnapCollider_2, Assembly-CSharp
-        m_MethodName: OnManipulationEnded
+        m_MethodName: OnClickedWhenGreen
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -22457,7 +22458,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetMaterial: {fileID: 2100000, guid: ca21faa3ca2def044bd85bfb6374fb73, type: 2}
-  newColor: {r: 0.88617474, g: 0.94509804, b: 0.4745098, a: 1}
+  newColor: {r: 0.9811321, g: 0.3646849, b: 0.3646849, a: 1}
   allRenderers: {fileID: 0}
 --- !u!114 &1027084821319912742
 MonoBehaviour:
@@ -22536,6 +22537,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   textMeshProField: {fileID: 3770010347889303669}
   newtext: 
+--- !u!114 &-2551600594451933518
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5403665782514254324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1180da9a0f591ca46821c5c54a56cf79, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  tagName: Floor
 --- !u!1 &5426663637929390304
 GameObject:
   m_ObjectHideFlags: 0

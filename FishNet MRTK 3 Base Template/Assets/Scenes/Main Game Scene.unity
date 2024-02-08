@@ -1931,6 +1931,14 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7792237259144432822, guid: dfd81a89f19e1d242bd5660cc5c4d75c, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8415984614506196134, guid: dfd81a89f19e1d242bd5660cc5c4d75c, type: 3}
+      propertyPath: m_Text
+      value: 192.168.11.46
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

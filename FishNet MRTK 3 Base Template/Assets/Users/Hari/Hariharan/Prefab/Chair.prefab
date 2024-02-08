@@ -21935,6 +21935,7 @@ GameObject:
   - component: {fileID: -3662120007050713338}
   - component: {fileID: -4048588331505430329}
   - component: {fileID: 3733271678589891073}
+  - component: {fileID: 4683015895521762111}
   m_Layer: 10
   m_Name: Chair
   m_TagString: Untagged
@@ -21992,7 +21993,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _defaultDespawnType: 0
   NetworkObserver: {fileID: 0}
-  <PrefabId>k__BackingField: 7
+  <PrefabId>k__BackingField: 9
   <SpawnableCollectionId>k__BackingField: 0
   _scenePathHash: 0
   <SceneId>k__BackingField: 0
@@ -22099,9 +22100,12 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  m_LastSelectExited:
+    m_PersistentCalls:
+      m_Calls:
       - m_Target: {fileID: 6045698805738393487}
         m_TargetAssemblyTypeName: SnapCollider_2, Assembly-CSharp
-        m_MethodName: OnClickedWhenGreen
+        m_MethodName: OnManipulationEnded
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -22111,12 +22115,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  m_LastSelectExited:
-    m_PersistentCalls:
-      m_Calls:
       - m_Target: {fileID: 6045698805738393487}
         m_TargetAssemblyTypeName: SnapCollider_2, Assembly-CSharp
-        m_MethodName: OnManipulationEnded
+        m_MethodName: OnClickedWhenGreen
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -22457,7 +22458,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetMaterial: {fileID: 2100000, guid: ea70bdc8f1e948a4da4d4402293b564a, type: 2}
-  newColor: {r: 0.102559626, g: 0.20754719, b: 0.05756497, a: 1}
+  newColor: {r: 0.9811321, g: 0.3646849, b: 0.3646849, a: 1}
   allRenderers: {fileID: 0}
 --- !u!114 &1027084821319912742
 MonoBehaviour:
@@ -22536,6 +22537,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   textMeshProField: {fileID: 160708994441179178}
   newtext: 
+--- !u!114 &4683015895521762111
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5403665782514254324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1180da9a0f591ca46821c5c54a56cf79, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  tagName: Floor
 --- !u!1 &5426663637929390304
 GameObject:
   m_ObjectHideFlags: 0

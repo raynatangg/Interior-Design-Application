@@ -20369,7 +20369,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &6758945200116051821
 Transform:
   m_ObjectHideFlags: 0
@@ -21935,6 +21935,7 @@ GameObject:
   - component: {fileID: -2723574581885050559}
   - component: {fileID: -4339475193903274309}
   - component: {fileID: -167669668797621681}
+  - component: {fileID: 1221678651297862227}
   m_Layer: 10
   m_Name: Window
   m_TagString: Untagged
@@ -21952,7 +21953,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 1, z: 0}
-  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 8691897682734006799}
@@ -22099,9 +22100,12 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  m_LastSelectExited:
+    m_PersistentCalls:
+      m_Calls:
       - m_Target: {fileID: 84335842261504598}
         m_TargetAssemblyTypeName: SnapCollider_2, Assembly-CSharp
-        m_MethodName: OnClickedWhenGreen
+        m_MethodName: OnManipulationEnded
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -22111,12 +22115,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  m_LastSelectExited:
-    m_PersistentCalls:
-      m_Calls:
       - m_Target: {fileID: 84335842261504598}
         m_TargetAssemblyTypeName: SnapCollider_2, Assembly-CSharp
-        m_MethodName: OnManipulationEnded
+        m_MethodName: OnClickedWhenGreen
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -22422,8 +22423,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.1331099, y: 0.89735305, z: 0.08363056}
-  m_Center: {x: 0.004330377, y: 0.3582337, z: 2.341042}
+  m_Size: {x: 1.1331099, y: 0.89735305, z: 0.09167399}
+  m_Center: {x: 0.0043303967, y: 0.3582337, z: 0.0036158152}
 --- !u!114 &-1882646852328243881
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22457,7 +22458,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetMaterial: {fileID: 2100000, guid: f6d95d7fcfdc8f248bf117cf33461a69, type: 2}
-  newColor: {r: 0.9811321, g: 0.17956562, b: 0.7888217, a: 1}
+  newColor: {r: 0.9811321, g: 0.3646849, b: 0.3646849, a: 1}
   allRenderers: {fileID: 0}
 --- !u!114 &1027084821319912742
 MonoBehaviour:
@@ -22536,6 +22537,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   textMeshProField: {fileID: 9131532797085410715}
   newtext: 
+--- !u!114 &1221678651297862227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5403665782514254324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1180da9a0f591ca46821c5c54a56cf79, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  tagName: Wall_Left_Right
 --- !u!1 &5426663637929390304
 GameObject:
   m_ObjectHideFlags: 0
@@ -34916,7 +34930,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8181768933769548450, guid: 9059aee1fdc83b1488b1e2b75058992b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.41
+      value: -0.93
       objectReference: {fileID: 0}
     - target: {fileID: 8181768933769548450, guid: 9059aee1fdc83b1488b1e2b75058992b, type: 3}
       propertyPath: m_LocalRotation.w
@@ -35733,7 +35747,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7268022964442858138, guid: 10ef59517c853ba4a80cf2331a560f63, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 3.57
+      value: 2.823
       objectReference: {fileID: 0}
     - target: {fileID: 7268022964442858138, guid: 10ef59517c853ba4a80cf2331a560f63, type: 3}
       propertyPath: m_LocalRotation.w
