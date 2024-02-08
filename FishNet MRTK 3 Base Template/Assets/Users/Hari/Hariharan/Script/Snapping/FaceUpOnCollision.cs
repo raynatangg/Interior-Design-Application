@@ -20,8 +20,16 @@ public class FaceUpOnCollision : MonoBehaviour
         // Check if the other is with the specific collider you want
         if (other.gameObject.CompareTag(tagName))
         {
-            // Reset the object's rotation to its initial rotation
-            transform.rotation = initialRotation;
+            if((tagName == "Ceiling") || (tagName == "Floor")) 
+             {
+                Quaternion newRotation = Quaternion.Euler(initialRotation.x, transform.eulerAngles.y, initialRotation.z);
+                // Reset the object's rotation to its initial rotation
+                transform.rotation = newRotation;//initialRotation; use this if not working
+            }
+            else {
+                transform.rotation = initialRotation;
+            }
+            
         }
     }
     

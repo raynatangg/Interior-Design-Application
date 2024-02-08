@@ -21,7 +21,6 @@ public class PlayerInstance : NetworkBehaviour
     [ServerRpc(RequireOwnership = false)]
     private void DeleteObj(GameObject prev, GameObject next, bool asServer) {
         if (deleteObj == null) return;
-        Debug.LogError("Obj Destroyed");
         ServerManager.Despawn(deleteObj);
         ServerBroadCasting.Instance.onClientReceiveDeletedSpawnObjApproval += DespawnItem;
     }

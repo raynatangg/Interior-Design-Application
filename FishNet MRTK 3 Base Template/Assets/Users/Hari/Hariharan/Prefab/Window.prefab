@@ -20369,7 +20369,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &6758945200116051821
 Transform:
   m_ObjectHideFlags: 0
@@ -21979,9 +21979,11 @@ MonoBehaviour:
   _networkBehaviours:
   - {fileID: -2374469347338920298}
   - {fileID: 1027084821319912742}
+  - {fileID: 7122161143576859749}
   - {fileID: -2723574581885050559}
   - {fileID: -4339475193903274309}
   - {fileID: 84335842261504598}
+  - {fileID: 705709826738594975}
   <ParentNetworkObject>k__BackingField: {fileID: 0}
   <ChildNetworkObjects>k__BackingField: []
   SerializedTransformProperties:
@@ -22402,7 +22404,7 @@ Rigidbody:
   m_UseGravity: 0
   m_IsKinematic: 1
   m_Interpolate: 0
-  m_Constraints: 80
+  m_Constraints: 0
   m_CollisionDetection: 1
 --- !u!65 &2890242390347731143
 BoxCollider:
@@ -22490,6 +22492,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2cc6c760eaa7354890a4068ded1b7f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _componentIndexCache: 2
+  _addedNetworkObject: {fileID: 5213231827701179438}
+  _networkObjectCache: {fileID: 5213231827701179438}
   onOff: {fileID: 4797321618204963783}
 --- !u!114 &-2723574581885050559
 MonoBehaviour:
@@ -22503,7 +22508,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 202c7a8ba080c3448ab1e42bd72f0428, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _componentIndexCache: 2
+  _componentIndexCache: 3
   _addedNetworkObject: {fileID: 5213231827701179438}
   _networkObjectCache: {fileID: 5213231827701179438}
   objData: {fileID: 11400000, guid: d12a5e068537974489c33d6ee3d5af34, type: 2}
@@ -22519,7 +22524,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c897d0750d4baf34cabd3218f067ec85, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _componentIndexCache: 3
+  _componentIndexCache: 4
   _addedNetworkObject: {fileID: 5213231827701179438}
   _networkObjectCache: {fileID: 5213231827701179438}
   tagText: {fileID: 1094950649071639897}
@@ -34826,6 +34831,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2cc6c760eaa7354890a4068ded1b7f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _componentIndexCache: 6
+  _addedNetworkObject: {fileID: 5213231827701179438}
+  _networkObjectCache: {fileID: 5213231827701179438}
   onOff: {fileID: 4797321618204963783}
 --- !u!224 &7382410840967254488 stripped
 RectTransform:
@@ -35061,7 +35069,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd43fc97a9d117e488c760600969b8ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _componentIndexCache: 4
+  _componentIndexCache: 5
   _addedNetworkObject: {fileID: 5213231827701179438}
   _networkObjectCache: {fileID: 5213231827701179438}
   rb: {fileID: 2759670920986083391}

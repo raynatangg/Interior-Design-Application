@@ -21202,9 +21202,11 @@ MonoBehaviour:
   <PredictedSpawn>k__BackingField: {fileID: 0}
   _networkBehaviours:
   - {fileID: 3579412163017344588}
+  - {fileID: 3768304719400212329}
   - {fileID: 3282783698802679656}
   - {fileID: 8689891924444782223}
   - {fileID: 6239456420173102571}
+  - {fileID: 3960007502046396690}
   - {fileID: 5509058761083572991}
   <ParentNetworkObject>k__BackingField: {fileID: 0}
   <ChildNetworkObjects>k__BackingField: []
@@ -21626,7 +21628,7 @@ Rigidbody:
   m_UseGravity: 0
   m_IsKinematic: 1
   m_Interpolate: 0
-  m_Constraints: 80
+  m_Constraints: 0
   m_CollisionDetection: 1
 --- !u!65 &7354748102179743458
 BoxCollider:
@@ -21710,6 +21712,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2cc6c760eaa7354890a4068ded1b7f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _componentIndexCache: 1
+  _addedNetworkObject: {fileID: 6596561190441284032}
+  _networkObjectCache: {fileID: 6596561190441284032}
   onOff: {fileID: 5853859453430734881}
 --- !u!114 &3282783698802679656
 MonoBehaviour:
@@ -21723,7 +21728,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 202c7a8ba080c3448ab1e42bd72f0428, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _componentIndexCache: 1
+  _componentIndexCache: 2
   _addedNetworkObject: {fileID: 6596561190441284032}
   _networkObjectCache: {fileID: 6596561190441284032}
   objData: {fileID: 11400000, guid: 2dbfd18579e5eab499aae1a6dc238086, type: 2}
@@ -21739,7 +21744,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c897d0750d4baf34cabd3218f067ec85, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _componentIndexCache: 2
+  _componentIndexCache: 3
   _addedNetworkObject: {fileID: 6596561190441284032}
   _networkObjectCache: {fileID: 6596561190441284032}
   tagText: {fileID: 602857813769785907}
@@ -21755,7 +21760,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dddb8602a685d5d48af2b729c25c6baf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _componentIndexCache: 3
+  _componentIndexCache: 4
   _addedNetworkObject: {fileID: 6596561190441284032}
   _networkObjectCache: {fileID: 6596561190441284032}
   ntObj: {fileID: 0}
@@ -25883,7 +25888,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd43fc97a9d117e488c760600969b8ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _componentIndexCache: 4
+  _componentIndexCache: 6
   _addedNetworkObject: {fileID: 6596561190441284032}
   _networkObjectCache: {fileID: 6596561190441284032}
   rb: {fileID: 7888723134511110681}
@@ -36432,6 +36437,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2cc6c760eaa7354890a4068ded1b7f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _componentIndexCache: 5
+  _addedNetworkObject: {fileID: 6596561190441284032}
+  _networkObjectCache: {fileID: 6596561190441284032}
   onOff: {fileID: 5853859453430734881}
 --- !u!1 &7368929264578199723
 GameObject:
