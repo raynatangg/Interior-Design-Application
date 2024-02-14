@@ -51,6 +51,11 @@ public struct PlayerList_BC : IBroadcast
 {
     public List<PlayerInfoClass> playerList;
 }
+public struct PlayerListSend_BC : IBroadcast
+{
+    public int playerID;
+    public PlayerType playerType;
+}
 /// <summary>
 /// Classes
 /// </summary>

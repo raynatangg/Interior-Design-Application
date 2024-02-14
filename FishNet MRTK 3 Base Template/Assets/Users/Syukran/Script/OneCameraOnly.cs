@@ -5,14 +5,23 @@ using UnityEngine;
 public class OneCameraOnly : MonoBehaviour
 {
     public Camera mainCamera; // Reference to the camera you want to activate
+    public Transform InitialPos;
+
+    public bool isSpectate;
 
     void Start()
     {
         // Disable all cameras except the main camera
         DisableAllCameras();
 
-        // Enable the main camera
         mainCamera.enabled = true;
+
+    }
+
+    public void InitialPosition()
+    {
+        transform.position = InitialPos.position;
+        transform.rotation = Quaternion.Euler(new Vector3(90f, 0f, 0f));
     }
 
     void DisableAllCameras()
