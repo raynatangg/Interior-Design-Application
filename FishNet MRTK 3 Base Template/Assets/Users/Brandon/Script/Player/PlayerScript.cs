@@ -130,6 +130,7 @@ public class PlayerScript : NetworkBehaviour {
 
         DissonanceComms = GameObject.Find("DissonanceSetup").GetComponent<DissonanceComms>();
 
+        if (isSpectator) return;
         ServerBroadCasting.Instance.onClientReceiveSpawnObjApproval += TurnOffLoadingPanel;
         //ServerBroadCasting.Instance.onClientReceiveDeletedSpawnObjApproval += DeleteSpawnedObj;
 
