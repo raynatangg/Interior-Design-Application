@@ -131,7 +131,7 @@ public class PlayerScript : NetworkBehaviour {
         DissonanceComms = GameObject.Find("DissonanceSetup").GetComponent<DissonanceComms>();
 
         ServerBroadCasting.Instance.onClientReceiveSpawnObjApproval += TurnOffLoadingPanel;
-        ServerBroadCasting.Instance.onClientReceiveDeletedSpawnObjApproval += DeleteSpawnedObj;
+        //ServerBroadCasting.Instance.onClientReceiveDeletedSpawnObjApproval += DeleteSpawnedObj;
 
         foreach (InventoryButton button in inventoryPanel.inventoryButtons) {
             PressableButton mrtkButtonScript = button.buttonObj;
@@ -165,7 +165,7 @@ public class PlayerScript : NetworkBehaviour {
 
     void Update() {
         GetRayTarget();
-        Delete();
+        //Delete();
         StealOwner();
         //if (deleteObj == null) {
         //    isDeleteSignalSent = false;
@@ -251,44 +251,44 @@ public class PlayerScript : NetworkBehaviour {
     }
 #endregion
 #region Delete Object
-    private void Delete() {
-        if (currentState == TypeOfState.Deleting && !isDeleteSignalSent) {
-            if (pinchTracker != null && (pinchTracker.leftHandTriggerStatus || pinchTracker.rightHandTriggerStatus)) {
-                if (rayTarget != null) {
-                    Collider[] item = Physics.OverlapSphere(rayTarget.transform.position, 0.0001f, deleteLayer);
-                    //foreach(Collider collider in item) {
-                    deleteObj = item[0].gameObject.GetComponent<SpawnedObjectScript>();
-                    if (deleteObj && deleteObj.isReceivedDeleteOrder == false) {
-                        deleteObj.isReceivedDeleteOrder = true;
-                        isDeleteSignalSent = true;
-                        //ObjectReceivedDeleteSignal();
-                        ServerBroadCasting.Instance.OnClientSpawnObjectDelete_Request(deleteObj.objData.obj, deleteObj.objData.name);
-                        deleteObj.GetComponent<ObjectManipulator>().enabled = false;
-                        //StartCoroutine(StartDeleteCountdown());
-                        //break;
-                    }
-                    //}
-                }
-            }
-        }
-    }
+    //private void Delete() {
+    //    if (currentState == TypeOfState.Deleting && !isDeleteSignalSent) {
+    //        if (pinchTracker != null && (pinchTracker.leftHandTriggerStatus || pinchTracker.rightHandTriggerStatus)) {
+    //            if (rayTarget != null) {
+    //                Collider[] item = Physics.OverlapSphere(rayTarget.transform.position, 0.0001f, deleteLayer);
+    //                //foreach(Collider collider in item) {
+    //                deleteObj = item[0].gameObject.GetComponent<SpawnedObjectScript>();
+    //                if (deleteObj && deleteObj.isReceivedDeleteOrder == false) {
+    //                    deleteObj.isReceivedDeleteOrder = true;
+    //                    isDeleteSignalSent = true;
+    //                    //ObjectReceivedDeleteSignal();
+    //                    ServerBroadCasting.Instance.OnClientSpawnObjectDelete_Request(deleteObj.objData.obj, deleteObj.objData.name);
+    //                    deleteObj.GetComponent<ObjectManipulator>().enabled = false;
+    //                    //StartCoroutine(StartDeleteCountdown());
+    //                    //break;
+    //                }
+    //                //}
+    //            }
+    //        }
+    //    }
+    //}
 
-    IEnumerator StartDeleteCountdown() {
-        yield return new WaitForSeconds(5);
-        isDeleteSignalSent = false;
-    }
+    //IEnumerator StartDeleteCountdown() {
+    //    yield return new WaitForSeconds(5);
+    //    isDeleteSignalSent = false;
+    //}
 
-    private void DeleteSpawnedObj(SpawnDeleteData_BC spawnData_BC) {
-        if (deleteObj) {
-            ServerRPC_DespawnItem(deleteObj.gameObject);
-        };
-        isDeleteSignalSent = false;
-    }
+    //private void DeleteSpawnedObj(SpawnDeleteData_BC spawnData_BC) {
+    //    if (deleteObj) {
+    //        ServerRPC_DespawnItem(deleteObj.gameObject);
+    //    };
+    //    isDeleteSignalSent = false;
+    //}
 
-    [ServerRpc(RequireOwnership = false)]
-    private void ServerRPC_DespawnItem(GameObject _itemToDespawn) {
-        ServerManager.Despawn(_itemToDespawn);
-    }
+    //[ServerRpc(RequireOwnership = false)]
+    //private void ServerRPC_DespawnItem(GameObject _itemToDespawn) {
+    //    ServerManager.Despawn(_itemToDespawn);
+    //}
 
     private void GetRayTarget() {
         if (pinchTracker.leftHandGotPinchData) {

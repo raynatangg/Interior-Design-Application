@@ -60,6 +60,13 @@ public class PlayerButton : Singleton<PlayerButton>
         }
     }
 
+    public void RefreshPlayerList() 
+    {
+        ServerBroadCasting.Instance.ClientBroadCastPlayerListRequest();
+    }
+
+
+
     IEnumerator SpectateJoin()
     {
         while (isChecking == 0)

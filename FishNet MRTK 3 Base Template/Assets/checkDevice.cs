@@ -10,7 +10,7 @@ public class checkDevice : MonoBehaviour
 
    void Start()
     {
-        Debug.LogError("B");
+        //Debug.LogError("B");
 //#if UNITY_STANDALONE_WIN || UNITY_EDITOR
         if (isSpectator)
         {
@@ -30,7 +30,7 @@ public class checkDevice : MonoBehaviour
     public void EmptyButtonCamera()
     {
         EmptyCamera.enabled = true;
-        Debug.Log("Camera sini patut buka");
+        //Debug.Log("Camera sini patut buka");
     }
 
     public void UnEmptyButtonCamera()
