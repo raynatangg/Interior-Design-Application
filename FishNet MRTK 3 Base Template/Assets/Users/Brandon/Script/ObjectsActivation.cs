@@ -20,6 +20,9 @@ public class ObjectsActivation : NetworkBehaviour {
     [Header("Objects")]
     [Tooltip("Objects to activate when client started")] public ObjClass[] objsClient;
     [Tooltip("Objects to activate when server started")] public ObjClass[] objsServer;
+    [Tooltip("Objects to activate when client spectator started")] public ObjClass[] objsSpect;
+
+    [SerializeField] checkDevice checkDevice;
 
     #region Activation when server start/client join
     public override void OnStartServer() {
@@ -29,7 +32,12 @@ public class ObjectsActivation : NetworkBehaviour {
 
     public override void OnStartClient() {
         base.OnStartClient();
-        ActiveObjs(objsClient);
+
+        if(checkDevice.isSpectator){
+            ActiveObjs(objsSpect);
+        } else {
+            ActiveObjs(objsClient);
+        }
     }
 
     private void ActiveObjs(ObjClass[] objs) {

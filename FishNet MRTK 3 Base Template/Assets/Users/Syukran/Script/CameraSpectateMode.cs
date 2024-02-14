@@ -18,7 +18,8 @@ public class CameraSpectateMode : MonoBehaviour
     private float rotX;
     private float rotY;
 
-    public bool isSpectator;
+    //public bool isSpectator;
+    [SerializeField] PlayerScript playerScript;
 
     public Camera mainCamera;
     public GameObject Modeling;
@@ -54,7 +55,7 @@ public class CameraSpectateMode : MonoBehaviour
         rotY = Mathf.Clamp(rotY, minY, maxY);
 
         //Are we spectating?
-        if (isSpectator)
+        if (playerScript.isSpectator)
         {
             ////rotate the cam vertically
             //transform.rotation = Quaternion.Euler(-rotY, rotX, 0);

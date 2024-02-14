@@ -365,6 +365,11 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!1 &83462030 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5870931076965904817, guid: 4d7e2f87fefe0ba468719b15288b46e7, type: 3}
+  m_PrefabInstance: {fileID: 1296710253}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &115482552
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1746,6 +1751,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 777240863}
   m_CullTransparentMesh: 1
+--- !u!1 &795375414 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5727148871348114051, guid: 4d7e2f87fefe0ba468719b15288b46e7, type: 3}
+  m_PrefabInstance: {fileID: 1296710253}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &835700154
 GameObject:
   m_ObjectHideFlags: 0
@@ -2256,6 +2266,7 @@ MonoBehaviour:
   isSpectator: 1
   deviceCheck: {fileID: 721185997}
   EmptyCamera: {fileID: 1637390659}
+  coachInitPos: {fileID: 1637390657}
 --- !u!1 &1240334806
 GameObject:
   m_ObjectHideFlags: 0
@@ -3066,7 +3077,10 @@ MonoBehaviour:
   _componentIndexCache: 0
   _addedNetworkObject: {fileID: 1463584638}
   _networkObjectCache: {fileID: 1463584638}
-  isSpectator: 1
+  checkDeviceScript: {fileID: 1099358941}
+  MRTKhand1: {fileID: 795375414}
+  MRTKhand2: {fileID: 83462030}
+  MRTKhand3: {fileID: 1534428211}
 --- !u!4 &1463584640
 Transform:
   m_ObjectHideFlags: 0
@@ -3113,6 +3127,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1534428211 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7585035320575375756, guid: ad5b753b73e311143a85055b15cea562, type: 3}
+  m_PrefabInstance: {fileID: 115482552}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1568352256
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3203,7 +3222,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8415984614506196134, guid: dfd81a89f19e1d242bd5660cc5c4d75c, type: 3}
       propertyPath: m_Text
-      value: 192.168.11.8
+      value: 192.168.11.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3698,25 +3717,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2c95dfde7d73b54dbbdc23155d35d36, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &1732952849
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1015528923}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6f48f002b825cbd45a19bd96d90f9edb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _unreliableMTU: 1023
-  _ipv4BindAddress: 
-  _ipv6BindAddress: 
-  _port: 30000
-  _maximumClients: 4095
-  _clientAddress: 192.168.11.8
-  _timeout: 15
 --- !u!114 &1732952853
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3739,6 +3739,25 @@ MonoBehaviour:
   - {fileID: 1503466635}
   - {fileID: 387462008}
   - {fileID: 436926572}
+--- !u!114 &1732952857
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1015528923}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f48f002b825cbd45a19bd96d90f9edb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _unreliableMTU: 1023
+  _ipv4BindAddress: 192.168.11.5
+  _ipv6BindAddress: 
+  _port: 30000
+  _maximumClients: 4095
+  _clientAddress: localhost
+  _timeout: 15
 --- !u!1 &1743048081
 GameObject:
   m_ObjectHideFlags: 0
@@ -4062,10 +4081,10 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 6429899087831292722, guid: 001093d35cfb579458a8e59ee118790e, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1732952849}
+      addedObject: {fileID: 1732952853}
     - targetCorrespondingSourceObject: {fileID: 6429899087831292722, guid: 001093d35cfb579458a8e59ee118790e, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1732952853}
+      addedObject: {fileID: 1732952857}
   m_SourcePrefab: {fileID: 100100000, guid: 001093d35cfb579458a8e59ee118790e, type: 3}
 --- !u!1 &1925097879
 GameObject:
@@ -4519,11 +4538,23 @@ MonoBehaviour:
     active: 1
   - obj: {fileID: 1368479544}
     active: 1
+  - obj: {fileID: 1637390657}
+    active: 0
   objsServer:
   - obj: {fileID: 1743048081}
     active: 1
   - obj: {fileID: 1368479544}
     active: 1
+  - obj: {fileID: 1637390657}
+    active: 0
+  objsSpect:
+  - obj: {fileID: 1743048081}
+    active: 1
+  - obj: {fileID: 1368479544}
+    active: 1
+  - obj: {fileID: 1637390657}
+    active: 1
+  checkDevice: {fileID: 1099358941}
 --- !u!114 &7226517497288448713
 MonoBehaviour:
   m_ObjectHideFlags: 0

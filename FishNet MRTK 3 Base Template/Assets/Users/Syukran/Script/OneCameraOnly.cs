@@ -7,7 +7,8 @@ public class OneCameraOnly : MonoBehaviour
     public Camera mainCamera; // Reference to the camera you want to activate
     public Transform InitialPos;
 
-    public bool isSpectate;
+    //public bool isSpectate;
+    [SerializeField] PlayerScript playerScript;
 
     void Start()
     {

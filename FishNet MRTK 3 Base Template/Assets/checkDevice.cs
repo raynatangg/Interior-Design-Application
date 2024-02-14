@@ -7,6 +7,7 @@ public class checkDevice : MonoBehaviour
     public bool isSpectator = false;
     public GameObject deviceCheck;
     public Camera EmptyCamera;
+    public GameObject coachInitPos;
 
    void Start()
     {
@@ -21,6 +22,7 @@ public class checkDevice : MonoBehaviour
         else
         {
             deviceCheck.SetActive(false);
+            if(coachInitPos) coachInitPos.SetActive(false);
         }
 //#else
 //        deviceCheck.SetActive(false);

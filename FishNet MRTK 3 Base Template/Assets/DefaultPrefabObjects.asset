@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: DefaultPrefabObjects
   m_EditorClassIdentifier: 
   _prefabs:
+  - {fileID: 5672662898380618733, guid: 600df1db2fbeaa54ea666ff86b9b750a, type: 3}
+  - {fileID: 4637566951557227077, guid: 30d779ebdb35c4d40b6903e895bf85ee, type: 3}
   - {fileID: 8171959207383885181, guid: ed08f071d2ea8654b95a2eb354026fef, type: 3}
   - {fileID: 7226517497643220927, guid: 7a7815bbefbb2f142bb54e0d0b1b0352, type: 3}
   - {fileID: 7066879633558523165, guid: 3119cf1dd58ebbb44a2acaf4f50d9567, type: 3}

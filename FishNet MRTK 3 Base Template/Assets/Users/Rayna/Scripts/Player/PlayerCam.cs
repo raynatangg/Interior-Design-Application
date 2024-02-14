@@ -7,7 +7,9 @@ public class PlayerCam : NetworkBehaviour
    
     private GameObject mainCamera_Rig;
 
-   private GameObject mainCamera;
+    private GameObject mainCamera;
+
+    [SerializeField] PlayerScript playerScript;
 
     //private Transform localMainCamera;
 
@@ -74,7 +76,7 @@ public class PlayerCam : NetworkBehaviour
         //    head.rotation = localMainCamera.rotation;
         //}
 
-        if (IsOwner)
+        if (!playerScript.isSpectator && IsOwner)
         {
             transform.position = mainCamera.transform.position;
         }
