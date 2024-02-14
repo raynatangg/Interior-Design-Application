@@ -21,6 +21,17 @@ public class PlayerButton : Singleton<PlayerButton>
     [SerializeField]
     List<PlayerScript> players = new List<PlayerScript>();
 
+    private OneCameraOnly oneCamera;
+    private CameraSpectateMode cameraSpectate;
+    public checkDevice cd;
+
+    public Transform ModelInitPos;
+
+    public int isChecking = 0;
+    public int currentPlayerView = -1;
+
+    public GameObject SpectatorClientLogin;
+
     //[SerializeField]
     //List<Camera> _cameras = new List<Camera>();
 
@@ -31,15 +42,12 @@ public class PlayerButton : Singleton<PlayerButton>
             btn.interactable = false;
         }
 
-       
 
         ServerBroadCasting.Instance.onUpdatePlayerList += AbleButton;
-       
-    }
+        //ServerBroadCasting.Instance.onUpdatePlayerList += CheckButtonPlayerList;
 
-    void TestFunction()
-    {
-        Debug.LogError("Syukran");
+        StartCoroutine(SpectateJoin());
+
     }
 
     private void Update()
@@ -47,6 +55,17 @@ public class PlayerButton : Singleton<PlayerButton>
         if (Input.GetKeyDown(KeyCode.A))
         {
             ServerBroadCasting.Instance.ClientBroadCastPlayerListRequest();
+            //EmptyCheckButton();
+
+        }
+    }
+
+    IEnumerator SpectateJoin()
+    {
+        while (isChecking == 0)
+        {
+            yield return new WaitForSeconds(0.5f);
+            SpectatorClientLogin.SetActive(true);
         }
     }
 
@@ -57,38 +76,110 @@ public class PlayerButton : Singleton<PlayerButton>
 
     public void AbleButton(List<PlayerInfoClass> _playerList)
     {
+        //int isNull = 0;
+        //foreach (PlayerInfoClass player in _playerList)
+        //{
+        //    Debug.LogError(player.playerID);
+        //}
+        CloseAllBtns();
+        Debug.Log("Cubaan saja");
         playerList = _playerList;
         players = GameObject.FindObjectsOfType<PlayerScript>().ToList();
-
-        //_cameras = GameObject.FindObjectsOfType<Camera>().ToList();
-        for (int i = 0; i < playerList.Count; i++)
-        {
-            //plyerBtnList[i].onClick.AddListener(() => OnMyButtonClick(_playerList[i].playerID));
-            //plyerBtnList[i].onClick.AddListener(TestFunction);
-            if (playerList[i].playerType == PlayerType.player)
+        bool hvPlayer = false;
+        playerList.ForEach(x => {
+            if(x.playerType == PlayerType.player)
             {
-                if (playerList[i].playerID != -1)
+                hvPlayer = true;
+            }
+        });
+
+        if (hvPlayer)
+        {
+            //_cameras = GameObject.FindObjectsOfType<Camera>().ToList();
+            for (int i = 0; i < playerList.Count; i++)
+            {
+
+                //plyerBtnList[i].onClick.AddListener(TestFunction);
+                if (playerList[i].playerType == PlayerType.player)
                 {
-                    //Debug.Log("Index:" + i + " Active");
-                    plyerBtnList[i].interactable = true;
-                    foreach (PlayerScript player in players)
+                    if (playerList[i].playerID != -1)
                     {
-                        if (playerList[i].playerID == player.GetPlayerID())
+                        //Debug.Log("Index:" + i + " Active");
+                        plyerBtnList[i].interactable = true;
+                        //plyerBtnList[i].onClick.AddListener(() => OnMyButtonClick(_playerList[i].playerPos));
+
+                        foreach (PlayerScript player in players)
                         {
-                            player.SetPlayerInfo(playerList[i]);
+                            if (playerList[i].playerID == player.GetPlayerID())
+                            {
+                                player.SetPlayerInfo(playerList[i]);
+                            }
                         }
                     }
+                    else
+                    {
+                        //unable the button interactable
+                        plyerBtnList[i].interactable = false;
+                    }
                 }
-                else
+                else if (playerList[i].playerType == PlayerType.coach)
                 {
-                    //Debug.Log("Index:" + i + " DeActive");
+                    Debug.LogError("Coach Player");
                     plyerBtnList[i].interactable = false;
+                    //CoachIn = 1;
+
                 }
+                //else if (playerList[i].playerType == PlayerType.empty)
+                //{
+                //    Debug.LogError("Empty Player");
+                //    plyerBtnList[i].interactable = false;
+
+                //}
             }
-            else if (playerList[i].playerType == PlayerType.empty)
+            //cd.UnEmptyButtonCamera();
+            OnGodViewResetChecking();
+        }
+        else
+        {
+            //Debug.Log("Brandon Pasti!");
+            cd.EmptyButtonCamera();
+        }
+
+    }
+
+    private void CloseAllBtns()
+    {
+        foreach(Button btn in plyerBtnList)
+        {
+            btn.interactable = false;
+        }
+    }
+
+    public void OnGodViewResetChecking()
+    {
+        if (currentPlayerView != -1)
+        {
+            playerList.ForEach(x =>
             {
-                plyerBtnList[i].interactable = false;
-            }
+                //if (currentPlayerView == x.playerPos)
+                //{
+                    if (x.playerID == -1)
+                    {
+                        // reset to god view
+                        cd.EmptyButtonCamera();
+
+                        //foreach (Button btn in plyerBtnList)
+                        //{
+                        //    btn.interactable = false;
+                        //}
+
+                    //for(int i = 0; i < plyerBtnList.Count; i++)
+                    //{
+                    //    plyerBtnList[i].interactable = false;
+                    //}
+                    }
+                //}
+            });
         }
     }
 
@@ -96,13 +187,13 @@ public class PlayerButton : Singleton<PlayerButton>
     public GameObject parentObject;
 
     public string childObjectName = "Spectate";
-  
-    public void OnMyButtonClick(int curID)
+
+
+
+    public void OnMyButtonClick(int pos)
     {
-        Debug.LogError(curID);
-
-
-        // Add your custom logic here based on the player ID
+        currentPlayerView = pos;
+        //// Add your custom logic here based on the player
 
         Transform childTransform = parentObject.transform.Find(childObjectName);
 
@@ -117,28 +208,33 @@ public class PlayerButton : Singleton<PlayerButton>
             Debug.LogError("Child GameObject not found!");
         }
 
-        //for (int i = 0; i < playerList.Count; i++)
-        //{
-        //    if (playerList[i].playerID == curID)
-        //    {
-        //        playerList[i].thirdPeronCamera
-        //    }
-        //    else
-        //    {
-        //        plyerBtnList[i].interactable = false;
-        //    }
-        //}
-        for (int i = 0; i < players.Count; i++)
+        players.ForEach(x =>
         {
-            if (players[i].NetworkObject.OwnerId == curID)
+            if (x.GetPlayerInfo().playerPos == pos)
             {
-                players[i].thirdPeronCamera.enabled = true;
-                Debug.Log("No id : " + players[i].myPlayerInfoClass.playerID);
+                x.thirdPeronCamera.enabled = true;
             }
             else
             {
-                players[i].thirdPeronCamera.enabled = false;
+                x.thirdPeronCamera.enabled = false;
             }
-        }
+        });
+
+
+        //for (int i = 0; i < players.Count; i++)
+        //{
+        //    if (players[i].NetworkObject.OwnerId == curID)
+        //    {
+        //        players[i].thirdPeronCamera.enabled = true;
+        //        Debug.Log("No id : " + players[i].myPlayerInfoClass.playerID);
+        //    }
+        //    else
+        //    {
+        //        players[i].thirdPeronCamera.enabled = false;
+        //    }
+        //}
+
+        //ServerBroadCasting.Instance.onUpdatePlayerList += CheckButtonPlayerList;
+
     }
 }

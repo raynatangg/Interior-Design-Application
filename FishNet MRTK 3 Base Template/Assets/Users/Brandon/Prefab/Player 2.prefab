@@ -25180,7 +25180,8 @@ Transform:
   m_LocalPosition: {x: -0.03, y: 1.1, z: -0.16}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1991530250746358611}
   m_Father: {fileID: 2279396370524875821}
   m_LocalEulerAnglesHint: {x: -1.743, y: -180.249, z: 0}
 --- !u!20 &6608533122905111413
@@ -25247,6 +25248,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   mainCamera: {fileID: 6608533122905111413}
+  InitialPos: {fileID: 1991530250746358611}
+  isSpectate: 1
 --- !u!114 &8577094685398870577
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25264,7 +25267,10 @@ MonoBehaviour:
   minY: -90
   maxY: 90
   spectatorMoveSpeed: 20
+  isSpectator: 1
   mainCamera: {fileID: 6608533122905111413}
+  Modeling: {fileID: 3048800845642388398}
+  InitialPos: {fileID: 1991530250746358611}
 --- !u!1 &4305857786796693506
 GameObject:
   m_ObjectHideFlags: 0
@@ -39084,6 +39090,9 @@ MonoBehaviour:
   _componentIndexCache: 3
   _addedNetworkObject: {fileID: 8171959207383885181}
   _networkObjectCache: {fileID: 8171959207383885181}
+  InitialPos: {fileID: 1991530250746358611}
+  CameraSpec: {fileID: 5055880451497229032}
+  AvatarModeling: {fileID: 3048800845642388398}
   currentState: 0
   handMenu: {fileID: 8078480761099001540}
   handMenuContent: {fileID: 5821807648873397161}
@@ -39108,7 +39117,7 @@ MonoBehaviour:
     playerID: -1
     playerType: 0
     playerPos: -1
-  isSpectator: 0
+  isSpectator: 1
   DissonanceComms: {fileID: 0}
 --- !u!114 &1706972632114179232
 MonoBehaviour:
@@ -39153,8 +39162,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c313cc2d6f094fb42a8479bb49d9e50e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isSpectator: 0
+  isSpectator: 1
   deviceCheck: {fileID: 4266133563975104607}
+  EmptyCamera: {fileID: 0}
 --- !u!1 &7550008681973387811
 GameObject:
   m_ObjectHideFlags: 0
@@ -39381,6 +39391,37 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &7600937387785786599
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1991530250746358611}
+  m_Layer: 0
+  m_Name: InitialPosition
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1991530250746358611
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7600937387785786599}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 4.1, z: -0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5055880451497229032}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!1 &7610144102826317119
 GameObject:
   m_ObjectHideFlags: 0
@@ -48491,6 +48532,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Generic Male Avatar
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f87349df06132d9479788b25a6cbcd46, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -48596,6 +48641,10 @@ PrefabInstance:
     - target: {fileID: 7066879633558523165, guid: 3119cf1dd58ebbb44a2acaf4f50d9567, type: 3}
       propertyPath: <IsNested>k__BackingField
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7066879633558523165, guid: 3119cf1dd58ebbb44a2acaf4f50d9567, type: 3}
+      propertyPath: <PrefabId>k__BackingField
+      value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 7066879633558523165, guid: 3119cf1dd58ebbb44a2acaf4f50d9567, type: 3}
       propertyPath: <ComponentIndex>k__BackingField

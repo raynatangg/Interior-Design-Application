@@ -28,6 +28,12 @@ public class LoginMenuController : MonoBehaviour
     public Action<string> OnNameChanged;
     public NetworkManager networkManager;
 
+
+
+    //public bool isSpectator;
+    //public GameObject closeCamera;
+    //public Camera openCamera;
+
     //[SerializeField] private PlayerButton plButton;
     private void Start()
     {
@@ -78,7 +84,7 @@ public class LoginMenuController : MonoBehaviour
                 //plButton.Myfunction();
             
 #endif
-
+            
 
         }
         else

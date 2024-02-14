@@ -1,6 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using FishNet.Managing;
+using FishNet.Component.Spawning;
+using FishNet.Object;
+using System;
+using FishNet.CustomFishNet;
+using FishNet.Transporting;
 
 public class SpectatorClientLogin : SingletonNetworkBehaviour<SpectatorClientLogin>
 {
@@ -11,6 +17,7 @@ public class SpectatorClientLogin : SingletonNetworkBehaviour<SpectatorClientLog
         if (isSpectator)
         {
             PlayerButton.Instance.OnCallPlayerListRequest();
+            
         }
     }
 }

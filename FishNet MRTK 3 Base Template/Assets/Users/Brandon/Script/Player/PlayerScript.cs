@@ -25,7 +25,13 @@ public enum TypeOfState {
     Deleting
 }
 
+
 public class PlayerScript : NetworkBehaviour {
+    public Transform InitialPos;
+    public Transform CameraSpec;
+
+    public GameObject AvatarModeling;
+
     public TypeOfState currentState;
     #region Hands
     GameObject leftHandClosePoint, leftHandFarPoint, rightHandClosePoint, rightHandFarPoint;
@@ -77,7 +83,7 @@ public class PlayerScript : NetworkBehaviour {
         myPlayerInfoClass.playerPos = playerInfoClass.playerPos;
     }
 
-    [SerializeField] bool isSpectator;
+    public bool isSpectator;
 
     public void LocalSetPlayerInfo()
     {
@@ -86,6 +92,13 @@ public class PlayerScript : NetworkBehaviour {
         if (isSpectator)
         {
             myPlayerInfoClass.playerType = PlayerType.coach;
+            AvatarModeling.SetActive(false);
+           // Vector3 localPosition = 
+            CameraSpec.position = InitialPos.position;
+            CameraSpec.rotation = Quaternion.Euler(new Vector3(90f, 0f, 0f));
+            GameObject go = GameObject.Find("CoachInitPos");
+            gameObject.transform.localPosition = go.transform.localPosition;
+
         }
         else
         {
