@@ -32,8 +32,8 @@ public class AvatarSync : NetworkBehaviour
             return;
 
         // Sync the avatar's position with the camera's position
-       transform.position = cameraTransform.transform.position;
-       // transform.position = new Vector3(cameraTransform.transform.position.x, (cameraTransform.transform.position.y - .5f), cameraTransform.transform.position.z);
+        transform.position = cameraTransform.transform.position;
+        //transform.position = new Vector3(cameraTransform.transform.position.x, (cameraTransform.transform.position.y - .5f), cameraTransform.transform.position.z);
 
         // Optionally, sync the avatar's rotation with the camera's rotation
         // Comment out the next line if you want to maintain the original rotation of the avatar
