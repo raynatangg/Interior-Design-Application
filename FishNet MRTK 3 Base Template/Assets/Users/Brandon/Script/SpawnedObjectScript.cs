@@ -9,6 +9,8 @@ public class SpawnedObjectScript : NetworkBehaviour
 {
     public Model_SO objData;
     ObjectManipulator objManipulator;
+
+    [SyncVar(OnChange = nameof(Testing))] public bool isSnap = false;
     private void Start() {
         objManipulator = gameObject.GetComponent<ObjectManipulator>();
     }
@@ -25,5 +27,9 @@ public class SpawnedObjectScript : NetworkBehaviour
     [ServerRpc(RequireOwnership = false)]
     private void SettingObjectToDelete() {
         PlayerInstance.instance.deleteObj = this.gameObject;
+    }
+
+    private void Testing(bool prev, bool next, bool isServer) {
+
     }
 }

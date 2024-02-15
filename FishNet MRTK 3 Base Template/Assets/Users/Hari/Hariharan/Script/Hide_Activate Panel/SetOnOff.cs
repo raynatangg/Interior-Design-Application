@@ -26,7 +26,7 @@ public class SetOnOff : NetworkBehaviour // to activate or deactivate when neede
         SetOnOff_ObRPC(objID);
     }
 
-    [ObserversRpc(BufferLast = true)]
+    [ObserversRpc]
     private void SetOnOff_ObRPC(int objID)
     {
         if (networkObject.ObjectId == objID)

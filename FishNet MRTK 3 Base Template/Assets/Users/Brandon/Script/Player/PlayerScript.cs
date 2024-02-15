@@ -173,18 +173,25 @@ public class PlayerScript : NetworkBehaviour {
             currentState = (TypeOfState)state;
         }
 
-        if (currentState == TypeOfState.Default) {
-            inventoryHighlight.SetActive(false);
-            colorPalateHighlight.SetActive(false);
-        } else if (currentState == TypeOfState.Inventory) {
-            inventoryHighlight.SetActive(true);
+        //if (currentState == TypeOfState.Default) {
+        //    inventoryHighlight.SetActive(false);
+        //    colorPalateHighlight.SetActive(false);
+        //} else if (currentState == TypeOfState.Inventory) {
+        //    inventoryHighlight.SetActive(true);
+        //    colorPalateHighlight.SetActive(false);
+        //} else if (currentState == TypeOfState.Drawing) {
+        //    inventoryHighlight.SetActive(false);
+        //    colorPalateHighlight.SetActive(true);
+        //} else if (currentState == TypeOfState.Deleting) {
+        //    inventoryHighlight.SetActive(false);
+        //    colorPalateHighlight.SetActive(false);
+        //}
+        inventoryHighlight.SetActive(false);
+        colorPalateHighlight.SetActive(false);
+        if (currentState == TypeOfState.Inventory) {
             colorPalateHighlight.SetActive(false);
         } else if (currentState == TypeOfState.Drawing) {
-            inventoryHighlight.SetActive(false);
             colorPalateHighlight.SetActive(true);
-        } else if (currentState == TypeOfState.Deleting) {
-            inventoryHighlight.SetActive(false);
-            colorPalateHighlight.SetActive(false);
         }
     }
 

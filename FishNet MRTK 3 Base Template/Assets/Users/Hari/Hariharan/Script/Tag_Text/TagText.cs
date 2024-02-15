@@ -33,7 +33,7 @@ public class TagText : NetworkBehaviour //changing & syncing the text whenever c
                 ToAllRPC(objID, tgText);
     }
 
-    [ObserversRpc(BufferLast = true)]
+    [ObserversRpc]
     private void ToAllRPC(int objID, string tgText)
     {
         if (networkObject.ObjectId == objID)

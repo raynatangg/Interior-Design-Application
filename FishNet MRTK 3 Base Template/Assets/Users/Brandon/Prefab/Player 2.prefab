@@ -428,14 +428,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4266133563975104607}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.0000330671, y: -0.999882, z: -0.0152114155, w: -0.002173578}
-  m_LocalPosition: {x: -0.03, y: 1.1, z: -0.16}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.024999997, y: 1.2233332, z: -0.13333331}
+  m_LocalScale: {x: 0.8333334, y: 0.8333332, z: 0.8333334}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1991530250746358611}
-  m_Father: {fileID: 2279396370524875821}
-  m_LocalEulerAnglesHint: {x: -1.743, y: -180.249, z: 0}
+  m_Father: {fileID: 2379119531510237460}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!20 &6608533122905111413
 Camera:
   m_ObjectHideFlags: 0
@@ -655,7 +655,6 @@ Transform:
   - {fileID: 2888945064688091265}
   - {fileID: 3295687788117131638}
   - {fileID: 5194243393511913986}
-  - {fileID: 5055880451497229032}
   - {fileID: 4228758746550727849}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -797,7 +796,7 @@ MonoBehaviour:
     playerID: -1
     playerType: 0
     playerPos: -1
-  isSpectator: 0
+  isSpectator: 1
   DissonanceComms: {fileID: 0}
 --- !u!114 &1706972632114179232
 MonoBehaviour:
@@ -827,7 +826,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c313cc2d6f094fb42a8479bb49d9e50e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isSpectator: 0
+  isSpectator: 1
   deviceCheck: {fileID: 4266133563975104607}
   EmptyCamera: {fileID: 0}
   coachInitPos: {fileID: 0}
@@ -857,6 +856,7 @@ MonoBehaviour:
   playerScript: {fileID: 711722579150803555}
   currentLine: {fileID: 271970193880666263, guid: d9126083905374740ad13d5f995f6f8d, type: 3}
   rayTarget: {fileID: 0}
+  currentDrawingId: 0
 --- !u!1 &7600937387785786599
 GameObject:
   m_ObjectHideFlags: 0
@@ -1649,6 +1649,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: f87349df06132d9479788b25a6cbcd46, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7468535456631877014}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: f87349df06132d9479788b25a6cbcd46, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5055880451497229032}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f87349df06132d9479788b25a6cbcd46, type: 3}
       insertIndex: -1

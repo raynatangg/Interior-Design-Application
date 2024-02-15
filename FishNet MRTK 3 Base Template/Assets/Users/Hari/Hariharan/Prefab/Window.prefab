@@ -22512,6 +22512,7 @@ MonoBehaviour:
   _addedNetworkObject: {fileID: 5213231827701179438}
   _networkObjectCache: {fileID: 5213231827701179438}
   objData: {fileID: 11400000, guid: d12a5e068537974489c33d6ee3d5af34, type: 2}
+  isSnap: 0
 --- !u!114 &-4339475193903274309
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35079,6 +35080,7 @@ MonoBehaviour:
   UnpinBtn: {fileID: 6258720069406923067}
   ColorPanel: {fileID: 4797321618204963783}
   currentColor: 
+  spawnedObjectScript: {fileID: -2723574581885050559}
 --- !u!23 &3347553836107614222 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 2837355594296268963, guid: 9059aee1fdc83b1488b1e2b75058992b, type: 3}
