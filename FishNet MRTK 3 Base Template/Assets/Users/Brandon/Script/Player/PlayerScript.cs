@@ -57,16 +57,9 @@ public class PlayerScript : NetworkBehaviour {
     [SerializeField] GameObject colorPalateHighlight;
     [Space(0.5f)]
     #endregion
-    #region Delete Variables
-    [Header("Delete")]
     [SerializeField] PinchTracker pinchTracker;
     [SerializeField] GameObject rayTarget;
-    [SerializeField] SpawnedObjectScript deleteObj;
     [SerializeField] LayerMask deleteLayer;
-    [SerializeField] GameObject deleteHighlight;
-
-    [SerializeField] bool isDeleteSignalSent = false;
-    #endregion
     [SerializeField] PressableButton quitButton;
     public Camera thirdPeronCamera;
     #region Khais Function
@@ -125,14 +118,12 @@ public class PlayerScript : NetworkBehaviour {
             GetComponent<PlayerScript>().enabled = false;
             return;
         }
-        //InitPlayerInfo();
         LocalSetPlayerInfo();
 
         DissonanceComms = GameObject.Find("DissonanceSetup").GetComponent<DissonanceComms>();
 
         if (isSpectator) return;
         ServerBroadCasting.Instance.onClientReceiveSpawnObjApproval += TurnOffLoadingPanel;
-        //ServerBroadCasting.Instance.onClientReceiveDeletedSpawnObjApproval += DeleteSpawnedObj;
 
         foreach (InventoryButton button in inventoryPanel.inventoryButtons) {
             PressableButton mrtkButtonScript = button.buttonObj;
@@ -166,11 +157,7 @@ public class PlayerScript : NetworkBehaviour {
 
     void Update() {
         GetRayTarget();
-        //Delete();
         StealOwner();
-        //if (deleteObj == null) {
-        //    isDeleteSignalSent = false;
-        //}
     }
 #region Mic Control AKA Dissonance
     [SerializeField] DissonanceComms DissonanceComms;
@@ -190,19 +177,15 @@ public class PlayerScript : NetworkBehaviour {
         if (currentState == TypeOfState.Default) {
             inventoryHighlight.SetActive(false);
             colorPalateHighlight.SetActive(false);
-            deleteHighlight.SetActive(false);
         } else if (currentState == TypeOfState.Inventory) {
             inventoryHighlight.SetActive(true);
             colorPalateHighlight.SetActive(false);
-            deleteHighlight.SetActive(false);
         } else if (currentState == TypeOfState.Drawing) {
             inventoryHighlight.SetActive(false);
             colorPalateHighlight.SetActive(true);
-            deleteHighlight.SetActive(false);
         } else if (currentState == TypeOfState.Deleting) {
             inventoryHighlight.SetActive(false);
             colorPalateHighlight.SetActive(false);
-            deleteHighlight.SetActive(true);
         }
     }
 
@@ -251,46 +234,7 @@ public class PlayerScript : NetworkBehaviour {
         }
     }
 #endregion
-#region Delete Object
-    //private void Delete() {
-    //    if (currentState == TypeOfState.Deleting && !isDeleteSignalSent) {
-    //        if (pinchTracker != null && (pinchTracker.leftHandTriggerStatus || pinchTracker.rightHandTriggerStatus)) {
-    //            if (rayTarget != null) {
-    //                Collider[] item = Physics.OverlapSphere(rayTarget.transform.position, 0.0001f, deleteLayer);
-    //                //foreach(Collider collider in item) {
-    //                deleteObj = item[0].gameObject.GetComponent<SpawnedObjectScript>();
-    //                if (deleteObj && deleteObj.isReceivedDeleteOrder == false) {
-    //                    deleteObj.isReceivedDeleteOrder = true;
-    //                    isDeleteSignalSent = true;
-    //                    //ObjectReceivedDeleteSignal();
-    //                    ServerBroadCasting.Instance.OnClientSpawnObjectDelete_Request(deleteObj.objData.obj, deleteObj.objData.name);
-    //                    deleteObj.GetComponent<ObjectManipulator>().enabled = false;
-    //                    //StartCoroutine(StartDeleteCountdown());
-    //                    //break;
-    //                }
-    //                //}
-    //            }
-    //        }
-    //    }
-    //}
-
-    //IEnumerator StartDeleteCountdown() {
-    //    yield return new WaitForSeconds(5);
-    //    isDeleteSignalSent = false;
-    //}
-
-    //private void DeleteSpawnedObj(SpawnDeleteData_BC spawnData_BC) {
-    //    if (deleteObj) {
-    //        ServerRPC_DespawnItem(deleteObj.gameObject);
-    //    };
-    //    isDeleteSignalSent = false;
-    //}
-
-    //[ServerRpc(RequireOwnership = false)]
-    //private void ServerRPC_DespawnItem(GameObject _itemToDespawn) {
-    //    ServerManager.Despawn(_itemToDespawn);
-    //}
-
+#region Ray Track
     private void GetRayTarget() {
         if (pinchTracker.leftHandGotPinchData) {
             if (leftHandFarPoint.activeSelf == false) {
@@ -308,7 +252,7 @@ public class PlayerScript : NetworkBehaviour {
     }
 #endregion
 #region StealOwnership
-    private void StealOwner() {
+    public void StealOwner() {
         if (!base.IsOwner)
             return;
         if (pinchTracker != null && (pinchTracker.leftHandTriggerStatus || pinchTracker.rightHandTriggerStatus)) {
