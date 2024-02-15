@@ -16,19 +16,14 @@ public class SpawnedObjectScript : NetworkBehaviour
     public void ObjectBeingDelete() {
         objManipulator.enabled = false;
         SettingObjectToDelete();
-        ServerBroadCasting.Instance.OnClientSpawnObjectDelete_Request(objData.obj, objData.name);
+
+        if(objData != null) {
+            ServerBroadCasting.Instance.OnClientSpawnObjectDelete_Request(objData.obj, objData.name);
+        }
     }
 
     [ServerRpc(RequireOwnership = false)]
     private void SettingObjectToDelete() {
         PlayerInstance.instance.deleteObj = this.gameObject;
-    }
-    public void DeleteLine() {
-        DeleteLineServerSignal();
-    }
-
-    [ServerRpc(RequireOwnership = false)]
-    private void DeleteLineServerSignal() {
-        PlayerInstance.instance.deleteLineObj = this.gameObject;
     }
 }

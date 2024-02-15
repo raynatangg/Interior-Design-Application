@@ -44,7 +44,6 @@ public class PlayerInfoGetSet : Singleton<PlayerInfoGetSet>
     }
     private void NewUpdatePlayerList(PlayerListSend_BC playerListSend_BC)
     {
-        Debug.LogWarning("Testing 2----------------------");
         if (playerListSend_BC.playerType == PlayerType.coach && !checkDuplicate(coachList, playerListSend_BC.playerID))
         {
             foreach (PlayerInfoClass player in coachList)
