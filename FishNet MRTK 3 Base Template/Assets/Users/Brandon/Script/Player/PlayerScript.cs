@@ -97,7 +97,6 @@ public class PlayerScript : NetworkBehaviour {
         {
             myPlayerInfoClass.playerType = PlayerType.player;
         }
-        Debug.LogWarning("Testing----------------------");
         ServerBroadCasting.Instance.OnClientSendPlayerListData(myPlayerInfoClass.playerID, myPlayerInfoClass.playerType);
 //#elif UNITY_STANDALONE_WIN
         

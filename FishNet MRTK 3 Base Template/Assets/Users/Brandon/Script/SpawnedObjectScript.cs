@@ -23,4 +23,12 @@ public class SpawnedObjectScript : NetworkBehaviour
     private void SettingObjectToDelete() {
         PlayerInstance.instance.deleteObj = this.gameObject;
     }
+    public void DeleteLine() {
+        DeleteLineServerSignal();
+    }
+
+    [ServerRpc(RequireOwnership = false)]
+    private void DeleteLineServerSignal() {
+        PlayerInstance.instance.deleteLineObj = this.gameObject;
+    }
 }

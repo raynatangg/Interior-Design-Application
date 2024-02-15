@@ -89,7 +89,6 @@ public class PlayerButton : Singleton<PlayerButton>
         //    Debug.LogError(player.playerID);
         //}
         CloseAllBtns();
-        Debug.Log("Cubaan saja");
         playerList = _playerList;
         players = GameObject.FindObjectsOfType<PlayerScript>().ToList();
         bool hvPlayer = false;

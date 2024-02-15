@@ -176,7 +176,6 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting> 
     }
     public void OnClientSendPlayerListData(int id , PlayerType playerType)// client send player list data
     {
-        Debug.LogWarning("Testing1----------------------");
         InstanceFinder.ClientManager.Broadcast(new PlayerListSend_BC()
         {
             playerID = id,
@@ -324,7 +323,6 @@ public class ServerBroadCasting : SingletonNetworkBehaviour<ServerBroadCasting> 
     {
         //current spawn object index from server to delete
         SpawnObjIndex objIndex = spawnData_BC.spawnObjIndex;
-        Debug.LogError("Received Approval Broadcasting To All Client");
         onClientReceiveDeletedSpawnObjApproval(spawnData_BC);
 
     }

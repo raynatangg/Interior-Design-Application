@@ -82,13 +82,13 @@ public class Drawing : NetworkBehaviour
                     UpdateLocalDrawing(handPosition);
                 }
                 break;
-            case TypeOfState.Deleting:
-                currentHandMode = handModes.erasing;
-                if (currentlyPinching)
-                {
-                    Delete();
-                }               
-                break;
+            //case TypeOfState.Deleting:
+            //    currentHandMode = handModes.erasing;
+            //    if (currentlyPinching)
+            //    {
+            //        Delete();
+            //    }               
+            //    break;
             default:
                 currentHandMode = handModes.interact;
                 EnableObjectManipulators();
@@ -140,12 +140,11 @@ public class Drawing : NetworkBehaviour
         int hash = guid.GetHashCode();
 
         int newId = hash;
-        Debug.LogError($"Generated Drawing ID: {newId}");
         return newId;
     }
 
     #region Local Drawing
-    private int currentDrawingId;
+    [SerializeField] private int currentDrawingId;
     private void StartLocalDrawing(Vector3 startPosition)
     {
         if (!IsOwner) return;
@@ -172,7 +171,7 @@ public class Drawing : NetworkBehaviour
         CompleteDrawingServerRpc(currentDrawingId);
     }
 
-    private void Delete()
+    public void Delete()
     {
         DespawnObject(currentDrawingId);
     }
@@ -267,6 +266,16 @@ public class Drawing : NetworkBehaviour
             }
             collider.center = bounds.center - drawingObject.transform.position;
             collider.size = bounds.size;
+
+            // Activate the delete button
+            Transform deleteButton = drawingObject.transform.Find("DeleteBtn");
+            if (deleteButton != null) {
+                deleteButton.gameObject.SetActive(true);
+
+                // Position the delete button at the top right of the drawing
+                Vector3 topRight = bounds.center + new Vector3(bounds.extents.x, bounds.extents.y, 0);
+                deleteButton.position = drawingObject.transform.TransformPoint(topRight);
+            }
         }
     }
     #endregion
@@ -289,7 +298,7 @@ public class Drawing : NetworkBehaviour
     }
 
     [ServerRpc(RequireOwnership = false)]
-    public void DespawnObject(int drawingId)
+    private void DespawnObject(int drawingId)
     {
         if (drawingsById.TryGetValue(drawingId, out GameObject drawingObject))
         {
