@@ -18,14 +18,32 @@ public class CameraSpectateMode : MonoBehaviour
     private float rotX;
     private float rotY;
 
-    private bool isSpectator = true;
+    //public bool isSpectator;
+    [SerializeField] PlayerScript playerScript;
 
-    public void Start()
+    public Camera mainCamera;
+    public GameObject Modeling;
+    public Transform InitialPos;
+
+    public void SpectateStart()
     {
         //lock the cursor to the middle of the screen
-        Cursor.lockState = CursorLockMode.Locked;
+#if UNITY_EDITOR || UNITY_WSA
+
+        mainCamera.enabled = true;
+
+#endif
+        //Cursor.lockState = CursorLockMode.Locked;
         Debug.Log("We here!");
     }
+
+    public void InitialPosition()
+    {
+        transform.position = InitialPos.position;
+        transform.rotation = Quaternion.Euler(new Vector3(90f, 0f, 0f));
+    }
+
+
 
     void LateUpdate()
     {
@@ -37,23 +55,23 @@ public class CameraSpectateMode : MonoBehaviour
         rotY = Mathf.Clamp(rotY, minY, maxY);
 
         //Are we spectating?
-        if (isSpectator)
+        if (playerScript.isSpectator)
         {
-            //rotate the cam vertically
-            transform.rotation = Quaternion.Euler(-rotY, rotX, 0);
+            ////rotate the cam vertically
+            //transform.rotation = Quaternion.Euler(-rotY, rotX, 0);
 
-            //the movement
-            float x = Input.GetAxis("Horizontal");
-            float z = Input.GetAxis("Vertical");
-            float y = 0;
+            ////the movement
+            //float x = Input.GetAxis("Horizontal");
+            //float z = Input.GetAxis("Vertical");
+            //float y = 0;
 
-            if (Input.GetKey(KeyCode.E))
-                y = 2;
-            else if (Input.GetKey(KeyCode.Q))
-                y = -2;
+            //if (Input.GetKey(KeyCode.E))
+            //    y = 2;
+            //else if (Input.GetKey(KeyCode.Q))
+            //    y = -2;
 
-            Vector3 dir = transform.right * x + transform.up * y + transform.forward * z;
-            transform.position += dir * spectatorMoveSpeed * Time.deltaTime;
+            //Vector3 dir = transform.right * x + transform.up * y + transform.forward * z;
+            //transform.position += dir * spectatorMoveSpeed * Time.deltaTime;
         }
         else
         {

@@ -284,15 +284,19 @@ namespace Dissonance.Audio.Capture
             Profiler.BeginSample("CapturePipelineManager: StopTransmissionPipeline");
 #endif
 
+#if !UNITY_WEBGL
             //Stop microphone
             if (_microphone != null && _microphone.IsRecording)
                 _microphone.StopCapture();
 
+#endif
             //Dispose preprocessor and encoder
             if (_preprocessor != null)
             {
+#if !UNITY_WEBGL
                 if (_microphone != null)
                     _microphone.Unsubscribe(_preprocessor);
+#endif
                 if (_encoder != null)
                     _preprocessor.Unsubscribe(_encoder);
 

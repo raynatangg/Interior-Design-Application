@@ -7,6 +7,7 @@ namespace Dissonance
 {
     public partial class DissonanceComms
     {
+#if !UNITY_WEBGL
         /// <summary>
         /// Get or set the microphone device name to use for voice capture
         /// </summary>
@@ -64,6 +65,7 @@ namespace Dissonance
             if (_capture != null)
                 _capture.ForceReset();
         }
+#endif
 
         /// <summary>
         ///     Subscribes to the stream of recorded audio data

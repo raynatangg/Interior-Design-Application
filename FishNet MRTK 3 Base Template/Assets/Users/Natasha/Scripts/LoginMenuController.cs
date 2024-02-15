@@ -9,6 +9,7 @@ using TMPro;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
+using FishNet.Managing;
 
 public class LoginMenuController : MonoBehaviour
 {
@@ -18,24 +19,35 @@ public class LoginMenuController : MonoBehaviour
     [SerializeField] private Canvas _wrongIPAddressErrorMessage;
     [SerializeField] private Canvas _IPAddressCanvas;
     [SerializeField] private Canvas _UsernameCanvas;
-        
+
+    [SerializeField] private Canvas _playerButtonPanel;
 
     [SerializeField] private PressableButton _submitIPAddress;
     [SerializeField] private PressableButton _submitUsername;
 
     public Action<string> OnNameChanged;
+    public NetworkManager networkManager;
 
+
+
+    //public bool isSpectator;
+    //public GameObject closeCamera;
+    //public Camera openCamera;
+
+    //[SerializeField] private PlayerButton plButton;
     private void Start()
     {
         _submitIPAddress.OnClicked.AddListener(ConnectToServer);
         _submitUsername.OnClicked.AddListener(SubmitUsername);
+
+        //plButton = new PlayerButton();
             
     }
 
     /// <summary>
     /// Submit IP Address
     /// </summary>
-    private void ConnectToServer()
+    public void ConnectToServer()
     {
         NullChecker nullChecker = new NullChecker();
         if (nullChecker.CheckEmptyText(_inputFieldIPAddress))
@@ -58,15 +70,26 @@ public class LoginMenuController : MonoBehaviour
         {
             Debug.Log("Correct pattern ip address");
             //APIConnection.Instance.OnLogin(_inputFieldIPAddress.text);
-            InstanceFinder.ClientManager.StartConnection(_inputFieldIPAddress.text);
+            ushort port = ushort.Parse("30000");
+            networkManager.ClientManager.StartConnection(_inputFieldIPAddress.text, port);
             _IPAddressCanvas.gameObject.SetActive(false);
-            _UsernameCanvas.gameObject.SetActive(true);
-                
+
+            if (Application.platform == RuntimePlatform.WSAPlayerARM)
+            {
+                _UsernameCanvas.gameObject.SetActive(true);
+            }
+
+#if UNITY_WEBGL || UNITY_EDITOR
+               //_playerButtonPanel.gameObject.SetActive(true);
+                //plButton.Myfunction();
+            
+#endif
+            
 
         }
         else
         {
-            //check if subnetmask
+            // Check if subnetmask
             Debug.Log("please enter the correct ip address");
             OnErrorMessage();
             return;

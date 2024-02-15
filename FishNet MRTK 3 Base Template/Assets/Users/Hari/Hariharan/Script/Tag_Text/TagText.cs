@@ -9,7 +9,7 @@ using static ColorChanging;
 using FishNet.Broadcast;
 using FishNet.Connection;
 
-public class TagText : NetworkBehaviour
+public class TagText : NetworkBehaviour //changing & syncing the text whenever changed (on btn click "Confirm")
 {
     private NetworkObject networkObject;
     public TMP_InputField tagText;
@@ -33,7 +33,7 @@ public class TagText : NetworkBehaviour
                 ToAllRPC(objID, tgText);
     }
 
-    [ObserversRpc]
+    [ObserversRpc(BufferLast = true)]
     private void ToAllRPC(int objID, string tgText)
     {
         if (networkObject.ObjectId == objID)

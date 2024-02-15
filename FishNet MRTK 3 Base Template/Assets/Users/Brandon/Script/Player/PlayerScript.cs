@@ -25,9 +25,14 @@ public enum TypeOfState {
     Deleting
 }
 
-public class PlayerScript : NetworkBehaviour {
-    public TypeOfState currentState;
 
+public class PlayerScript : NetworkBehaviour {
+    public Transform InitialPos;
+    public Transform CameraSpec;
+
+    public GameObject AvatarModeling;
+
+    public TypeOfState currentState;
     #region Hands
     GameObject leftHandClosePoint, leftHandFarPoint, rightHandClosePoint, rightHandFarPoint;
     #region Hand Menu Variables
@@ -37,7 +42,6 @@ public class PlayerScript : NetworkBehaviour {
     [Space(0.5f)]
     #endregion
     #endregion
-
     #region Inventory Variables
     [Header("Inventory")]
     [SerializeField] PressableButton inventoryButtonOnHandMenu;
@@ -46,7 +50,6 @@ public class PlayerScript : NetworkBehaviour {
     [SerializeField] Inventory inventoryPanel;
     [Space(0.5f)]
     #endregion
-
     #region Color Palate Variables
     [Header("Color Palate")]
     [SerializeField] PressableButton colorPalateButtonOnHandMenu;
@@ -54,17 +57,59 @@ public class PlayerScript : NetworkBehaviour {
     [SerializeField] GameObject colorPalateHighlight;
     [Space(0.5f)]
     #endregion
-
-    #region Delete Variables
-    [Header("Delete")]
     [SerializeField] PinchTracker pinchTracker;
     [SerializeField] GameObject rayTarget;
-    [SerializeField]SpawnedObjectScript deleteObj;
     [SerializeField] LayerMask deleteLayer;
-    [SerializeField] GameObject deleteHighlight;
+    [SerializeField] PressableButton quitButton;
+    public Camera thirdPeronCamera;
+    #region Khais Function
+    public PlayerInfoClass myPlayerInfoClass;
 
-    [SerializeField] bool isDeleteSignalSent = false;
-    #endregion
+    public void InitPlayerInfo() {
+        myPlayerInfoClass.playerID = -1;
+        myPlayerInfoClass.playerType = PlayerType.empty;
+        myPlayerInfoClass.playerPos = -1;
+    }
+    public void SetPlayerInfo(PlayerInfoClass playerInfoClass) {
+        myPlayerInfoClass.playerID = playerInfoClass.playerID;
+        myPlayerInfoClass.playerType = playerInfoClass.playerType;
+        myPlayerInfoClass.playerPos = playerInfoClass.playerPos;
+    }
+
+    public bool isSpectator;
+
+    public void LocalSetPlayerInfo()
+    {
+        myPlayerInfoClass.playerID = GetPlayerID();
+        //#if UNITY_EDITOR || UNITY_WSA
+        if (isSpectator)
+        {
+            myPlayerInfoClass.playerType = PlayerType.coach;
+            AvatarModeling.SetActive(false);
+           // Vector3 localPosition = 
+            CameraSpec.position = InitialPos.position;
+            CameraSpec.rotation = Quaternion.Euler(new Vector3(90f, 0f, 0f));
+            GameObject go = GameObject.Find("CoachInitPos");
+            gameObject.transform.localPosition = go.transform.localPosition;
+
+        }
+        else
+        {
+            myPlayerInfoClass.playerType = PlayerType.player;
+        }
+        ServerBroadCasting.Instance.OnClientSendPlayerListData(myPlayerInfoClass.playerID, myPlayerInfoClass.playerType);
+//#elif UNITY_STANDALONE_WIN
+        
+//#endif
+        //myPlayerInfoClass.playerPos = playerInfoClass.playerPos;
+    }
+    public PlayerInfoClass GetPlayerInfo() {
+        return myPlayerInfoClass;
+    }
+    public int GetPlayerID() {
+        return base.Owner.ClientId;
+    }
+#endregion
 
     public override void OnStartClient() {
         base.OnStartClient();
@@ -72,10 +117,12 @@ public class PlayerScript : NetworkBehaviour {
             GetComponent<PlayerScript>().enabled = false;
             return;
         }
+        LocalSetPlayerInfo();
+
         DissonanceComms = GameObject.Find("DissonanceSetup").GetComponent<DissonanceComms>();
 
+        if (isSpectator) return;
         ServerBroadCasting.Instance.onClientReceiveSpawnObjApproval += TurnOffLoadingPanel;
-        ServerBroadCasting.Instance.onClientReceiveDeletedSpawnObjApproval += DeleteSpawnedObj;
 
         foreach (InventoryButton button in inventoryPanel.inventoryButtons) {
             PressableButton mrtkButtonScript = button.buttonObj;
@@ -86,6 +133,7 @@ public class PlayerScript : NetworkBehaviour {
         handMenu.OnLastHandLost.AddListener(delegate { OnOffPanel(handMenuContent); });
         inventoryButtonOnHandMenu.OnClicked.AddListener(delegate { OnOffPanel(inventoryPanel.inventoryContent, true, true); });
         colorPalateButtonOnHandMenu.OnClicked.AddListener(delegate { OnOffPanel(colorPalateContentPanel, true, true); });
+        quitButton.OnClicked.AddListener(delegate { NetworkManager.ClientManager.StopConnection(); });
 
         GameObject rightHand = GameObject.Find("MRTK RightHand Controller");
         GameObject rightHandIndexTipPokeInteractor = rightHand.transform.Find("IndexTip PokeInteractor").gameObject;
@@ -108,22 +156,16 @@ public class PlayerScript : NetworkBehaviour {
 
     void Update() {
         GetRayTarget();
-        Delete();
         StealOwner();
-        if (deleteObj == null) {
-            isDeleteSignalSent = false;
-        }
     }
-
-    #region Mic Control AKA Dissonance
+#region Mic Control AKA Dissonance
     [SerializeField] DissonanceComms DissonanceComms;
 
     public void ToggleMuted(bool isMuted) {
         DissonanceComms.IsMuted = isMuted;
     }
-    #endregion
-
-    #region Panel Activation
+#endregion
+#region Panel Activation
     public void SwitchMode(int state) {
         if ((int)currentState == state) {
             currentState = TypeOfState.Default;
@@ -134,19 +176,15 @@ public class PlayerScript : NetworkBehaviour {
         if (currentState == TypeOfState.Default) {
             inventoryHighlight.SetActive(false);
             colorPalateHighlight.SetActive(false);
-            deleteHighlight.SetActive(false);
         } else if (currentState == TypeOfState.Inventory) {
             inventoryHighlight.SetActive(true);
             colorPalateHighlight.SetActive(false);
-            deleteHighlight.SetActive(false);
         } else if (currentState == TypeOfState.Drawing) {
             inventoryHighlight.SetActive(false);
             colorPalateHighlight.SetActive(true);
-            deleteHighlight.SetActive(false);
         } else if (currentState == TypeOfState.Deleting) {
             inventoryHighlight.SetActive(false);
             colorPalateHighlight.SetActive(false);
-            deleteHighlight.SetActive(true);
         }
     }
 
@@ -164,9 +202,8 @@ public class PlayerScript : NetworkBehaviour {
         }
     }
 
-    #endregion
-
-    #region Spawn
+#endregion
+#region Spawn
     private void SpawnObject() {
         inventoryPanel.ActivationButtons(false);
         inventoryPanel.ActiveLoadingPanel(true);
@@ -181,7 +218,7 @@ public class PlayerScript : NetworkBehaviour {
     [ServerRpc]
     public void SpawnObj(SpawnData_BC spawnData_BC) {
         if (spawnData_BC.networkConnection.ClientId != OwnerId) return;
-        
+
         if (spawnData_BC.isSpawnable) {
             Model_SO obj = inventoryPanel.spawnableItemList.FirstOrDefault(item => item.name == spawnData_BC.objName);
             Vector3 desiredPosition = Camera.main.transform.position + Camera.main.transform.forward * 1.5f;
@@ -190,46 +227,13 @@ public class PlayerScript : NetworkBehaviour {
             spawnedObj.GetComponent<TagAssigning>().newtext = obj.tag;
             spawnedObj.transform.name = spawnData_BC.objName + Random.Range(0, 100);
             ServerManager.Spawn(spawnedObj);
-            
+
         } else {
             inventoryPanel.errorPanel.SetActive(true);
         }
     }
-    #endregion
-
-    #region Delete Object
-    private void Delete() {
-        if (currentState == TypeOfState.Deleting && !isDeleteSignalSent) {
-            if (pinchTracker != null && (pinchTracker.leftHandTriggerStatus || pinchTracker.rightHandTriggerStatus)) {
-                if (rayTarget != null) {
-                    Collider[] item = Physics.OverlapSphere(rayTarget.transform.position, 0.01f, deleteLayer);
-                    foreach(Collider collider in item) {
-                        deleteObj = collider.gameObject.GetComponent<SpawnedObjectScript>();
-                        if (deleteObj) {
-                            deleteObj.isReceivedDeleteOrder = true;
-                            deleteObj.GetComponent<ObjectManipulator>().enabled = false;
-                            //ServerBroadCasting.Instance.OnClientSpawnObjectDelete_Request(deleteObj.objData.obj, deleteObj.objData.name);
-                            isDeleteSignalSent = true;
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    private void DeleteSpawnedObj(SpawnDeleteData_BC spawnData_BC) {
-        if (deleteObj) { 
-            ServerRPC_DespawnItem(deleteObj.gameObject); 
-        };
-    }
-
-    [ServerRpc(RequireOwnership = false)]
-    private void ServerRPC_DespawnItem(GameObject _itemToDespawn) {
-        //isDeleteSignalSent = false;
-        //deleteObj = null;
-        ServerManager.Despawn(_itemToDespawn);
-    }
-
+#endregion
+#region Ray Track
     private void GetRayTarget() {
         if (pinchTracker.leftHandGotPinchData) {
             if (leftHandFarPoint.activeSelf == false) {
@@ -237,31 +241,25 @@ public class PlayerScript : NetworkBehaviour {
             } else {
                 rayTarget = leftHandFarPoint;
             }
-        }else if (pinchTracker.rightHandGotPinchData) {
-            if(rightHandFarPoint.activeSelf == false) {
+        } else if (pinchTracker.rightHandGotPinchData) {
+            if (rightHandFarPoint.activeSelf == false) {
                 rayTarget = rightHandClosePoint;
             } else {
                 rayTarget = rightHandFarPoint;
             }
         }
     }
-    #endregion
-
-    #region StealOwnership
-    private void StealOwner()
-    {
+#endregion
+#region StealOwnership
+    public void StealOwner() {
         if (!base.IsOwner)
             return;
-        if (pinchTracker != null && (pinchTracker.leftHandTriggerStatus || pinchTracker.rightHandTriggerStatus))
-        {
-            if (rayTarget != null)
-            {
+        if (pinchTracker != null && (pinchTracker.leftHandTriggerStatus || pinchTracker.rightHandTriggerStatus)) {
+            if (rayTarget != null) {
                 Collider[] item = Physics.OverlapSphere(rayTarget.transform.position, 0.01f, deleteLayer);
-                foreach (Collider collider in item)
-                {
+                foreach (Collider collider in item) {
                     NetworkObject nob = collider.gameObject.GetComponent<NetworkObject>();
-                    if(nob!=null && !nob.IsOwner)
-                    {
+                    if (nob != null && !nob.IsOwner) {
                         ServerRequestOwnership(nob);
                     }
                 }
@@ -270,9 +268,8 @@ public class PlayerScript : NetworkBehaviour {
     }
 
     [ServerRpc]
-    private void ServerRequestOwnership(NetworkObject nob)
-    {
+    private void ServerRequestOwnership(NetworkObject nob) {
         nob.GiveOwnership(base.Owner);
     }
-    #endregion
+#endregion
 }

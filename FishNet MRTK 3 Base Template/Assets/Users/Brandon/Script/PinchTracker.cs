@@ -13,6 +13,8 @@ public class PinchTracker : MonoBehaviour {
 
     private const float PinchTreshold = 0.95f;
 
+    private PlayerScript playerScript;
+
     [Header("Hands Status")]
     [Tooltip("To detect if left hand is currently pinching")]
     public bool leftHandTriggerStatus = false;
@@ -37,6 +39,8 @@ public class PinchTracker : MonoBehaviour {
     // Start is called before the first frame update
     void Start()
     {
+        playerScript = this.gameObject.GetComponent<PlayerScript>();
+        if (playerScript.isSpectator) this.enabled = false;
         GetHandControllerLookup();
         _HandsAggregatorSubsystem = XRSubsystemHelpers.GetFirstRunningSubsystem<HandsAggregatorSubsystem>();
     }
@@ -85,7 +89,8 @@ public class PinchTracker : MonoBehaviour {
                                                         out bool isPinching,
                                                         out float pinchAmount);
 
-        return progressDetectable && isPinching && pinchAmount > PinchTreshold;
+        //return progressDetectable && isPinching && pinchAmount > PinchTreshold;
+        return progressDetectable && isPinching;
     }
 
     private void GetHandPinchData() {

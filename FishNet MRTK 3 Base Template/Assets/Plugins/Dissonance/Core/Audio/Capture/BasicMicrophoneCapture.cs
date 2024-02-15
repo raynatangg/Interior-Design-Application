@@ -66,18 +66,21 @@ namespace Dissonance.Audio.Capture
                 Log.AssertAndThrowPossibleBug(_clip == null, "1BAD3E74-B451-4B7D-A9B9-35225BE55364", "Attempted to Start microphone capture, but capture is already running");
 
                 //Early exit if there are no microphones connected
+
+#if !UNITY_WEBGL
                 if (Log.AssertAndLogWarn(Microphone.devices.Length > 0, "No microphone detected; disabling voice capture"))
                     return null;
 
                 //Check the micName and default to null if it's invalid (all whitespace or not a known device)
                 _micName = ChooseMicName(inputMicName);
-
+#endif
 #if !NCRUNCH
                 Profiler.BeginSample("BasicMicrophoneCapture: GetDeviceCaps", this);
 #endif
                 int sampleRate;
                 try
                 {
+#if !UNITY_WEBGL
                     //Get device capabilities and choose a sample rate as close to 48000 as possible.
                     //If min and max are both zero that indicates we can use any sample rate
                     int minFreq;
@@ -85,7 +88,8 @@ namespace Dissonance.Audio.Capture
                     Microphone.GetDeviceCaps(_micName, out minFreq, out maxFreq);
                     sampleRate = minFreq == 0 && maxFreq == 0 ? 48000 : Mathf.Clamp(48000, minFreq, maxFreq);
                     Log.Debug("GetDeviceCaps name=`{0}` min=`{1}` max=`{2}`", _micName, minFreq, maxFreq);
-                }
+#endif
+                    }
                 finally
                 {
 #if !NCRUNCH
@@ -98,6 +102,7 @@ namespace Dissonance.Audio.Capture
 #endif
                 try
                 {
+#if !UNITY_WEBGL
                     if (_clip != null)
                     {
                         Destroy(_clip);
@@ -112,6 +117,7 @@ namespace Dissonance.Audio.Capture
                         _micName = null;
                         return null;
                     }
+#endif
                 }
                 finally
                 {
@@ -155,7 +161,7 @@ namespace Dissonance.Audio.Capture
 #endif
             }
         }
-
+#if !UNITY_WEBGL
         [CanBeNull] private static string ChooseMicName([CanBeNull] string micName)
         {
             if (string.IsNullOrEmpty(micName))
@@ -169,7 +175,8 @@ namespace Dissonance.Audio.Capture
 
             return micName;
         }
-        #endregion
+#endif
+#endregion
 
         #region stop capture
         private void OnDestroy()
@@ -181,6 +188,7 @@ namespace Dissonance.Audio.Capture
             }
         }
 
+#if !UNITY_WEBGL
         public virtual void StopCapture()
         {
             Log.AssertAndThrowPossibleBug(_clip != null, "CDDAE69D-44DC-487F-9B69-4703B779400E", "Attempted to stop microphone capture, but it is already stopped");
@@ -214,7 +222,8 @@ namespace Dissonance.Audio.Capture
             AudioSettings.OnAudioConfigurationChanged -= OnAudioDeviceChanged;
             _audioDeviceChanged = false;
         }
-        #endregion
+#endif
+#endregion
 
         private void OnAudioDeviceChanged(bool deviceWasChanged)
         {
@@ -236,12 +245,14 @@ namespace Dissonance.Audio.Capture
             //Don't deliver any audio at all until microphone has initialised (i.e. delivered at least one sample)
             if (!_started)
             {
+#if !UNITY_WEBGL
                 _readHead = Microphone.GetPosition(_micName);
                 _started = _readHead > 0;
 
                 if (!_started)
                     return false;
-            }
+#endif
+                }
 
             // If the clip capacity is zero then something has gone horribly wrong! This can happen if the microphone hardware fails...
             // ...but we don't get an audio device reset event for some reason. Force the mic to reinitialize (hope it fixes the problem).
@@ -261,19 +272,24 @@ namespace Dissonance.Audio.Capture
 
             // If the microphone simply isn't recording at this point something has gone wrong, for example an external script has called Microphone.End
             // or something else has taken exclusive control of the mic. Force a reset and hope that fixes the issue.
+#if !UNITY_WEBGL
             if (!Microphone.IsRecording(_micName))
             {
                 Log.Warn("Microphone stopped recording for an unknown reason (possibly due to an external script calling `Microphone.End`");
                 return true;
             }
+#endif
 
             if (_subscribers.Count > 0)
             {
                 //There are subscribers - drain data from mic and pass it on to the subscribers
+#if !UNITY_WEBGL
                 DrainMicSamples();
+#endif
             }
             else
             {
+#if !UNITY_WEBGL
                 //No subscribers - discard the data in the mic input buffer
                 _readHead = Microphone.GetPosition(_micName);
                 _rawMicSamples.Reset();
@@ -284,11 +300,13 @@ namespace Dissonance.Audio.Capture
                     _microphoneDiagnosticOutput.Dispose();
                     _microphoneDiagnosticOutput = null;
                 }
+#endif
             }
 
             return false;
         }
 
+#if !UNITY_WEBGL
         private void DrainMicSamples()
         {
             // How many samples has the mic moved since the last time we read from it?
@@ -344,6 +362,7 @@ namespace Dissonance.Audio.Capture
                 _readBuffer.Free();
             }
         }
+#endif
 
         /// <summary>
         /// Given some samples consume them (as many as possible at a time) and send frames downstream (as frequently as possible)
@@ -409,7 +428,7 @@ namespace Dissonance.Audio.Capture
                     _subscribers[i].ReceiveMicrophoneData(segment, _format);
             }
         }
-        #endregion
+#endregion
 
         #region subscribers
         public void Subscribe(IMicrophoneSubscriber listener)
@@ -427,9 +446,11 @@ namespace Dissonance.Audio.Capture
         }
         #endregion
 
+#if !UNITY_WEBGL
         public void GetDevices([NotNull] List<string> output)
         {
             output.AddRange(Microphone.devices);
         }
+#endif
     }
 }

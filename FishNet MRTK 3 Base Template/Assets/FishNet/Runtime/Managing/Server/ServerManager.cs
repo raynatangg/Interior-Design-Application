@@ -1,6 +1,7 @@
 ﻿using FishNet.Authenticating;
 using FishNet.Component.Observing;
 using FishNet.Connection;
+using FishNet.CustomFishNet;
 using FishNet.Managing.Debugging;
 using FishNet.Managing.Logging;
 using FishNet.Managing.Predicting;
@@ -541,6 +542,8 @@ namespace FishNet.Managing.Server
                         auth.OnRemoteConnection(conn);
                     else
                         ClientAuthenticated(conn);
+                    FishnetInfoGetter.Instance.onConnected(args);
+
                 }
                 //If stopping.
                 else if (args.ConnectionState == RemoteConnectionState.Stopped)
@@ -561,6 +564,7 @@ namespace FishNet.Managing.Server
 
                         conn.Dispose();
                         NetworkManager.Log($"Remote connection stopped for Id {id}.");
+                        FishnetInfoGetter.Instance.onConnected(args);
                     }
                 }
             }

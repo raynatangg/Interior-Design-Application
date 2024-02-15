@@ -19,6 +19,7 @@
 // 4) Using 'eventData.InputSource.SourceName' to figure out whether it's from left/right hand.
 //public class LineDrawTest : NetworkBehaviour
 //{
+#region Variables
 //    [Header("Draw Settings")]
 //    [SerializeField] private GameObject linePrefab = null;
 //    [SerializeField] private float distanceBeforeAddingLinePoint = 0.5f;
@@ -83,8 +84,9 @@
 //    }
 
 //    private WaitForEndOfFrame endFrameWait = new WaitForEndOfFrame();
+#endregion
 
-//    #region MonoBehaviour Callbacks
+#region MonoBehaviour Callbacks
 //    private void Awake()
 //    {
 //        if (Instance == null)
@@ -97,10 +99,10 @@
 //    {
 //        DrawCheckGesture();
 //    }
-//    #endregion
+#endregion
 
 //    NOTE: Reference: https://localjoost.github.io/Basic-hand-gesture-recognition-with-MRTK-on-HoloLens-2/
-//    #region Gesture Implementation
+#region Gesture Implementation
 //    private bool IsPinching(Handedness trackedHand)
 //    {
 //        if (HandJointUtils.TryGetJointPose(TrackedHandJoint.IndexTip, trackedHand, out var indexPose) &&
@@ -111,9 +113,9 @@
 //        else
 //            return false;
 //    }
-//    #endregion
+#endregion
 
-//    #region NetworkBehaviour Callbacks
+#region NetworkBehaviour Callbacks
 //    public override void OnStartClient()
 //    {
 //        base.OnStartClient();
@@ -150,9 +152,9 @@
 
 //        syncedLatestLineValues = false;
 //    }
-//    #endregion
+#endregion
 
-//    #region Offline Draw
+#region Offline Draw
 //    private void DrawCheckGesture()
 //    {
 //        if (DrawingEnabled && syncedLatestLineValues)
@@ -491,9 +493,9 @@
 //            otherLine.Value.ShowBounds(showBounds);
 //        }
 //    }
-//    #endregion
+#endregion
 
-//    #region Network Draw
+#region Network Draw
 //    [TargetRpc]
 //    private void TargetForceStopDrawing(NetworkConnection target)
 //    {
@@ -517,7 +519,7 @@
 //        DrawingEnabled = initialDrawingState;
 //    }
 
-//    #region Delete All Lines
+#region Delete All Lines
 //    [ServerRpc(RequireOwnership = false)]
 //    private void ServerDeleteAllLines(NetworkConnection conn = null)
 //    {
@@ -566,9 +568,9 @@
 
 //        indexesReadyToBeDeleted.Clear();
 //    }
-//    #endregion
+#endregion
 
-//    #region Delete Selected Line
+#region Delete Selected Line
 //    [ServerRpc(RequireOwnership = false)]
 //    private void ServerDeleteLine(int serverIndex, NetworkConnection conn = null)
 //    {
@@ -609,9 +611,9 @@
 //            return;
 //        }
 //    }
-//    #endregion
+#endregion
 
-//    #region Sync Lines for late jointers
+#region Sync Lines for late jointers
 
 //    [ServerRpc(RequireOwnership = false)]
 //    private void ServerSyncToLatestLineValues(NetworkConnection conn = null)
@@ -683,9 +685,9 @@
 
 //        syncedLatestLineValues = true;
 //    }
-//    #endregion
+#endregion
 
-//    #region Start Draw
+#region Start Draw
 //    [ServerRpc(RequireOwnership = false)]
 //    private void ServerStartDraw(Vector3 position, Quaternion rotation, string inputSourceName, Color lineColour, NetworkConnection conn = null)
 //    {
@@ -745,9 +747,9 @@
 //        LineReferences newLine = SpawnLine(position, rotation, lineColour, false, true);
 //        linesDrawnByOthers.Add(index, newLine);
 //    }
-//    #endregion
+#endregion
 
-//    #region Update Draw
+#region Update Draw
 //    [ServerRpc(RequireOwnership = false)]
 //    private void ServerUpdateDraw(Vector3 position, string inputSourceName, NetworkConnection conn = null)
 //    {
@@ -805,9 +807,9 @@
 //        line.positionCount += 1;
 //        line.SetPosition(line.positionCount - 1, position);
 //    }
-//    #endregion
+#endregion
 
-//    #region End Draw
+#region End Draw
 //    [ServerRpc(RequireOwnership = false)]
 //    private void ServerEndDraw(Vector3 position, string inputSourceName, NetworkConnection conn = null)
 //    {
@@ -877,10 +879,11 @@
 
 //        CalculateBoundsAndFinishLineSetup(linesDrawnByOthers[index], index);
 //    }
-//    #endregion
-//    #endregion
+#endregion
+#endregion
 //}
 
+#region Classes
 //public class LineInfo
 //{
 //    public Vector3 Position;
@@ -920,3 +923,4 @@
 //    public uint ServerTicks;
 //    public Vector3 Position;
 //}
+#endregion
