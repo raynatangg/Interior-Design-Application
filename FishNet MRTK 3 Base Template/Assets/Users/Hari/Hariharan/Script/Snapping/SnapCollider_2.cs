@@ -125,7 +125,7 @@ public class SnapCollider_2 : NetworkBehaviour
         SetRedObserverRPC(objID);
     }
 
-    [ObserversRpc]
+    [ObserversRpc(BufferLast = true)]
     private void SetRedObserverRPC(int objID)
     {
         if (networkObject.ObjectId == objID)
@@ -150,7 +150,7 @@ public class SnapCollider_2 : NetworkBehaviour
         SetGreenObserverRPC( objID);
     }
 
-    [ObserversRpc]
+    [ObserversRpc(BufferLast = true)]
     private void SetGreenObserverRPC(int objID)
     {
         if (networkObject.ObjectId == objID)
@@ -176,7 +176,7 @@ public class SnapCollider_2 : NetworkBehaviour
         SetRemoveObserverRPC( objID);
     }
 
-    [ObserversRpc]
+    [ObserversRpc(BufferLast = true)]
     private void SetRemoveObserverRPC(int objID)
     {
         if (networkObject.ObjectId == objID)
@@ -202,7 +202,7 @@ public class SnapCollider_2 : NetworkBehaviour
         freezeContraints(objID);
     }
 
-    [ObserversRpc]
+    [ObserversRpc(BufferLast = true)]
     private void freezeContraints(int objID)
     {
         if (networkObject.ObjectId == objID)
@@ -243,7 +243,7 @@ public class SnapCollider_2 : NetworkBehaviour
         OnClickedWhenGreenOB_RPC(objID);
     }
 
-    [ObserversRpc]
+    [ObserversRpc(BufferLast = true)]
     private void OnClickedWhenGreenOB_RPC(int objID)
     {
         if (networkObject.ObjectId == objID)
@@ -265,7 +265,7 @@ public class SnapCollider_2 : NetworkBehaviour
     {
         UnpinOb_RPC(objID);
     }
-    [ObserversRpc]
+    [ObserversRpc(BufferLast = true)]
     private void UnpinOb_RPC(int objID)
     {
         if (networkObject.ObjectId == objID)
