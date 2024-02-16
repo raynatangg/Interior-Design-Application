@@ -163,7 +163,7 @@ public class snapCollider : NetworkBehaviour
             isPinned = true;
     }
 
-    [ObserversRpc(BufferLast = true)]
+    [ObserversRpc]
     private void TurnRedRPC(int objID)
     {
         if (networkObject.ObjectId == objID)
@@ -183,7 +183,7 @@ public class snapCollider : NetworkBehaviour
             ToAllRPC(objID);
     }
 
-    [ObserversRpc(BufferLast = true)]
+    [ObserversRpc]
     private void ToAllRPC(int objID)
     {
         if (networkObject.ObjectId == objID)

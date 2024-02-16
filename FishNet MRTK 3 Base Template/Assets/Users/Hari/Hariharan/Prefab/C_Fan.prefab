@@ -21314,6 +21314,18 @@ MonoBehaviour:
   m_FirstSelectEntered:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 3282783698802679656}
+        m_TargetAssemblyTypeName: SpawnedObjectScript, Assembly-CSharp
+        m_MethodName: ObjectBeingDelete
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 6578625228317662309}
         m_TargetAssemblyTypeName: SetActiveTag, Assembly-CSharp
         m_MethodName: SetOnTag
@@ -21331,7 +21343,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 5509058761083572991}
         m_TargetAssemblyTypeName: SnapCollider_2, Assembly-CSharp
-        m_MethodName: OnManipulationEnded
+        m_MethodName: OnClickedWhenGreen
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -21343,7 +21355,7 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 5509058761083572991}
         m_TargetAssemblyTypeName: SnapCollider_2, Assembly-CSharp
-        m_MethodName: OnClickedWhenGreen
+        m_MethodName: OnManipulationEnded
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -21732,6 +21744,7 @@ MonoBehaviour:
   _addedNetworkObject: {fileID: 6596561190441284032}
   _networkObjectCache: {fileID: 6596561190441284032}
   objData: {fileID: 11400000, guid: 2dbfd18579e5eab499aae1a6dc238086, type: 2}
+  isSnap: 0
 --- !u!114 &8689891924444782223
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25898,6 +25911,7 @@ MonoBehaviour:
   UnpinBtn: {fileID: 1551996356190347}
   ColorPanel: {fileID: 5853859453430734881}
   currentColor: 
+  spawnedObjectScript: {fileID: 3282783698802679656}
 --- !u!1 &5352853132704582255
 GameObject:
   m_ObjectHideFlags: 0

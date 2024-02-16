@@ -201,7 +201,7 @@ public class PlayerButton : Singleton<PlayerButton>
         currentPlayerView = pos;
         //// Add your custom logic here based on the player
 
-        Transform childTransform = parentObject.transform.Find(childObjectName);
+        Transform childTransform = parentObject.transform.Find("Generic Male Avatar").transform.Find(childObjectName);
 
         // Check if the child GameObject is found
         if (childTransform != null)

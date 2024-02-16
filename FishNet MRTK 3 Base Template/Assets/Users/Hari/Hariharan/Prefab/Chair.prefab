@@ -22090,6 +22090,18 @@ MonoBehaviour:
   m_FirstSelectEntered:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: -3662120007050713338}
+        m_TargetAssemblyTypeName: SpawnedObjectScript, Assembly-CSharp
+        m_MethodName: ObjectBeingDelete
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 8071220341362219856}
         m_TargetAssemblyTypeName: SetActiveTag, Assembly-CSharp
         m_MethodName: SetOnTag
@@ -22512,6 +22524,7 @@ MonoBehaviour:
   _addedNetworkObject: {fileID: 321111302357546655}
   _networkObjectCache: {fileID: 321111302357546655}
   objData: {fileID: 11400000, guid: 444aa7c5f12cf05449967ebd053e4df1, type: 2}
+  isSnap: 0
 --- !u!114 &-4048588331505430329
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35218,6 +35231,7 @@ MonoBehaviour:
   UnpinBtn: {fileID: 5106774507980989196}
   ColorPanel: {fileID: 4797321618204963783}
   currentColor: 
+  spawnedObjectScript: {fileID: -3662120007050713338}
 --- !u!4 &8918792801924881836 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5988674845299150918, guid: 983e82a1949e5f4408bd28e55adabcf0, type: 3}
