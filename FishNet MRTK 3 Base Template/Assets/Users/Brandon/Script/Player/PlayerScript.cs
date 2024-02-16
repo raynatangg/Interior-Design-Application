@@ -123,7 +123,6 @@ public class PlayerScript : NetworkBehaviour {
 
         if (isSpectator) return;
         ServerBroadCasting.Instance.onClientReceiveSpawnObjApproval += TurnOffLoadingPanel;
-        PlayerInstance.instance.playerScript = this;
 
         foreach (InventoryButton button in inventoryPanel.inventoryButtons) {
             PressableButton mrtkButtonScript = button.buttonObj;
@@ -190,7 +189,7 @@ public class PlayerScript : NetworkBehaviour {
         inventoryHighlight.SetActive(false);
         colorPalateHighlight.SetActive(false);
         if (currentState == TypeOfState.Inventory) {
-            colorPalateHighlight.SetActive(false);
+            inventoryHighlight.SetActive(true);
         } else if (currentState == TypeOfState.Drawing) {
             colorPalateHighlight.SetActive(true);
         }

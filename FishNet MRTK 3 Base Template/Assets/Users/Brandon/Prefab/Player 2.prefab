@@ -1359,18 +1359,6 @@ PrefabInstance:
       propertyPath: <OnClicked>k__BackingField.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
       objectReference: {fileID: 23550197417638148}
-    - target: {fileID: 1662176057117373511, guid: 600df1db2fbeaa54ea666ff86b9b750a, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.12362263
-      objectReference: {fileID: 0}
-    - target: {fileID: 1662176057117373511, guid: 600df1db2fbeaa54ea666ff86b9b750a, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.0016
-      objectReference: {fileID: 0}
-    - target: {fileID: 2409082416024946617, guid: 600df1db2fbeaa54ea666ff86b9b750a, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.0499
-      objectReference: {fileID: 0}
     - target: {fileID: 3124806799608818056, guid: 600df1db2fbeaa54ea666ff86b9b750a, type: 3}
       propertyPath: <OnClicked>k__BackingField.m_PersistentCalls.m_Calls.Array.data[2].m_Target
       value: 
@@ -1383,9 +1371,13 @@ PrefabInstance:
       propertyPath: <OnClicked>k__BackingField.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
       objectReference: {fileID: 711722579150803555}
-    - target: {fileID: 3807451883235292588, guid: 600df1db2fbeaa54ea666ff86b9b750a, type: 3}
-      propertyPath: m_IsActive
-      value: 1
+    - target: {fileID: 3744217705237524795, guid: 600df1db2fbeaa54ea666ff86b9b750a, type: 3}
+      propertyPath: <OnClicked>k__BackingField.m_PersistentCalls.m_Calls.Array.data[2].m_Target
+      value: 
+      objectReference: {fileID: 5425574842556215128}
+    - target: {fileID: 3744217705237524795, guid: 600df1db2fbeaa54ea666ff86b9b750a, type: 3}
+      propertyPath: <OnClicked>k__BackingField.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
+      value: SetActive
       objectReference: {fileID: 0}
     - target: {fileID: 5672662898380618733, guid: 600df1db2fbeaa54ea666ff86b9b750a, type: 3}
       propertyPath: <IsNested>k__BackingField
@@ -1399,10 +1391,6 @@ PrefabInstance:
       propertyPath: <ParentNetworkObject>k__BackingField
       value: 
       objectReference: {fileID: 8171959207383885181}
-    - target: {fileID: 6209154867034655300, guid: 600df1db2fbeaa54ea666ff86b9b750a, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.0183
-      objectReference: {fileID: 0}
     - target: {fileID: 6688273996169662656, guid: 600df1db2fbeaa54ea666ff86b9b750a, type: 3}
       propertyPath: <OnClicked>k__BackingField.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -1411,14 +1399,18 @@ PrefabInstance:
       propertyPath: <OnClicked>k__BackingField.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
       objectReference: {fileID: 23550197417638148}
+    - target: {fileID: 6688273996169662656, guid: 600df1db2fbeaa54ea666ff86b9b750a, type: 3}
+      propertyPath: <OnClicked>k__BackingField.m_PersistentCalls.m_Calls.Array.data[2].m_Target
+      value: 
+      objectReference: {fileID: 5425574842556215128}
+    - target: {fileID: 6688273996169662656, guid: 600df1db2fbeaa54ea666ff86b9b750a, type: 3}
+      propertyPath: <OnClicked>k__BackingField.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
+      value: SetActive
+      objectReference: {fileID: 0}
     - target: {fileID: 7173334153904322053, guid: 600df1db2fbeaa54ea666ff86b9b750a, type: 3}
       propertyPath: <OnClicked>k__BackingField.m_PersistentCalls.m_Calls.Array.data[2].m_Target
       value: 
       objectReference: {fileID: 711722579150803555}
-    - target: {fileID: 8500512282819897326, guid: 600df1db2fbeaa54ea666ff86b9b750a, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
