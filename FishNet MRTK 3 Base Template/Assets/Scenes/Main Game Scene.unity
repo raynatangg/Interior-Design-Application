@@ -839,6 +839,11 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 126
   m_CollisionDetection: 1
+--- !u!1 &337045578 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2558874341882171849, guid: dfd81a89f19e1d242bd5660cc5c4d75c, type: 3}
+  m_PrefabInstance: {fileID: 1568352256}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &339589388
 GameObject:
   m_ObjectHideFlags: 0
@@ -1530,6 +1535,7 @@ MonoBehaviour:
   _componentIndexCache: 0
   _addedNetworkObject: {fileID: 688341478}
   _networkObjectCache: {fileID: 688341478}
+  playerScript: {fileID: 0}
   deleteObj: {fileID: 0}
 --- !u!1 &721185997
 GameObject:
@@ -2400,8 +2406,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f9eb3d299cea044a83b2500c0757c0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _textMeshPro: {fileID: 0}
-  _popupPanel: {fileID: 0}
+  _textMeshPro: {fileID: 1158510625}
+  _popupPanel: {fileID: 337045578}
 --- !u!114 &1094254539
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2511,10 +2517,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c313cc2d6f094fb42a8479bb49d9e50e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isSpectator: 1
+  isSpectator: 0
   deviceCheck: {fileID: 721185997}
   EmptyCamera: {fileID: 1637390659}
   coachInitPos: {fileID: 1637390657}
+--- !u!114 &1158510625 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6279067773253320866, guid: dfd81a89f19e1d242bd5660cc5c4d75c, type: 3}
+  m_PrefabInstance: {fileID: 1568352256}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1226592911
 GameObject:
   m_ObjectHideFlags: 0
