@@ -7,29 +7,21 @@ using System;
 
 public class Drawing : NetworkBehaviour
 {
-    public handModes currentHandMode;
     public Material lineMaterial;
     public float lineWidth = 0.01f;
 
-    [SerializeField] private GameObject lineDrawPrefab;
     [SerializeField] private ColorChangeDraw colorChangingScript;
-    [SerializeField] private LayerMask deleteLayer;
     [SerializeField] private PlayerScript playerScript;
+    [SerializeField] private SpawnedObjectScript spawnedObjectScript;
+    [SerializeField] private GameObject lineDrawPrefab;
     [SerializeField] private GameObject currentLine;
-    [SerializeField] public GameObject rayTarget;
+    [SerializeField] private LayerMask deleteLayer;
 
     private PinchTracker pinching;
     private Transform leftHandClosePoint;
     private Transform rightHandClosePoint;
     private bool wasPinchingLastFrame = false;
     private Color currentColor;
-
-    public enum handModes
-    {
-        interact,
-        drawing,
-        erasing
-    }
 
     [System.Serializable]
     public struct DrawingData
@@ -67,7 +59,6 @@ public class Drawing : NetworkBehaviour
         switch (playerState)
         {
             case TypeOfState.Drawing:
-                currentHandMode = handModes.drawing;
                 DisableObjectManipulators();
                 if (currentlyPinching && !wasPinchingLastFrame)
                 {
@@ -82,15 +73,13 @@ public class Drawing : NetworkBehaviour
                     UpdateLocalDrawing(handPosition);
                 }
                 break;
-            //case TypeOfState.Deleting:
-            //    currentHandMode = handModes.erasing;
-            //    if (currentlyPinching)
-            //    {
-            //        Delete();
-            //    }               
-            //    break;
+            case TypeOfState.Deleting:
+                if (currentlyPinching)
+                {
+                    Delete();
+                }
+                break;
             default:
-                currentHandMode = handModes.interact;
                 EnableObjectManipulators();
                 playerScript.StealOwner();
 
@@ -171,10 +160,6 @@ public class Drawing : NetworkBehaviour
         CompleteDrawingServerRpc(currentDrawingId);
     }
 
-    public void Delete()
-    {
-        DespawnObject(currentDrawingId);
-    }
     #endregion
 
     #region Network Drawing
@@ -267,19 +252,23 @@ public class Drawing : NetworkBehaviour
             collider.center = bounds.center - drawingObject.transform.position;
             collider.size = bounds.size;
 
-            // Activate the delete button
             Transform deleteButton = drawingObject.transform.Find("DeleteBtn");
+            Transform playerTransform = Camera.main.transform;
             if (deleteButton != null) {
                 deleteButton.gameObject.SetActive(true);
 
-                // Position the delete button at the top right of the drawing
                 Vector3 topRight = bounds.center + new Vector3(bounds.extents.x, bounds.extents.y, 0);
                 deleteButton.position = drawingObject.transform.TransformPoint(topRight);
+
+                Vector3 toPlayer = playerTransform.position - deleteButton.position;
+                toPlayer.y = 0;
+                deleteButton.forward = -toPlayer.normalized;
             }
         }
     }
     #endregion
 
+    #region Handling ObjectManipulators
     private void EnableObjectManipulators()
     {
         foreach (var manipulator in FindObjectsOfType<ObjectManipulator>())
@@ -296,16 +285,12 @@ public class Drawing : NetworkBehaviour
                 manipulator.enabled = false;
         }
     }
+    #endregion
 
-    [ServerRpc(RequireOwnership = false)]
-    private void DespawnObject(int drawingId)
+    public void Delete()
     {
-        if (drawingsById.TryGetValue(drawingId, out GameObject drawingObject))
-        {
-            ServerManager.Despawn(drawingObject);
-        }  
+        spawnedObjectScript.ObjectBeingDelete();
     }
-
     public void ChangeDrawingColor(string colorName)
     {
         Color newColor = colorChangingScript.GetColorFromString(colorName);
