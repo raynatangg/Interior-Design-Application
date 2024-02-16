@@ -796,7 +796,7 @@ MonoBehaviour:
     playerID: -1
     playerType: 0
     playerPos: -1
-  isSpectator: 1
+  isSpectator: 0
   DissonanceComms: {fileID: 0}
 --- !u!114 &1706972632114179232
 MonoBehaviour:
@@ -826,7 +826,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c313cc2d6f094fb42a8479bb49d9e50e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isSpectator: 1
+  isSpectator: 0
   deviceCheck: {fileID: 4266133563975104607}
   EmptyCamera: {fileID: 0}
   coachInitPos: {fileID: 0}

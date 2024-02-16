@@ -123,6 +123,7 @@ public class PlayerScript : NetworkBehaviour {
 
         if (isSpectator) return;
         ServerBroadCasting.Instance.onClientReceiveSpawnObjApproval += TurnOffLoadingPanel;
+        PlayerInstance.instance.playerScript = this;
 
         foreach (InventoryButton button in inventoryPanel.inventoryButtons) {
             PressableButton mrtkButtonScript = button.buttonObj;

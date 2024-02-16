@@ -16,6 +16,8 @@ public class SpawnedObjectScript : NetworkBehaviour
     }
 
     public void ObjectBeingDelete() {
+        if (PlayerInstance.instance.playerScript.currentState != TypeOfState.Deleting) return;
+        if (PlayerInstance.instance.deleteObj == this.gameObject) return;
         objManipulator.enabled = false;
         SettingObjectToDelete();
 
