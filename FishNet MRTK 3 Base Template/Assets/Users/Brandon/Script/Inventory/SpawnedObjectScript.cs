@@ -10,11 +10,12 @@ public class SpawnedObjectScript : NetworkBehaviour
     public Model_SO objData;
     ObjectManipulator objManipulator;
 
-    [SyncVar(OnChange = nameof(Testing))] public bool isSnap = false;
+    public GameObject deleteButton;
     private void Start() {
         objManipulator = gameObject.GetComponent<ObjectManipulator>();
     }
 
+    #region Delete
     public void ObjectBeingDelete() {
         if (PlayerInstance.instance.playerScript.currentState != TypeOfState.Deleting) return;
         if (PlayerInstance.instance.deleteObj == this.gameObject) return;
@@ -31,7 +32,10 @@ public class SpawnedObjectScript : NetworkBehaviour
         PlayerInstance.instance.deleteObj = this.gameObject;
     }
 
-    private void Testing(bool prev, bool next, bool isServer) {
-
+    public void OnOffDeleteButton(bool state) {
+        if(deleteButton != null) {
+            deleteButton.SetActive(state);
+        }
     }
+    #endregion
 }
