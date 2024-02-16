@@ -36,7 +36,6 @@ public class SnapCollider_2 : NetworkBehaviour {
     
 
     private void OnTriggerEnter(Collider other) {
-        Debug.Log("Test");
         if (spawnedObjectScript.isSnap) return;
         switch (other.tag) {
             case "Ceiling":

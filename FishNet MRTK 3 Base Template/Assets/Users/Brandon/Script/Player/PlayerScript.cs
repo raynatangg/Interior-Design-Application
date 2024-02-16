@@ -122,6 +122,7 @@ public class PlayerScript : NetworkBehaviour {
         DissonanceComms = GameObject.Find("DissonanceSetup").GetComponent<DissonanceComms>();
 
         if (isSpectator) return;
+        PlayerInstance.instance.playerScript = this;
         ServerBroadCasting.Instance.onClientReceiveSpawnObjApproval += TurnOffLoadingPanel;
 
         foreach (InventoryButton button in inventoryPanel.inventoryButtons) {
