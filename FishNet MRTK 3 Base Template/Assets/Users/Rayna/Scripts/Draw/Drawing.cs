@@ -5,8 +5,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using System;
 
-public class Drawing : NetworkBehaviour
-{
+public class Drawing : NetworkBehaviour {
     public Material lineMaterial;
     public float lineWidth = 0.01f;
 
@@ -21,26 +20,24 @@ public class Drawing : NetworkBehaviour
     private Transform leftHandClosePoint;
     private Transform rightHandClosePoint;
     private bool wasPinchingLastFrame = false;
+    private bool isColorChosen;
     private Color currentColor;
 
     [System.Serializable]
-    public struct DrawingData
-    {
+    public struct DrawingData {
         public int DrawingId;
         public List<Vector3> Points;
         public Color Color;
         public float LineWidth;
     }
 
-    private void Start()
-    {
+    private void Start() {
         pinching = GetComponent<PinchTracker>();
+        isColorChosen = false;
     }
 
-    public override void OnStartClient()
-    {
-        if (!IsOwner)
-        {
+    public override void OnStartClient() {
+        if (!IsOwner) {
             GetComponent<Drawing>().enabled = false;
             return;
         }
@@ -50,83 +47,69 @@ public class Drawing : NetworkBehaviour
         CacheHandPoints();
     }
 
-    private void Update()
-    {
+    private void Update() {
         Vector3 handPosition = GetHandPosition();
         bool currentlyPinching = IsPinching();
 
         TypeOfState playerState = playerScript.currentState;
-        switch (playerState)
-        {
+        switch (playerState) {
             case TypeOfState.Drawing:
-                DisableObjectManipulators();
-                EnableDisableObjectsDeleteButton(false);
-                if (currentlyPinching && !wasPinchingLastFrame)
-                {
+            DisableObjectManipulators();
+            EnableDisableObjectsDeleteButton(false);
+            if (isColorChosen) {
+                if (currentlyPinching && !wasPinchingLastFrame) {
                     StartLocalDrawing(handPosition);
-                }
-                else if (!currentlyPinching && wasPinchingLastFrame)
-                {
+                } else if (!currentlyPinching && wasPinchingLastFrame) {
                     CompleteDrawing();
-                }
-                else if (currentlyPinching)
-                {
+                } else if (currentlyPinching) {
                     UpdateLocalDrawing(handPosition);
                 }
-                break;
+            }      
+            break;
             case TypeOfState.Deleting:
-                if (currentlyPinching)
-                {
-                    Delete();
-                }
-                break;
-            default:
-                EnableObjectManipulators();
+            if (currentlyPinching) {
                 EnableDisableObjectsDeleteButton(true);
-                playerScript.StealOwner();
+                Delete();
+            }
+            break;
+            default:
+            EnableObjectManipulators();
+            EnableDisableObjectsDeleteButton(false);
+            playerScript.StealOwner();
 
-                break;
+            break;
         }
         wasPinchingLastFrame = currentlyPinching;
     }
 
     #region Hand Data
-    private void CacheHandPoints()
-    {
+    private void CacheHandPoints() {
         GameObject leftHand = GameObject.Find("MRTK LeftHand Controller");
-        if (leftHand != null)
-        {
+        if (leftHand != null) {
             leftHandClosePoint = leftHand.transform.Find("IndexTip PokeInteractor/PokeReticle/RingVisual");
         }
 
         GameObject rightHand = GameObject.Find("MRTK RightHand Controller");
-        if (rightHand != null)
-        {
+        if (rightHand != null) {
             rightHandClosePoint = rightHand.transform.Find("IndexTip PokeInteractor/PokeReticle/RingVisual");
         }
     }
 
-    private Vector3 GetHandPosition()
-    {
-        if (pinching.leftHandTriggerStatus && leftHandClosePoint != null)
-        {
+    private Vector3 GetHandPosition() {
+        if (pinching.leftHandTriggerStatus && leftHandClosePoint != null) {
             return leftHandClosePoint.position;
-        }
-        else if (pinching.rightHandTriggerStatus && rightHandClosePoint != null)
-        {
+        } else if (pinching.rightHandTriggerStatus && rightHandClosePoint != null) {
             return rightHandClosePoint.position;
         }
         return Vector3.zero;
     }
 
-    private bool IsPinching()
-    {
+    private bool IsPinching() {
         return pinching != null && (pinching.leftHandTriggerStatus || pinching.rightHandTriggerStatus);
     }
     #endregion
 
-    private int GenerateDrawingId()
-    {
+    private int GenerateDrawingId() {
         Guid guid = Guid.NewGuid();
         int hash = guid.GetHashCode();
 
@@ -136,13 +119,11 @@ public class Drawing : NetworkBehaviour
 
     #region Local Drawing
     [SerializeField] private int currentDrawingId;
-    private void StartLocalDrawing(Vector3 startPosition)
-    {
+    private void StartLocalDrawing(Vector3 startPosition) {
         if (!IsOwner) return;
         currentDrawingId = GenerateDrawingId();
 
-        DrawingData data = new DrawingData
-        {
+        DrawingData data = new DrawingData {
             DrawingId = currentDrawingId,
             Points = new List<Vector3> { startPosition },
             Color = currentColor,
@@ -152,13 +133,11 @@ public class Drawing : NetworkBehaviour
         RequestSpawnDrawingServerRpc(data, base.Owner);
     }
 
-    private void UpdateLocalDrawing(Vector3 currentPosition)
-    {
+    private void UpdateLocalDrawing(Vector3 currentPosition) {
         UpdateDrawingServerRpc(currentDrawingId, currentPosition);
     }
 
-    private void CompleteDrawing()
-    {
+    private void CompleteDrawing() {
         CompleteDrawingServerRpc(currentDrawingId);
     }
 
@@ -168,12 +147,10 @@ public class Drawing : NetworkBehaviour
     public Dictionary<int, GameObject> drawingsById = new Dictionary<int, GameObject>();
 
     [ServerRpc(RequireOwnership = false)]
-    private void RequestSpawnDrawingServerRpc(DrawingData data, NetworkConnection conn)
-    {
+    private void RequestSpawnDrawingServerRpc(DrawingData data, NetworkConnection conn) {
         GameObject newDrawing = Instantiate(lineDrawPrefab);
         LineRenderer lr = newDrawing.GetComponent<LineRenderer>();
-        if (lr != null)
-        {
+        if (lr != null) {
             lr.material = new Material(lineMaterial);
             lr.material.color = data.Color;
             lr.startWidth = lr.endWidth = data.LineWidth;
@@ -187,25 +164,20 @@ public class Drawing : NetworkBehaviour
         BroadcastStartDrawingObserversRpc(data.DrawingId, newDrawing);
     }
     [ObserversRpc(BufferLast = true)]
-    private void BroadcastStartDrawingObserversRpc(int drawingID, GameObject go)
-    {
+    private void BroadcastStartDrawingObserversRpc(int drawingID, GameObject go) {
         drawingsById[drawingID] = go;
     }
 
     [ServerRpc(RequireOwnership = false)]
-    private void UpdateDrawingServerRpc(int drawingId, Vector3 newPosition)
-    {
-        if (drawingsById.TryGetValue(drawingId, out GameObject drawingObject))
-        {
+    private void UpdateDrawingServerRpc(int drawingId, Vector3 newPosition) {
+        if (drawingsById.TryGetValue(drawingId, out GameObject drawingObject)) {
             LineRenderer lineRenderer = drawingObject.GetComponent<LineRenderer>();
-            if (lineRenderer != null)
-            {
+            if (lineRenderer != null) {
                 lineRenderer.positionCount += 1;
                 lineRenderer.SetPosition(lineRenderer.positionCount - 1, newPosition);
 
                 Vector3[] updatedPoints = new Vector3[lineRenderer.positionCount];
-                for (int i = 0; i < lineRenderer.positionCount; i++)
-                {
+                for (int i = 0; i < lineRenderer.positionCount; i++) {
                     updatedPoints[i] = lineRenderer.GetPosition(i);
                 }
 
@@ -215,40 +187,32 @@ public class Drawing : NetworkBehaviour
     }
 
     [ObserversRpc(BufferLast = true)]
-    private void UpdateDrawingObserversRpc(int drawingId, Vector3[] points, Color color, float lineWidth)
-    {
-        if (drawingsById.TryGetValue(drawingId, out GameObject drawingObject))
-        {
+    private void UpdateDrawingObserversRpc(int drawingId, Vector3[] points, Color color, float lineWidth) {
+        if (drawingsById.TryGetValue(drawingId, out GameObject drawingObject)) {
             LineRenderer lr = drawingObject.GetComponent<LineRenderer>();
-            if (lr != null)
-            {
+            if (lr != null) {
                 lr.positionCount = points.Length;
-                lr.SetPositions(points); 
+                lr.SetPositions(points);
                 lr.material.color = color;
-                lr.startWidth = lr.endWidth = lineWidth; 
+                lr.startWidth = lr.endWidth = lineWidth;
             }
         }
     }
 
     [ServerRpc(RequireOwnership = false)]
-    private void CompleteDrawingServerRpc(int drawingId)
-    {
-        if (drawingsById.TryGetValue(drawingId, out GameObject drawingObject))
-        {
+    private void CompleteDrawingServerRpc(int drawingId) {
+        if (drawingsById.TryGetValue(drawingId, out GameObject drawingObject)) {
             CompleteDrawingObserversRpc(drawingObject);
         }
     }
 
     [ObserversRpc(BufferLast = true)]
-    private void CompleteDrawingObserversRpc(GameObject drawingObject)
-    {
+    private void CompleteDrawingObserversRpc(GameObject drawingObject) {
         LineRenderer lr = drawingObject.GetComponent<LineRenderer>();
-        if (lr != null)
-        {
+        if (lr != null) {
             BoxCollider collider = drawingObject.GetComponent<BoxCollider>() ?? drawingObject.AddComponent<BoxCollider>();
             Bounds bounds = new Bounds(lr.GetPosition(0), Vector3.zero);
-            for (int i = 0; i < lr.positionCount; i++)
-            {
+            for (int i = 0; i < lr.positionCount; i++) {
                 bounds.Encapsulate(lr.GetPosition(i));
             }
             collider.center = bounds.center - drawingObject.transform.position;
@@ -271,18 +235,14 @@ public class Drawing : NetworkBehaviour
     #endregion
 
     #region Handling ObjectManipulators
-    private void EnableObjectManipulators()
-    {
-        foreach (var manipulator in FindObjectsOfType<ObjectManipulator>())
-        {
+    private void EnableObjectManipulators() {
+        foreach (var manipulator in FindObjectsOfType<ObjectManipulator>()) {
             manipulator.enabled = true;
         }
     }
 
-    private void DisableObjectManipulators()
-    {
-        foreach (var manipulator in FindObjectsOfType<ObjectManipulator>())
-        {
+    private void DisableObjectManipulators() {
+        foreach (var manipulator in FindObjectsOfType<ObjectManipulator>()) {
             if (manipulator.gameObject != currentLine || manipulator.gameObject == currentLine)
                 manipulator.enabled = false;
         }
@@ -295,12 +255,11 @@ public class Drawing : NetworkBehaviour
     }
     #endregion
 
-    public void Delete()
-    {
+    public void Delete() {
         spawnedObjectScript.ObjectBeingDelete();
     }
-    public void ChangeDrawingColor(string colorName)
-    {
+    public void ChangeDrawingColor(string colorName) {
+        isColorChosen = true;
         Color newColor = colorChangingScript.GetColorFromString(colorName);
         currentColor = newColor;
     }
