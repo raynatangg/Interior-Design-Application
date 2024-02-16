@@ -27,14 +27,14 @@ public enum TypeOfState {
 
 
 public class PlayerScript : NetworkBehaviour {
-    public Transform InitialPos;
-    public Transform CameraSpec;
-
     public GameObject AvatarModeling;
-
     public TypeOfState currentState;
     #region Hands
+    [Header("Hands Setting")]
     GameObject leftHandClosePoint, leftHandFarPoint, rightHandClosePoint, rightHandFarPoint;
+    [SerializeField] PinchTracker pinchTracker;
+    [SerializeField] GameObject rayTarget;
+    [Space(0.5f)]
     #region Hand Menu Variables
     [Header("Hands Setting")]
     [SerializeField] HandConstraintPalmUp handMenu;
@@ -60,14 +60,20 @@ public class PlayerScript : NetworkBehaviour {
     #region Delete
     [Header("Delete")]
     [SerializeField] GameObject DeleteHighlight;
+    [SerializeField] LayerMask deleteLayer;
     [Space(0.5f)]
     #endregion
-    [SerializeField] PinchTracker pinchTracker;
-    [SerializeField] GameObject rayTarget;
-    [SerializeField] LayerMask deleteLayer;
-    [SerializeField] PressableButton quitButton;
+    #region Spectator Settings
+    [Header("Spectator Settings")]
+    public bool isSpectator;
     public Camera thirdPeronCamera;
-    #region Khais Function
+    public Transform InitialPos;
+    public Transform CameraSpec;
+    [Space(0.5f)]
+    #endregion
+    #region Local Player Initialized
+    [Header("Other Settings")]
+    [SerializeField] PressableButton quitButton;
     public PlayerInfoClass myPlayerInfoClass;
 
     public void InitPlayerInfo() {
@@ -81,31 +87,25 @@ public class PlayerScript : NetworkBehaviour {
         myPlayerInfoClass.playerPos = playerInfoClass.playerPos;
     }
 
-    public bool isSpectator;
-
-    public void LocalSetPlayerInfo()
-    {
+    public void LocalSetPlayerInfo() {
         myPlayerInfoClass.playerID = GetPlayerID();
         //#if UNITY_EDITOR || UNITY_WSA
-        if (isSpectator)
-        {
+        if (isSpectator) {
             myPlayerInfoClass.playerType = PlayerType.coach;
             AvatarModeling.SetActive(false);
-           // Vector3 localPosition = 
+            // Vector3 localPosition = 
             CameraSpec.position = InitialPos.position;
             CameraSpec.rotation = Quaternion.Euler(new Vector3(90f, 0f, 0f));
             GameObject go = GameObject.Find("CoachInitPos");
             gameObject.transform.localPosition = go.transform.localPosition;
 
-        }
-        else
-        {
+        } else {
             myPlayerInfoClass.playerType = PlayerType.player;
         }
         ServerBroadCasting.Instance.OnClientSendPlayerListData(myPlayerInfoClass.playerID, myPlayerInfoClass.playerType);
-//#elif UNITY_STANDALONE_WIN
-        
-//#endif
+        //#elif UNITY_STANDALONE_WIN
+
+        //#endif
         //myPlayerInfoClass.playerPos = playerInfoClass.playerPos;
     }
     public PlayerInfoClass GetPlayerInfo() {
@@ -114,8 +114,7 @@ public class PlayerScript : NetworkBehaviour {
     public int GetPlayerID() {
         return base.Owner.ClientId;
     }
-#endregion
-
+    #endregion
     public override void OnStartClient() {
         base.OnStartClient();
         if (!IsOwner) {
@@ -123,24 +122,23 @@ public class PlayerScript : NetworkBehaviour {
             return;
         }
         LocalSetPlayerInfo();
-
         DissonanceComms = GameObject.Find("DissonanceSetup").GetComponent<DissonanceComms>();
-
         if (isSpectator) return;
+        #region Non Spectator Set Up
         PlayerInstance.instance.playerScript = this;
         ServerBroadCasting.Instance.onClientReceiveSpawnObjApproval += TurnOffLoadingPanel;
-
+        #region Adding Listener
         foreach (InventoryButton button in inventoryPanel.inventoryButtons) {
             PressableButton mrtkButtonScript = button.buttonObj;
             mrtkButtonScript.OnClicked.AddListener(SpawnObject);
         }
-
         handMenu.OnFirstHandDetected.AddListener(delegate { OnOffPanel(handMenuContent); });
         handMenu.OnLastHandLost.AddListener(delegate { OnOffPanel(handMenuContent); });
         inventoryButtonOnHandMenu.OnClicked.AddListener(delegate { OnOffPanel(inventoryPanel.inventoryContent, true, true); });
         colorPalateButtonOnHandMenu.OnClicked.AddListener(delegate { OnOffPanel(colorPalateContentPanel, true, true); });
         quitButton.OnClicked.AddListener(delegate { NetworkManager.ClientManager.StopConnection(); });
-
+        #endregion
+        #region Right Hand
         GameObject rightHand = GameObject.Find("MRTK RightHand Controller");
         GameObject rightHandIndexTipPokeInteractor = rightHand.transform.Find("IndexTip PokeInteractor").gameObject;
         GameObject rightHandIndexTipPokeInteractorPokeReticle = rightHandIndexTipPokeInteractor.transform.Find("PokeReticle").gameObject;
@@ -149,7 +147,8 @@ public class PlayerScript : NetworkBehaviour {
         GameObject rightHandFarRay = rightHand.transform.Find("Far Ray").gameObject;
         GameObject rightHandFarRayRayReticle = rightHandFarRay.transform.Find("RayReticle").gameObject;
         rightHandFarPoint = rightHandFarRayRayReticle.transform.Find("RingVisual").gameObject;
-
+        #endregion
+        #region Left Hand
         GameObject leftHand = GameObject.Find("MRTK LeftHand Controller");
         GameObject leftHandIndexTipPokeInteractor = leftHand.transform.Find("IndexTip PokeInteractor").gameObject;
         GameObject leftHandIndexTipPokeInteractorPokeReticle = leftHandIndexTipPokeInteractor.transform.Find("PokeReticle").gameObject;
@@ -158,20 +157,21 @@ public class PlayerScript : NetworkBehaviour {
         GameObject leftHandFarRay = leftHand.transform.Find("Far Ray").gameObject;
         GameObject leftHandFarRayRayReticle = leftHandFarRay.transform.Find("RayReticle").gameObject;
         leftHandFarPoint = leftHandFarRayRayReticle.transform.Find("RingVisual").gameObject;
+        #endregion
+        #endregion
     }
-
     void Update() {
         GetRayTarget();
         StealOwner();
     }
-#region Mic Control AKA Dissonance
+    #region Mic Control AKA Dissonance
     [SerializeField] DissonanceComms DissonanceComms;
 
     public void ToggleMuted(bool isMuted) {
         DissonanceComms.IsMuted = isMuted;
     }
-#endregion
-#region Panel Activation
+    #endregion
+    #region Panel Activation
     public void SwitchMode(int state) {
         if ((int)currentState == state) {
             currentState = TypeOfState.Default;
@@ -218,8 +218,8 @@ public class PlayerScript : NetworkBehaviour {
         }
     }
 
-#endregion
-#region Spawn
+    #endregion
+    #region Spawn
     private void SpawnObject() {
         inventoryPanel.ActivationButtons(false);
         inventoryPanel.ActiveLoadingPanel(true);
@@ -248,8 +248,8 @@ public class PlayerScript : NetworkBehaviour {
             inventoryPanel.errorPanel.SetActive(true);
         }
     }
-#endregion
-#region Ray Track
+    #endregion
+    #region Ray Track
     private void GetRayTarget() {
         if (pinchTracker.leftHandGotPinchData) {
             if (leftHandFarPoint.activeSelf == false) {
@@ -265,8 +265,8 @@ public class PlayerScript : NetworkBehaviour {
             }
         }
     }
-#endregion
-#region StealOwnership
+    #endregion
+    #region StealOwnership
     public void StealOwner() {
         if (!base.IsOwner)
             return;
@@ -287,5 +287,5 @@ public class PlayerScript : NetworkBehaviour {
     private void ServerRequestOwnership(NetworkObject nob) {
         nob.GiveOwnership(base.Owner);
     }
-#endregion
+    #endregion
 }
