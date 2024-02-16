@@ -21744,7 +21744,7 @@ MonoBehaviour:
   _addedNetworkObject: {fileID: 6596561190441284032}
   _networkObjectCache: {fileID: 6596561190441284032}
   objData: {fileID: 11400000, guid: 2dbfd18579e5eab499aae1a6dc238086, type: 2}
-  isSnap: 0
+  deleteButton: {fileID: 5928336711050773786}
 --- !u!114 &8689891924444782223
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27560,7 +27560,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &7765952858632826965
 Transform:
   m_ObjectHideFlags: 0

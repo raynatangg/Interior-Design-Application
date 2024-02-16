@@ -36,8 +36,6 @@ public class SnapCollider_2 : NetworkBehaviour {
     
 
     private void OnTriggerEnter(Collider other) {
-        Debug.Log("Test");
-        if (spawnedObjectScript.isSnap) return;
         switch (other.tag) {
             case "Ceiling":
             //must check thisif(obj.Ceiling)
@@ -132,7 +130,6 @@ public class SnapCollider_2 : NetworkBehaviour {
 
     [ServerRpc(RequireOwnership = false)]
     private void SetGreen(int objID) {
-        spawnedObjectScript.isSnap = true;
         SetGreenObserverRPC(objID);
     }
 

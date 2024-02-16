@@ -22524,7 +22524,7 @@ MonoBehaviour:
   _addedNetworkObject: {fileID: 6957337029301307342}
   _networkObjectCache: {fileID: 6957337029301307342}
   objData: {fileID: 11400000, guid: fe6606950a97a6f439e1ebab371951fc, type: 2}
-  isSnap: 0
+  deleteButton: {fileID: 8416437050683990645}
 --- !u!114 &6590718198294911297
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34518,6 +34518,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 7268022962848498811, guid: 10ef59517c853ba4a80cf2331a560f63, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7268022963301193097, guid: 10ef59517c853ba4a80cf2331a560f63, type: 3}
       propertyPath: m_Layer
       value: 10
@@ -34675,6 +34679,11 @@ PrefabInstance:
 --- !u!4 &8416437050164421780 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7268022964442858138, guid: 10ef59517c853ba4a80cf2331a560f63, type: 3}
+  m_PrefabInstance: {fileID: 1157430083435308558}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &8416437050683990645 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7268022962848498811, guid: 10ef59517c853ba4a80cf2331a560f63, type: 3}
   m_PrefabInstance: {fileID: 1157430083435308558}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2034371847488486436
