@@ -57,6 +57,11 @@ public class PlayerScript : NetworkBehaviour {
     [SerializeField] GameObject colorPalateHighlight;
     [Space(0.5f)]
     #endregion
+    #region Delete
+    [Header("Delete")]
+    [SerializeField] GameObject DeleteHighlight;
+    [Space(0.5f)]
+    #endregion
     [SerializeField] PinchTracker pinchTracker;
     [SerializeField] GameObject rayTarget;
     [SerializeField] LayerMask deleteLayer;
@@ -189,10 +194,13 @@ public class PlayerScript : NetworkBehaviour {
         //}
         inventoryHighlight.SetActive(false);
         colorPalateHighlight.SetActive(false);
+        DeleteHighlight.SetActive(false);
         if (currentState == TypeOfState.Inventory) {
             inventoryHighlight.SetActive(true);
         } else if (currentState == TypeOfState.Drawing) {
             colorPalateHighlight.SetActive(true);
+        } else if (currentState == TypeOfState.Deleting) {
+            DeleteHighlight.SetActive(true);
         }
     }
 
