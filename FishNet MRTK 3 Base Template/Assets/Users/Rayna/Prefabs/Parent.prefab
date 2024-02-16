@@ -1223,7 +1223,7 @@ MonoBehaviour:
   _addedNetworkObject: {fileID: 79157457399917648}
   _networkObjectCache: {fileID: 79157457399917648}
   objData: {fileID: 0}
-  isSnap: 0
+  deleteButton: {fileID: 249751424960605413}
 --- !u!1 &346596775238347809
 GameObject:
   m_ObjectHideFlags: 0

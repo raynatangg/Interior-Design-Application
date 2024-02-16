@@ -178,32 +178,19 @@ public class PlayerScript : NetworkBehaviour {
         } else {
             currentState = (TypeOfState)state;
         }
-
-        //if (currentState == TypeOfState.Default) {
-        //    inventoryHighlight.SetActive(false);
-        //    colorPalateHighlight.SetActive(false);
-        //} else if (currentState == TypeOfState.Inventory) {
-        //    inventoryHighlight.SetActive(true);
-        //    colorPalateHighlight.SetActive(false);
-        //} else if (currentState == TypeOfState.Drawing) {
-        //    inventoryHighlight.SetActive(false);
-        //    colorPalateHighlight.SetActive(true);
-        //} else if (currentState == TypeOfState.Deleting) {
-        //    inventoryHighlight.SetActive(false);
-        //    colorPalateHighlight.SetActive(false);
-        //}
         inventoryHighlight.SetActive(false);
         colorPalateHighlight.SetActive(false);
         DeleteHighlight.SetActive(false);
+        EnableDisableObjectsDeleteButton(false);
         if (currentState == TypeOfState.Inventory) {
             inventoryHighlight.SetActive(true);
         } else if (currentState == TypeOfState.Drawing) {
             colorPalateHighlight.SetActive(true);
         } else if (currentState == TypeOfState.Deleting) {
+            EnableDisableObjectsDeleteButton(true);
             DeleteHighlight.SetActive(true);
         }
     }
-
     public void OnOffPanel(GameObject panel, bool? wantFixPosition = false, bool? needRotate = false) {
         panel.SetActive(!panel.activeSelf);
         if (wantFixPosition == true) {
@@ -217,7 +204,11 @@ public class PlayerScript : NetworkBehaviour {
             }
         }
     }
-
+    private void EnableDisableObjectsDeleteButton(bool state) {
+        foreach (var obj in FindObjectsOfType<SpawnedObjectScript>()) {
+            obj.OnOffDeleteButton(state);
+        }
+    }
     #endregion
     #region Spawn
     private void SpawnObject() {
@@ -239,7 +230,7 @@ public class PlayerScript : NetworkBehaviour {
             Model_SO obj = inventoryPanel.spawnableItemList.FirstOrDefault(item => item.name == spawnData_BC.objName);
             Vector3 desiredPosition = Camera.main.transform.position + Camera.main.transform.forward * 1.5f;
             GameObject spawnedObj = Instantiate(obj.prefabModel, desiredPosition, Quaternion.identity);
-            spawnedObj.GetComponent<ColorAssigning>().newColor = obj.color;
+            //spawnedObj.GetComponent<ColorAssigning>().newColor = obj.color;
             spawnedObj.GetComponent<TagAssigning>().newtext = obj.tag;
             spawnedObj.transform.name = spawnData_BC.objName + Random.Range(0, 100);
             ServerManager.Spawn(spawnedObj);
