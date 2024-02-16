@@ -704,6 +704,5 @@ MonoBehaviour:
   _componentIndexCache: 0
   _addedNetworkObject: {fileID: 0}
   _networkObjectCache: {fileID: 0}
-  ntObj: {fileID: 0}
-  meshRenderers: []
   newColor: {r: 0, g: 0, b: 0, a: 0}
+  meshRenderers: []

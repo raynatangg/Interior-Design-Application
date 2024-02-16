@@ -1432,18 +1432,6 @@ MonoBehaviour:
           m_StringArgument: green
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 6239456420173102571}
-        m_TargetAssemblyTypeName: ColorChanging, Assembly-CSharp
-        m_MethodName: SendColor
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
   <OnEnabled>k__BackingField:
     m_PersistentCalls:
       m_Calls: []
@@ -3379,18 +3367,6 @@ MonoBehaviour:
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: white
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 6239456420173102571}
-        m_TargetAssemblyTypeName: ColorChanging, Assembly-CSharp
-        m_MethodName: SendColor
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
   <OnEnabled>k__BackingField:
@@ -6450,18 +6426,6 @@ MonoBehaviour:
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: blue
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 6239456420173102571}
-        m_TargetAssemblyTypeName: ColorChanging, Assembly-CSharp
-        m_MethodName: SendColor
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
   <OnEnabled>k__BackingField:
@@ -14324,18 +14288,6 @@ MonoBehaviour:
           m_StringArgument: yellow
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 6239456420173102571}
-        m_TargetAssemblyTypeName: ColorChanging, Assembly-CSharp
-        m_MethodName: SendColor
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
   <OnEnabled>k__BackingField:
     m_PersistentCalls:
       m_Calls: []
@@ -21153,13 +21105,13 @@ GameObject:
   - component: {fileID: 7888723134511110681}
   - component: {fileID: 7354748102179743458}
   - component: {fileID: 3844953869225894284}
-  - component: {fileID: 6631433756528589129}
   - component: {fileID: 3768304719400212329}
   - component: {fileID: 3282783698802679656}
   - component: {fileID: 8689891924444782223}
   - component: {fileID: 6239456420173102571}
   - component: {fileID: -5454594706756679970}
   - component: {fileID: -8382670035708548716}
+  - component: {fileID: 3326122194861108644}
   m_Layer: 10
   m_Name: C_Fan
   m_TagString: Untagged
@@ -21207,19 +21159,19 @@ MonoBehaviour:
   - {fileID: 8689891924444782223}
   - {fileID: 6239456420173102571}
   - {fileID: 3960007502046396690}
-  - {fileID: 5509058761083572991}
   <ParentNetworkObject>k__BackingField: {fileID: 0}
-  <ChildNetworkObjects>k__BackingField: []
+  <ChildNetworkObjects>k__BackingField:
+  - {fileID: 0}
   SerializedTransformProperties:
-    Position: {x: 0, y: 1, z: 0}
+    Position: {x: 0, y: 1, z: 2.83}
     Rotation: {x: 0, y: 0, z: 0, w: 1}
-    LocalScale: {x: 1, y: 1, z: 1}
+    LocalScale: {x: 0.45199, y: 0.45199, z: 0.45199}
   _isNetworked: 1
   _isGlobal: 0
   _initializeOrder: 0
   _defaultDespawnType: 0
   NetworkObserver: {fileID: 0}
-  <PrefabId>k__BackingField: 3
+  <PrefabId>k__BackingField: 4
   <SpawnableCollectionId>k__BackingField: 0
   _scenePathHash: 0
   <SceneId>k__BackingField: 0
@@ -21697,21 +21649,6 @@ MonoBehaviour:
   newMaterial: {fileID: 0}
   newOutline: {fileID: 0}
   newMaterials: []
---- !u!114 &6631433756528589129
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4112093541503700471}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3f1d7b3b09137a94b91d70f09c432f94, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  targetMaterial: {fileID: 2100000, guid: 89bb26bd5276cc145b3ae6e5c1a0dbc6, type: 2}
-  newColor: {r: 0.9811321, g: 0.3646849, b: 0.3646849, a: 1}
-  allRenderers: {fileID: 0}
 --- !u!114 &3768304719400212329
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21776,9 +21713,8 @@ MonoBehaviour:
   _componentIndexCache: 4
   _addedNetworkObject: {fileID: 6596561190441284032}
   _networkObjectCache: {fileID: 6596561190441284032}
-  ntObj: {fileID: 0}
-  meshRenderers: []
   newColor: {r: 0, g: 0, b: 0, a: 0}
+  meshRenderers: []
 --- !u!114 &-5454594706756679970
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21806,6 +21742,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   tagName: Ceiling
+--- !u!114 &3326122194861108644
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4112093541503700471}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c71fd7f855ec523429999fc4e14a1928, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _overrideType: 3
+  _updateHostVisibility: 1
+  _observerConditions: []
 --- !u!1 &4161127662705732098
 GameObject:
   m_ObjectHideFlags: 0
@@ -25901,9 +25852,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd43fc97a9d117e488c760600969b8ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _componentIndexCache: 6
+  _componentIndexCache: 0
   _addedNetworkObject: {fileID: 6596561190441284032}
-  _networkObjectCache: {fileID: 6596561190441284032}
+  _networkObjectCache: {fileID: 0}
   rb: {fileID: 7888723134511110681}
   obj: 0
   outline: {fileID: 2100000, guid: e6d3f0f32bbd6f34981071ebd8f05c83, type: 2}
@@ -25911,7 +25862,6 @@ MonoBehaviour:
   UnpinBtn: {fileID: 1551996356190347}
   ColorPanel: {fileID: 5853859453430734881}
   currentColor: 
-  spawnedObjectScript: {fileID: 3282783698802679656}
 --- !u!1 &5352853132704582255
 GameObject:
   m_ObjectHideFlags: 0
@@ -31310,18 +31260,6 @@ MonoBehaviour:
           m_StringArgument: red
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 6239456420173102571}
-        m_TargetAssemblyTypeName: ColorChanging, Assembly-CSharp
-        m_MethodName: SendColor
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
   <OnEnabled>k__BackingField:
     m_PersistentCalls:
       m_Calls: []
@@ -35401,18 +35339,6 @@ MonoBehaviour:
           m_StringArgument: cyan
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 6239456420173102571}
-        m_TargetAssemblyTypeName: ColorChanging, Assembly-CSharp
-        m_MethodName: SendColor
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
   <OnEnabled>k__BackingField:
     m_PersistentCalls:
       m_Calls: []
@@ -37895,18 +37821,6 @@ MonoBehaviour:
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: black
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 6239456420173102571}
-        m_TargetAssemblyTypeName: ColorChanging, Assembly-CSharp
-        m_MethodName: SendColor
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
   <OnEnabled>k__BackingField:

@@ -22,21 +22,21 @@ public class TagText : NetworkBehaviour //changing & syncing the text whenever c
     public void OnBtn()
     {
         //if(base.IsOwner)
-        SetupTagOnServer(networkObject.ObjectId, tagText.text);
+        SetupTagOnServer(tagText.text);
     }
 
     [ServerRpc(RequireOwnership = false)]//Req
-    void SetupTagOnServer(int objID, string tgText)
+    void SetupTagOnServer(string tgText)
     {
         
-            if (networkObject.ObjectId == objID)
-                ToAllRPC(objID, tgText);
+            
+                ToAllRPC( tgText);
     }
 
-    [ObserversRpc]
-    private void ToAllRPC(int objID, string tgText)
+    [ObserversRpc (BufferLast = true)]
+    private void ToAllRPC( string tgText)
     {
-        if (networkObject.ObjectId == objID)
+        
             tagText.text = tgText;
     }
 

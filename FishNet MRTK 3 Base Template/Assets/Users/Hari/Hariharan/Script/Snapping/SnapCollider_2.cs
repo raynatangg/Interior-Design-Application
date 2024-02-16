@@ -5,7 +5,8 @@ using System.Collections.Generic;
 using System.Security.Cryptography;
 using UnityEngine;
 
-public class SnapCollider_2 : NetworkBehaviour {
+public class SnapCollider_2 : NetworkBehaviour
+{
     private NetworkObject networkObject;
     [SerializeField]
     private Rigidbody rb;//to freeze the rotations
@@ -18,9 +19,16 @@ public class SnapCollider_2 : NetworkBehaviour {
     public GameObject ColorPanel;
 
     public string currentColor;
-    bool isCan = true;
 
-    [SerializeField] SpawnedObjectScript spawnedObjectScript;
+    //public bool isPinching = false;
+
+
+    //public void TurnOnPinching()
+    //{
+    //    isPinching = !isPinching;
+    //}
+
+    // [SerializeField] SpawnedObjectScript spawnedObjectScript;
 
     private void Start() // Get NTObject & Outline to change red to green and vice versa
     {
@@ -30,90 +38,172 @@ public class SnapCollider_2 : NetworkBehaviour {
         //allRenderers = GetComponent<AllRenderers>(); 
         outline = allRenderers.newOutline;
 
-        SetRed(networkObject.ObjectId);
+        //SetRed(networkObject.ObjectId);
+
+        Color outlineColor = outline.GetColor("_OutlineColor");
+        outlineColor = Color.red;
+        outlineColor.a = 0.4f;
+        outline.SetColor("_OutlineColor", outlineColor);
+        currentColor = "red";
+        ColorPanel.SetActive(false); // set the all panel active when touch green
+        UnpinBtn.SetActive(false);
     }
 
-    
 
+<<<<<<< Updated upstream
     private void OnTriggerEnter(Collider other) {
         switch (other.tag) {
+=======
+
+    private void OnTriggerEnter(Collider other)
+    {
+        //if (!isPinching)
+        //    return;
+        Debug.Log("Test_enter");
+        //if (spawnedObjectScript.isSnap) return;
+        switch (other.tag)
+        {
+>>>>>>> Stashed changes
             case "Ceiling":
-            //must check thisif(obj.Ceiling)
-            if (obj == ObjectType.Ceiling) {
-                //if (currentColor == "red")
-                SetGreen(networkObject.ObjectId);
-            }
-            break;
+                //must check thisif(obj.Ceiling)
+                if (obj == ObjectType.Ceiling)
+                {
+                    //if (currentColor == "red")
+                    SetGreen();
+                }
+                break;
             case "Floor":
-            //
-            if (obj == ObjectType.Floor) {
-                SetGreen(networkObject.ObjectId);
-            }
+                //
+                if (obj == ObjectType.Floor)
+                {
+                    SetGreen();
+                }
 
-            break;
+                break;
             case "Wall_Left_Right":
-            //
-            if (obj == ObjectType.Wall) {
-                SetGreen(networkObject.ObjectId);
-            }
+                //
+                if (obj == ObjectType.Wall)
+                {
+                    SetGreen();
+                }
 
-            break;
+                break;
             case "Wall_Front_Back":
-            //
-            if (obj == ObjectType.Wall) {
-                SetGreen(networkObject.ObjectId);
-            }
+                //
+                if (obj == ObjectType.Wall)
+                {
+                    SetGreen();
+                }
 
-            break;
+                break;
             default:
-            break;
+                break;
         }
     }
-    private void OnTriggerExit(Collider other) {
-        switch (other.tag) {
+
+    private void OnTriggerStay(Collider other)
+    {
+        //if (!isPinching)
+        //    return;
+        Debug.Log("Test_enter");
+        //if (spawnedObjectScript.isSnap) return;
+        switch (other.tag)
+        {
             case "Ceiling":
-            //must check thisif(obj.Ceiling)
-            if (obj == ObjectType.Ceiling) {
-
-                SetRed(networkObject.ObjectId);
-            }
-            break;
+                //must check thisif(obj.Ceiling)
+                if (obj == ObjectType.Ceiling)
+                {
+                    //if (currentColor == "red")
+                    OnManipulationEndedRPC();
+                }
+                break;
             case "Floor":
-            //
-            if (obj == ObjectType.Floor) {
-                SetRed(networkObject.ObjectId);
-            }
+                //
+                if (obj == ObjectType.Floor)
+                {
+                    OnManipulationEndedRPC();
+                }
 
-            break;
+                break;
             case "Wall_Left_Right":
-            //
-            if (obj == ObjectType.Wall) {
-                SetRed(networkObject.ObjectId);
-            }
+                //
+                if (obj == ObjectType.Wall)
+                {
+                    OnManipulationEndedRPC();
+                }
 
-            break;
+                break;
             case "Wall_Front_Back":
-            //
-            if (obj == ObjectType.Wall) {
-                SetRed(networkObject.ObjectId);
-            }
+                //
+                if (obj == ObjectType.Wall)
+                {
+                    OnManipulationEndedRPC();
+                }
 
-            break;
+                break;
             default:
-            break;
+                break;
+        }
+    }
+    private void OnTriggerExit(Collider other)
+    {
+        Debug.Log("Test_exit");
+        //if (!isPinching)
+        //    return;
+        switch (other.tag)
+        {
+            case "Ceiling":
+                //must check thisif(obj.Ceiling)
+                if (obj == ObjectType.Ceiling)
+                {
+
+                    SetRed();
+                }
+                break;
+            case "Floor":
+                //
+                if (obj == ObjectType.Floor)
+                {
+                    SetRed();
+                }
+
+                break;
+            case "Wall_Left_Right":
+                //
+                if (obj == ObjectType.Wall)
+                {
+                    SetRed();
+                }
+
+                break;
+            case "Wall_Front_Back":
+                //
+                if (obj == ObjectType.Wall)
+                {
+                    SetRed();
+                }
+
+                break;
+            default:
+                break;
         }
     }
 
 
 
     [ServerRpc(RequireOwnership = false)]
-    private void SetRed(int objID) {
-        SetRedObserverRPC(objID);
+    private void SetRed()
+    {
+        Debug.Log("Test_red_RPC");
+        SetRedObserverRPC();
     }
 
-    [ObserversRpc]
-    private void SetRedObserverRPC(int objID) {
-        if (networkObject.ObjectId == objID) {
+    [ObserversRpc(BufferLast = true)]
+    private void SetRedObserverRPC()
+    {
+        
+        
+            Debug.Log("Test_red_RPC_observer");
             Color outlineColor = outline.GetColor("_OutlineColor");
             outlineColor = Color.red;
             outlineColor.a = 0.4f;
@@ -123,19 +213,29 @@ public class SnapCollider_2 : NetworkBehaviour {
 
             ColorPanel.SetActive(false); // set the all panel active when touch green
             UnpinBtn.SetActive(false);
-        }
+        
 
     }
 
 
     [ServerRpc(RequireOwnership = false)]
+<<<<<<< Updated upstream
     private void SetGreen(int objID) {
         SetGreenObserverRPC(objID);
+=======
+    private void SetGreen()
+    {
+        Debug.Log("Test_green_RPC");
+        //spawnedObjectScript.isSnap = true;
+        SetGreenObserverRPC();
+>>>>>>> Stashed changes
     }
 
-    [ObserversRpc]
-    private void SetGreenObserverRPC(int objID) {
-        if (networkObject.ObjectId == objID) {
+    [ObserversRpc(BufferLast = true)]
+    private void SetGreenObserverRPC( )
+    {
+        
+            Debug.Log("Test_green_RPC_observer");
             Color outlineColor = outline.GetColor("_OutlineColor");
             outlineColor = Color.green;
             outlineColor.a = 0.4f;
@@ -145,94 +245,116 @@ public class SnapCollider_2 : NetworkBehaviour {
 
             ColorPanel.SetActive(true); // set the all panel active when touch green
             UnpinBtn.SetActive(true);
-        }
+        
 
 
     }
 
 
     [ServerRpc(RequireOwnership = false)]
-    public void SetRemoveColor(int objID) {
-        SetRemoveObserverRPC(objID);
+    public void SetRemoveColor()
+    {
+        Debug.Log("Test_remove_RPC");
+        SetRemoveObserverRPC();
     }
 
-    [ObserversRpc]
-    private void SetRemoveObserverRPC(int objID) {
-        if (networkObject.ObjectId == objID) {
+    [ObserversRpc(BufferLast = true)]
+    private void SetRemoveObserverRPC()
+    {
+       
+            Debug.Log("Test_remove_RPC_observer");
             Color outlineColor = outline.GetColor("_OutlineColor");
             outlineColor.a = 0.0f;
             outline.SetColor("_OutlineColor", outlineColor);
 
             currentColor = "noColor";
-        }
+        
 
     }
 
 
     public void OnManipulationEnded() //give to local click
     {
-        OnManipulationEndedRPC(networkObject.ObjectId);
+        OnManipulationEndedRPC();
     }
 
     [ServerRpc(RequireOwnership = false)]
-    public void OnManipulationEndedRPC(int objID) {
-        freezeContraints(objID);
+    public void OnManipulationEndedRPC()
+    {
+        Debug.Log("Test_manipulation_ended_RPC");
+        freezeContraints();
     }
 
-    [ObserversRpc]
-    private void freezeContraints(int objID) {
-        if (networkObject.ObjectId == objID) {
-            if (currentColor == "green") {
-                if (obj == ObjectType.Ceiling) {
+    [ObserversRpc(BufferLast = true)]
+    private void freezeContraints()
+    {
+        
+        
+            if (currentColor == "green")
+            {
+                if (obj == ObjectType.Ceiling)
+                {
                     rb.constraints = RigidbodyConstraints.FreezePositionY | RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
 
 
-                } else if (obj == ObjectType.Floor) {
+                }
+                else if (obj == ObjectType.Floor)
+                {
                     rb.constraints = RigidbodyConstraints.FreezePositionY | RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
 
-                } else if (obj == ObjectType.Wall) {
+                }
+                else if (obj == ObjectType.Wall)
+                {
                     rb.constraints = RigidbodyConstraints.FreezePositionZ | RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
                 }
-                SetRemoveColor(networkObject.ObjectId);
-            }
+                SetRemoveColor();
+            
         }
     }
 
 
 
 
-    public void OnClickedWhenGreen() {
-        OnClickedWhenGreenRPC(networkObject.ObjectId);
+    public void OnClickedWhenGreen()
+    {
+        OnClickedWhenGreenRPC();
     }
 
     [ServerRpc(RequireOwnership = false)]
-    public void OnClickedWhenGreenRPC(int objID) {
-        OnClickedWhenGreenOB_RPC(objID);
+    public void OnClickedWhenGreenRPC()
+    {
+        OnClickedWhenGreenOB_RPC();
     }
 
-    [ObserversRpc]
-    private void OnClickedWhenGreenOB_RPC(int objID) {
-        if (networkObject.ObjectId == objID) {
-            if ((currentColor == "green") || (currentColor == "noColor")) {
+    [ObserversRpc(BufferLast = true)]
+    private void OnClickedWhenGreenOB_RPC( )
+    {
+        
+            if ((currentColor == "green") || (currentColor == "noColor"))
+            {
                 ColorPanel.SetActive(true);
                 UnpinBtn.SetActive(true);
             }
-        }
+        
     }
 
-    public void Unpin() {
-        UnPinRPC(networkObject.ObjectId);
+    public void Unpin()
+    {
+        UnPinRPC();
     }
     [ServerRpc(RequireOwnership = false)]
-    private void UnPinRPC(int objID) {
-        UnpinOb_RPC(objID);
+    private void UnPinRPC()
+    {
+        UnpinOb_RPC();
     }
-    [ObserversRpc]
-    private void UnpinOb_RPC(int objID) {
-        if (networkObject.ObjectId == objID) {
+    [ObserversRpc(BufferLast = true)]
+    private void UnpinOb_RPC()
+    {
+        
+        
             rb.constraints = RigidbodyConstraints.None;
             ColorPanel.SetActive(false);
             UnpinBtn.SetActive(false);
-        }
+        
     }
 }
