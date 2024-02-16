@@ -181,13 +181,11 @@ public class PlayerScript : NetworkBehaviour {
         inventoryHighlight.SetActive(false);
         colorPalateHighlight.SetActive(false);
         DeleteHighlight.SetActive(false);
-        EnableDisableObjectsDeleteButton(false);
         if (currentState == TypeOfState.Inventory) {
             inventoryHighlight.SetActive(true);
         } else if (currentState == TypeOfState.Drawing) {
             colorPalateHighlight.SetActive(true);
         } else if (currentState == TypeOfState.Deleting) {
-            EnableDisableObjectsDeleteButton(true);
             DeleteHighlight.SetActive(true);
         }
     }
@@ -202,11 +200,6 @@ public class PlayerScript : NetworkBehaviour {
             } else {
                 panel.transform.LookAt(Camera.main.transform.position);
             }
-        }
-    }
-    private void EnableDisableObjectsDeleteButton(bool state) {
-        foreach (var obj in FindObjectsOfType<SpawnedObjectScript>()) {
-            obj.OnOffDeleteButton(state);
         }
     }
     #endregion

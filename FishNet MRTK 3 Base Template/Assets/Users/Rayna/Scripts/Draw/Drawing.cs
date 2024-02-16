@@ -60,6 +60,7 @@ public class Drawing : NetworkBehaviour
         {
             case TypeOfState.Drawing:
                 DisableObjectManipulators();
+                EnableDisableObjectsDeleteButton(false);
                 if (currentlyPinching && !wasPinchingLastFrame)
                 {
                     StartLocalDrawing(handPosition);
@@ -81,6 +82,7 @@ public class Drawing : NetworkBehaviour
                 break;
             default:
                 EnableObjectManipulators();
+                EnableDisableObjectsDeleteButton(true);
                 playerScript.StealOwner();
 
                 break;
@@ -283,6 +285,12 @@ public class Drawing : NetworkBehaviour
         {
             if (manipulator.gameObject != currentLine || manipulator.gameObject == currentLine)
                 manipulator.enabled = false;
+        }
+    }
+
+    private void EnableDisableObjectsDeleteButton(bool state) {
+        foreach (var obj in FindObjectsOfType<SpawnedObjectScript>()) {
+            obj.OnOffDeleteButton(state);
         }
     }
     #endregion
