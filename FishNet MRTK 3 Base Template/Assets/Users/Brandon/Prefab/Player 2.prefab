@@ -785,6 +785,7 @@ MonoBehaviour:
   colorPalateButtonOnHandMenu: {fileID: 3365014765204527120}
   colorPalateContentPanel: {fileID: 5425574842556215128}
   colorPalateHighlight: {fileID: 8797989905691767988}
+  DeleteHighlight: {fileID: 4484947272527815204}
   pinchTracker: {fileID: 1706972632114179232}
   rayTarget: {fileID: 0}
   deleteLayer:
@@ -1454,6 +1455,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c32e8a7644144f8419bb881ad588ed0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &4484947272527815204 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1945957580957531747, guid: 600df1db2fbeaa54ea666ff86b9b750a, type: 3}
+  m_PrefabInstance: {fileID: 2683254585313926215}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &5464803137207947248 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7992258401242141623, guid: 600df1db2fbeaa54ea666ff86b9b750a, type: 3}
