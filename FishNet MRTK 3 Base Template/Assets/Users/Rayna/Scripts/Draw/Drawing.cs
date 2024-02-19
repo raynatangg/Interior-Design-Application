@@ -67,8 +67,8 @@ public class Drawing : NetworkBehaviour {
             }      
             break;
             case TypeOfState.Deleting:
+            EnableDisableObjectsDeleteButton(true);
             if (currentlyPinching) {
-                EnableDisableObjectsDeleteButton(true);
                 Delete();
             }
             break;
