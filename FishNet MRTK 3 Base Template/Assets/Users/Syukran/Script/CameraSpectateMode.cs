@@ -41,6 +41,8 @@ public class CameraSpectateMode : MonoBehaviour
     {
         transform.position = InitialPos.position;
         transform.rotation = Quaternion.Euler(new Vector3(90f, 0f, 0f));
+
+        Modeling.SetActive(false);
     }
 
 
