@@ -293,13 +293,13 @@ MonoBehaviour:
   m_Padding:
     m_Left: 0
     m_Right: 0
-    m_Top: 288
+    m_Top: 595
     m_Bottom: 0
-  m_ChildAlignment: 1
+  m_ChildAlignment: 4
   m_StartCorner: 0
   m_StartAxis: 0
-  m_CellSize: {x: 90.2, y: 53.8}
-  m_Spacing: {x: 25.7, y: 0}
+  m_CellSize: {x: 82.8, y: 50}
+  m_Spacing: {x: 25.3, y: 0}
   m_Constraint: 0
   m_ConstraintCount: 2
 --- !u!114 &54475972
@@ -1798,7 +1798,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -291.08856, y: -90.8698}
+  m_AnchoredPosition: {x: -288.8, y: -196.2}
   m_SizeDelta: {x: 119.8229, y: 35.7396}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &777240865

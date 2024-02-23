@@ -38,4 +38,16 @@ public class SpawnedObjectScript : NetworkBehaviour
         }
     }
     #endregion
+
+    #region Assign Ownership
+    public void GiveOwnerShip() {
+        if(PlayerInstance.instance.playerScript.currentState == TypeOfState.Deleting) return;
+        ServerRequestOwnership();
+    }
+
+    [ServerRpc]
+    private void ServerRequestOwnership() {
+        this.gameObject.GetComponent<NetworkObject>().GiveOwnership(PlayerInstance.instance.playerScript.GetComponent<NetworkObject>().Owner);
+    }
+    #endregion
 }

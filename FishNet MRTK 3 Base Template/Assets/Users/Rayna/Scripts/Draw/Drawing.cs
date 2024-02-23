@@ -11,7 +11,6 @@ public class Drawing : NetworkBehaviour {
 
     [SerializeField] private ColorChangeDraw colorChangingScript;
     [SerializeField] private PlayerScript playerScript;
-    [SerializeField] private SpawnedObjectScript spawnedObjectScript;
     [SerializeField] private GameObject lineDrawPrefab;
     [SerializeField] private GameObject currentLine;
     [SerializeField] private LayerMask deleteLayer;
@@ -64,13 +63,11 @@ public class Drawing : NetworkBehaviour {
                 } else if (currentlyPinching) {
                     UpdateLocalDrawing(handPosition);
                 }
-            }      
+            }
             break;
             case TypeOfState.Deleting:
-            if (currentlyPinching) {
-                EnableDisableObjectsDeleteButton(true);
-                Delete();
-            }
+            EnableDisableObjectsDeleteButton(true);
+
             break;
             default:
             EnableObjectManipulators();
@@ -129,7 +126,6 @@ public class Drawing : NetworkBehaviour {
             Color = currentColor,
             LineWidth = lineWidth
         };
-
         RequestSpawnDrawingServerRpc(data, base.Owner);
     }
 
@@ -173,31 +169,29 @@ public class Drawing : NetworkBehaviour {
         if (drawingsById.TryGetValue(drawingId, out GameObject drawingObject)) {
             LineRenderer lineRenderer = drawingObject.GetComponent<LineRenderer>();
             if (lineRenderer != null) {
-                lineRenderer.positionCount += 1;
-                lineRenderer.SetPosition(lineRenderer.positionCount - 1, newPosition);
-
-                Vector3[] updatedPoints = new Vector3[lineRenderer.positionCount];
-                for (int i = 0; i < lineRenderer.positionCount; i++) {
-                    updatedPoints[i] = lineRenderer.GetPosition(i);
-                }
-
-                UpdateDrawingObserversRpc(drawingId, updatedPoints, lineRenderer.material.color, lineRenderer.startWidth);
+                int newIndex = lineRenderer.positionCount;
+                lineRenderer.positionCount = newIndex + 1;
+                lineRenderer.SetPosition(newIndex, newPosition);
+                UpdateDrawingObserversRpc(drawingId, newPosition, lineRenderer.material.color, lineRenderer.startWidth);
             }
         }
     }
 
     [ObserversRpc(BufferLast = true)]
-    private void UpdateDrawingObserversRpc(int drawingId, Vector3[] points, Color color, float lineWidth) {
+    private void UpdateDrawingObserversRpc(int drawingId, Vector3 newPosition, Color color, float lineWidth) {
         if (drawingsById.TryGetValue(drawingId, out GameObject drawingObject)) {
             LineRenderer lr = drawingObject.GetComponent<LineRenderer>();
             if (lr != null) {
-                lr.positionCount = points.Length;
-                lr.SetPositions(points);
+                lr.positionCount += 1;
+                lr.SetPosition(lr.positionCount - 1, newPosition);
+
                 lr.material.color = color;
-                lr.startWidth = lr.endWidth = lineWidth;
+                lr.startWidth = lineWidth;
+                lr.endWidth = lineWidth;
             }
         }
     }
+
 
     [ServerRpc(RequireOwnership = false)]
     private void CompleteDrawingServerRpc(int drawingId) {
@@ -210,21 +204,26 @@ public class Drawing : NetworkBehaviour {
     private void CompleteDrawingObserversRpc(GameObject drawingObject) {
         LineRenderer lr = drawingObject.GetComponent<LineRenderer>();
         if (lr != null) {
-            BoxCollider collider = drawingObject.GetComponent<BoxCollider>() ?? drawingObject.AddComponent<BoxCollider>();
             Bounds bounds = new Bounds(lr.GetPosition(0), Vector3.zero);
             for (int i = 0; i < lr.positionCount; i++) {
                 bounds.Encapsulate(lr.GetPosition(i));
             }
-            collider.center = bounds.center - drawingObject.transform.position;
+
+            drawingObject.transform.position = bounds.center;
+            for (int i = 0; i < lr.positionCount; i++) {
+                lr.SetPosition(i, lr.GetPosition(i) - bounds.center);
+            }
+            BoxCollider collider = drawingObject.GetComponent<BoxCollider>() ?? drawingObject.AddComponent<BoxCollider>();
+            collider.center = Vector3.zero;
             collider.size = bounds.size;
 
             Transform deleteButton = drawingObject.transform.Find("DeleteBtn");
             Transform playerTransform = Camera.main.transform;
             if (deleteButton != null) {
                 deleteButton.gameObject.SetActive(true);
-
-                Vector3 topRight = bounds.center + new Vector3(bounds.extents.x, bounds.extents.y, 0);
-                deleteButton.position = drawingObject.transform.TransformPoint(topRight);
+                Vector3 topRightLocal = new Vector3(collider.size.x / 2, collider.size.y / 2, collider.size.z / 2);
+                Vector3 topRightWorld = drawingObject.transform.TransformPoint(topRightLocal);
+                deleteButton.position = topRightWorld;
 
                 Vector3 toPlayer = playerTransform.position - deleteButton.position;
                 toPlayer.y = 0;
@@ -255,9 +254,6 @@ public class Drawing : NetworkBehaviour {
     }
     #endregion
 
-    public void Delete() {
-        spawnedObjectScript.ObjectBeingDelete();
-    }
     public void ChangeDrawingColor(string colorName) {
         isColorChosen = true;
         Color newColor = colorChangingScript.GetColorFromString(colorName);
