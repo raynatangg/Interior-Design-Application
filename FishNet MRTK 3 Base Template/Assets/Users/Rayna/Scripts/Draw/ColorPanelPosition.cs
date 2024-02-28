@@ -1,28 +1,37 @@
 using MixedReality.Toolkit;
 using MixedReality.Toolkit.SpatialManipulation;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR;
 
-public class ColorPanelPosition : MonoBehaviour
-{
+public class ColorPanelPosition : MonoBehaviour {
     [SerializeField] GameObject handMenu;
     [SerializeField] GameObject panel;
-    [SerializeField] Vector3 offset = new Vector3(0, 0, 0);
 
+    Vector3 offset = new Vector3(0, 0, 0);
     SolverHandler solverHandler;
+    PlayerScript playerScript;
 
     private void Start() {
         solverHandler = handMenu.GetComponent<SolverHandler>();
+        playerScript = GetComponent<PlayerScript>();
     }
 
     private void Update() {
+        UpdatePanelPosition();
         Checking();
     }
 
-    private void Checking() {
-        if (!handMenu.activeSelf) {
+    public void Checking() {
+        if (handMenu.activeInHierarchy) {
+            bool isDrawingState = playerScript.currentState == TypeOfState.Drawing;
+
+            if (isDrawingState) {
+                panel.SetActive(true);
+                UpdatePanelPosition();
+            } else if (!isDrawingState) {
+                panel.SetActive(false);
+            }
+        } else if (panel.activeSelf) {
             panel.SetActive(false);
         }
     }
@@ -39,11 +48,11 @@ public class ColorPanelPosition : MonoBehaviour
         Vector3 newPosition;
 
         if (positionToLeft) {
-            newPosition = handMenu.transform.position + (handMenuRight * .2f) + (handMenu.transform.up * offset.y) + (handMenu.transform.forward * offset.z);
+            newPosition = handMenu.transform.position + (handMenuRight * .14f) + (handMenu.transform.up * offset.y) + (handMenu.transform.forward * offset.z);
         } else {
             newPosition = handMenu.transform.position - (handMenuRight * .2f) + (handMenu.transform.up * offset.y) + (handMenu.transform.forward * offset.z);
         }
-        
+
         panel.transform.position = newPosition;
         panel.transform.rotation = handMenu.transform.rotation;
     }
