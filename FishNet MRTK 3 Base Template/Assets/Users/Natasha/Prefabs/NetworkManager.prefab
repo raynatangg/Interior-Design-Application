@@ -473,6 +473,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5981874680759020247}
   - component: {fileID: 2921783851480387462}
+  - component: {fileID: 3592154669270582817}
   - component: {fileID: 6303673609710902381}
   - component: {fileID: 1177841837983516557}
   m_Layer: 0
@@ -517,6 +518,26 @@ MonoBehaviour:
   _persistence: 0
   _logging: {fileID: 0}
   _spawnablePrefabs: {fileID: 11400000, guid: 869f99125edc34841b7d3469a351d74b, type: 2}
+--- !u!114 &3592154669270582817
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6429899087831292722}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 211a9f6ec51ddc14f908f5acc0cd0423, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _playerPrefab: {fileID: 8814357932735947674, guid: 20b0f6771c293574a9348db7fbda8848, type: 3}
+  _addToDefaultScene: 0
+  Spawns:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!114 &6303673609710902381
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -531,7 +552,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isServer: 1
   networkDiscovery: {fileID: 0}
-  networkManager: {fileID: 0}
   NameList: []
 --- !u!114 &1177841837983516557
 MonoBehaviour:
